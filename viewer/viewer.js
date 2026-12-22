@@ -91,7 +91,7 @@ async function start() {
 
   const dims = new THREE.Group();
   closet.add(dims);
-  const { spans, tags } = addSizes(dims, room, size);
+  const { spans, tags, nameCounter } = addSizes(dims, room, size);
 
   const groups = Object.fromEntries(Object.entries(GROUPS).map(([k, names]) => [k, names.map((n) => parts[n])]));
   groups.dims = [dims];
@@ -171,6 +171,7 @@ async function start() {
     if (event?.target === slider('slide') && Number(slider('slide').value)) slider('strip').value = 100;
     if (option === 'one' || Number(slider('strip').value) < 100) slider('slide').value = 0;
     slider('slide').disabled = option === 'one';
+    nameCounter(option);
     stripTag.part = option === 'one' ? 'strip' : 'two_halves_strip';
     for (const [slider, names] of Object.entries(MOVES)) {
       const share = document.querySelector(`#${slider}`).value / 100;
@@ -333,10 +334,11 @@ function addSizes(group, room, size) {
   const { min, max } = room;
   const counterTop = size.panel.max.z, cab = size.cab_l.getSize(new THREE.Vector3());
   const rodZ = (size.rod.min.z + size.rod.max.z) / 2;
-  span(`Closet width ${inches(max.x - min.x)}${verify}`, [min.x, min.y - 540, 0], [max.x, min.y - 540, 0], [0, 1, 0]);
-  span(`Depth ${inches(max.y - min.y)}${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
+  span(`Width ${inches(max.x - min.x)} from 2015 plans,${verify}`, [min.x, min.y - 540, 0], [max.x, min.y - 540, 0], [0, 1, 0]);
+  span(`Depth ${inches(max.y - min.y)} from<br>2015 plans,${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
   span(`Height ${inches(max.z)}${verify}`, [min.x - 150, min.y, 0], [min.x - 150, min.y, max.z], [1, 0, 0]);
-  span(`Counter top ${inches(counterTop)}${verify}`, [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
+  const top = (z) => `Counter top ${inches(z)}${verify}`;
+  span(top(counterTop), [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
 
   const front = (b, z) => [(b.min.x + b.max.x) / 2, b.min.y, z];
   name('dryer', 'Dryer<br>model <b>VERIFY</b>', ...front(size.dryer, 800));
@@ -358,5 +360,7 @@ function addSizes(group, room, size) {
     onTop(part, `${side} half, ${inches(b.x - a.x)} long${verify}`, (a.x + b.x) / 2);
   }
   onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, -350);
-  return { spans, tags };
+  const counterLabel = spans[3].label.element;
+  const nameCounter = (option) => { counterLabel.innerHTML = top(size[option === 'one' ? 'panel' : 'two_halves_half_r'].max.z); };
+  return { spans, tags, nameCounter };
 }

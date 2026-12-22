@@ -1,25 +1,25 @@
 partdown 2
 assembly "Laundry closet shelving" {
-  // rough: every size below is judged by eye from photos. Type the measured ones here; the parts follow.
+  // rough: closet width and depth are from 2015 plans, VERIFY. Every other size is judged by eye from photos. Type the measured ones here; the parts follow.
   // Then recheck the stress tests, the arms and the clearances.
-  param closet_wide: length = 1727.2 in 1400..2200 "Closet width"
-  param closet_deep: length = 1219.2 in 850..1600 "Closet depth"
+  param closet_wide: length = 1828.8 in 1400..2200 "Closet width, from 2015 plans, VERIFY"
+  param closet_deep: length = 1625.6 in 850..2000 "Closet depth, from 2015 plans, VERIFY"
   param closet_tall: length = 2438.4 in 2100..3000 "Closet height"
   param opening_wide: length = 1524 in 1100..2000 "Door opening width"
   param opening_tall: length = 2032 in 1900..2400 "Door opening height"
-  param dryer_from_left: length = 76.2 in 0..400 "Left wall to dryer"
-  param washer_from_right: length = 127 in 0..400 "Right wall to washer"
-  param valve_from_left: length = 1088.6 in 100..2000 "Left wall to valve box center"
+  param dryer_from_left: length = 127 in 0..400 "Left wall to dryer"
+  param washer_from_right: length = 177.8 in 0..400 "Right wall to washer"
+  param valve_from_left: length = 1143 in 100..2000 "Left wall to valve box center"
   param valve_low: length = 1003.3 in 600..1500 "Floor to valve box bottom"
-  param drain_from_left: length = 1568.6 in 100..2000 "Left wall to drain box center"
+  param drain_from_left: length = 1619.25 in 100..2000 "Left wall to drain box center"
   param drain_low: length = 1003.3 in 600..1500 "Floor to drain box bottom"
-  param outlet_from_left: length = 1043.6 in 100..2000 "Left wall to outlet center"
+  param outlet_from_left: length = 1092.2 in 100..2000 "Left wall to outlet center"
   param outlet_high: length = 1314.45 in 600..1800 "Floor to outlet center"
   param wiring_from_back: length = 482.6 in 200..900 "Back wall to wiring cabinet"
   param wiring_top: length = 1758.95 in 1400..2300 "Floor to wiring cabinet top"
   param wiring_wide: length = 368.3 in 250..500 "Wiring cabinet width"
-  // why: shorter than the one there now, so its bottom clears the counter by about 2 inches
-  param wiring_tall: length = 609.6 in 300..1000 "New wiring cabinet height"
+  // why: shorter than the one there now, so its bottom clears the counter by about 2-1/4 inches, just enough for the 2 inch strip to pass under
+  param wiring_tall: length = 596.9 in 300..1000 "New wiring cabinet height"
   param box_from_back: length = 465 in 200..900 "Back wall to wall box"
   param box_low: length = 1797.05 in 1400..2300 "Floor to wall box bottom"
   param switch_from_front: length = 100 in 40..600 "Front wall to switch center"
@@ -27,7 +27,7 @@ assembly "Laundry closet shelving" {
   param timer_high: length = 1422.4 in 900..1900 "Floor to timer center"
   // why: 3 inches, so the cabinet door swings past the wall box
   param cab_from_right: length = 76.2 in 25.4..200 "Right wall to cabinet"
-  param counter_thick: length = 44.45 in 31.75..57.15 "Counter thickness"
+  param counter_thick: length = 50.8 in 31.75..57.15 "Counter thickness"
   use walls = part("walls.part", wide: closet_wide, deep: closet_deep, tall: closet_tall)
   use front_wall = part("front_wall.part", wide: closet_wide, tall: closet_tall, open_wide: opening_wide, open_tall: opening_tall)
   use leaf_l = part("bifold_jamb.part", wide: (opening_wide / 2 - 12) / 2, tall: opening_tall - 37)
@@ -66,8 +66,8 @@ assembly "Laundry closet shelving" {
   frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame at_front = place(origin: [0, 457.2 - closet_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame jamb_l = place(origin: [31 - opening_wide / 2, 400.2 - closet_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
-  frame jamb_r = place(origin: [opening_wide / 2 - 31, 400.2 - closet_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame jamb_l = place(origin: [31 - opening_wide / 2, 406.4 - closet_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame jamb_r = place(origin: [opening_wide / 2 - 31, 406.4 - closet_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
   frame at_valve = place(origin: [valve_from_left - closet_wide / 2, 457.2, valve_low], z: [0, 0, 1], x: [0, 1, 0])
   frame at_drain = place(origin: [drain_from_left - closet_wide / 2, 457.2, drain_low], z: [0, 0, 1], x: [0, 1, 0])
   frame at_outlet = place(origin: [outlet_from_left - closet_wide / 2, 457.2, outlet_high], z: [0, 0, 1], x: [0, 1, 0])

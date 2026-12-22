@@ -1,6 +1,6 @@
 {
  "title": "Arm on right half",
- "format": "2.120",
+ "format": "2.123",
  "target": 3,
  "maxDeflection_mm": 3.175,
  "body": "half_r",
@@ -15,13 +15,13 @@
   "mark": 3637985209,
   "figuresMark": 636146462,
   "yieldWhenRun": 35,
-  "others": "d1u5k9zb2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse a9cei 5o4r1 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap 1s6i7 ccs7z 6.94 3320000 844.5 25.4 28.6 1028.7,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,u37xd 4jyux ng6xh 12.6 57400000 0 0 26.8 528.6,v46oo,xurny,zj4j0",
+  "others": "d1fcyeof2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse nc8gu 5o4r1 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap 8s1su dvrrx 6.94 3320000 895.3 25.4 28.6 1028.7,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,u37xd 36go0 ng6xh 12.6 57400000 0 0 26.8 528.6,v46oo,xurny,zj4j0",
   "touchedWhenRun": [1,1,0,0,0,0],
-  "ranOn": "d1u5k9zb2166136261z 2612893799 1719169895 [0,0,1] 1394678885 1"
+  "ranOn": "d1fcyeof2166136261z 3805042455 1719169895 [0,0,1] 1662780673 1"
  },
  "partBox": [
   [0.8,-406.4,1054.1],
-  [887.41,304.8,1098.55]
+  [938.21,304.8,1098.55]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -29,18 +29,18 @@
   {
    "name": "Side ledger",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
-    "x": [850.9,887.41],
+    "x": [901.7,938.21],
     "y": [-400,304.8]
    }
   },
   {
    "name": "Seam support",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
@@ -51,7 +51,7 @@
   {
    "name": "Seam hook",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "between": {
     "x": [49.6,87.6],
@@ -61,10 +61,10 @@
   {
    "name": "Wall hook",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "between": {
-    "x": [810.89,848.89],
+    "x": [861.69,899.69],
     "y": [240,300]
    }
   }
@@ -73,17 +73,17 @@
   {
    "name": "Arm screws",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
-   "spot": [415.4,273,1054.1],
+   "spot": [419,273,1054.1],
    "newtons": [0,0,-760.645896]
   },
   {
    "name": "Arm front",
    "faces": [
-    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [887.41,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [0.8,-406.4,1054.1] to [938.21,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
-   "spot": [415.4,115,1054.1],
+   "spot": [419,115,1054.1],
    "newtons": [0,0,315.823735]
   }
  ]

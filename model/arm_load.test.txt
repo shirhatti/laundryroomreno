@@ -1,6 +1,6 @@
 {
  "title": "Load on arm",
- "format": "2.120",
+ "format": "2.123",
  "target": 3,
  "maxDeflection_mm": 1.6,
  "body": "arm_c",
@@ -14,9 +14,9 @@
   "mark": 3637985209,
   "figuresMark": 994234074,
   "yieldWhenRun": 250,
-  "others": "dujhj2b2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4grba m93wm 43gaj 38.2 54500000 0 -60 -50.8 1076.3,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap,javou,jht75,my38c jcd06 gtma9 6.78 11100000 0 -60 381 1076.3,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
+  "others": "d178f6d42166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4grba e9lnn 43gaj 46.2 66000000 0 -63.6 -50.8 1079.5,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap,javou,jht75,my38c r98q2 gtma9 8.27 13500000 0 -63.6 381 1079.5,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
   "touchedWhenRun": [0,0,1,1],
-  "ranOn": "dujhj2b2166136261z 2391958749 4196522123 [0,0,1] 1174206347 1"
+  "ranOn": "d178f6d42166136261z 2391958749 4196522123 [0,0,1] 1174206347 1"
  },
  "partBox": [
   [-19.05,88.9,1016],

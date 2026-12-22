@@ -1,6 +1,6 @@
 {
  "title": "Machine nudge",
- "format": "2.120",
+ "format": "2.123",
  "target": 3,
  "maxDeflection_mm": 12.7,
  "body": "upright",
@@ -15,9 +15,9 @@
   "mark": 3637985209,
   "figuresMark": 1939548502,
   "yieldWhenRun": 25,
-  "others": "d1u5k9zb2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse 9we2v rk8t8 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny,zj4j0 qszeu 15x58 0.364 303000 0 0 19.5 9.5",
+  "others": "d1fcyeof2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse rqv4z rk8t8 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny,zj4j0 0kgmz 15x58 0.364 303000 0 0 19.5 9.5",
   "touchedWhenRun": [0.71,1,1,0.98,0.73,0.7,0],
-  "ranOn": "d1u5k9zb2166136261z 4140028147 3715438976 [0,0,1] 4263668650 36"
+  "ranOn": "d1fcyeof2166136261z 4140028147 3715438976 [0,0,1] 4263668650 1"
  },
  "partBox": [
   [-32,-400,3.6],

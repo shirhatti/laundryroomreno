@@ -4,9 +4,9 @@ part "Closet walls" {
   color "#e8e4da"
   bought
   designation ""
-  // rough: sizes judged by eye from photos, set in main.asm; the back wall's face stays at y = 457.2
-  param wide: length = 1727.2 in 1400..2200 "Closet width"
-  param deep: length = 1219.2 in 850..1600 "Closet depth"
+  // rough: width and depth from 2015 plans, VERIFY; height judged by eye. Set in main.asm; the back wall's face stays at y = 457.2
+  param wide: length = 1828.8 in 1400..2200 "Closet width"
+  param deep: length = 1625.6 in 850..2000 "Closet depth"
   param tall: length = 2438.4 in 2100..3000 "Closet height"
   sketch plan on xy { outline = polygon([[-wide / 2 - 12.7, 457.2 - deep], [-wide / 2, 457.2 - deep], [-wide / 2, 457.2], [wide / 2, 457.2], [wide / 2, 457.2 - deep], [wide / 2 + 12.7, 457.2 - deep], [wide / 2 + 12.7, 469.9], [-wide / 2 - 12.7, 469.9]]) }
   // the three closet walls

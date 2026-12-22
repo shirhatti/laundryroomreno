@@ -6,7 +6,7 @@
  "before": [
   {
    "title": "Measure the real closet",
-   "note": "Do not cut anything yet. Every closet size here is a guess from photos (68 in wide, 48 in deep). A wider counter bends more, so its thickness and support must be checked again. Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
+   "note": "Do not cut anything yet. The closet is drawn 72 in wide and 64 in deep, from 2015 plans, VERIFY. Every other closet size is judged from photos, VERIFY. A wider counter bends more, so its thickness and support must be checked again. Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
   },
   {
    "title": "Check machine height and hookups",
@@ -14,7 +14,7 @@
   },
   {
    "title": "Check the right wall and doors",
-   "note": "Every place and size here is a guess. The 12 in deep right cabinet needs about 14 in between the back wall and the wall box or wiring cabinet. Hang its door on the left, since the wall box would block it on the right. Open both bifold doors fully. Folded, they leave a gap of about 53 in, so check that the 68 in panel and strip can be tilted through it."
+   "note": "Every place and size here is a guess. The 12 in deep right cabinet needs about 14 in between the back wall and the wall box or wiring cabinet. Hang its door on the left, since the wall box would block it on the right. Open both bifold doors fully. Folded, they leave a gap of about 53 in, so check that the 71-7/8 in panel and the strip can be tilted through it."
   },
   {
    "title": "Find the shutoff valves",
@@ -48,7 +48,7 @@
   },
   {
    "name": "Maple butcher block",
-   "note": "{panel_main.thick as length} thick: main panel 67-7/8 x 28 in and strip 67-1/2 x 5-3/4 in, grain running side to side",
+   "note": "{panel_main.thick as length} thick: main panel 71-7/8 x 28 in and strip 71-1/2 x 5-3/4 in, grain running side to side",
    "count": 1
   },
   {
@@ -145,7 +145,7 @@
    "steps": [
     {
      "title": "Cut the main panel",
-     "note": "67-7/8 in side to side x 28 in deep. Confirm the width against your closet first.",
+     "note": "71-7/8 in side to side x 28 in deep. The closet width is from 2015 plans, VERIFY it first.",
      "by": "saw",
      "with": "circular"
     },
@@ -165,7 +165,7 @@
    "steps": [
     {
      "title": "Cut the lift-out strip",
-     "note": "67-1/2 x 5-3/4 in. The depth is a guess until the valves are located.",
+     "note": "71-1/2 x 5-3/4 in. The depth is a guess until the valves are located.",
      "by": "saw",
      "with": "circular"
     },
@@ -290,7 +290,7 @@
   },
   {
    "title": "Swap the wiring cabinet",
-   "note": "Have someone qualified fit the shorter one, with its top where the old one is and its bottom about 2 in above the counter. Keep all its wiring clear of the ledger screws.",
+   "note": "Have someone qualified fit the shorter one, with its top where the old one is and its bottom at least 2-1/4 in above the counter, so the strip can pass under it. Keep all its wiring clear of the ledger screws.",
    "moves": [
     {
      "add": "wiring",
@@ -391,7 +391,7 @@
   },
   {
    "title": "Fit the arms and main panel",
-   "note": "On a bench, screw the five arms under the panel, sticking out 5-1/2 in behind it and clear of both boxes. Drive the round-hole screws tight and leave the ones in slots just snug. Then two people slide the panel, about 85 lb, onto the side ledgers from the front.",
+   "note": "On a bench, screw the five arms under the panel, sticking out 5-1/2 in behind it and clear of both boxes. Drive the round-hole screws tight and leave the ones in slots just snug. Then two people slide the panel, about 115 lb with its arms, onto the side ledgers from the front.",
    "moves": [
     {
      "add": "panel",
@@ -466,7 +466,7 @@
      "slide": [
       0,
       0,
-      40
+      54
      ]
     }
    ]

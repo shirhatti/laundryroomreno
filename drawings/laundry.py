@@ -1,7 +1,8 @@
 """Laundry closet drawings. Units: inches. Values marked VERIFY are guesses.
 Run: pip install ezdxf matplotlib && python laundry.py
 
-Every room size and fixture position is judged by eye from photos: VERIFY all of them.
+Width and depth are from 2015 plans. Every other room size and fixture position is judged
+by eye from photos. VERIFY all of them.
 This is the option without a mini rack.
 
 Four views on one sheet: machine plan, counter plan, section from the side, back wall.
@@ -10,27 +11,27 @@ import ezdxf
 from ezdxf.addons.drawing import matplotlib
 from ezdxf.enums import TextEntityAlignment as Align
 
-# Room, by eye from photos, all VERIFY
-ROOM_W = 68          # inside width
-ROOM_D = 48          # back wall to the closet side of the front wall
+# Room, all VERIFY
+ROOM_W = 72          # inside width, from 2015 plans
+ROOM_D = 64          # back wall to the closet side of the front wall, from 2015 plans
 ROOM_H = 96
-FRONT_T = 4.5        # front wall thickness
-OPEN_W = 60          # door opening
+FRONT_T = 4          # front wall thickness
+OPEN_W = 60          # door opening, by eye: the plans label it 54 but draw it 66
 OPEN_H = 80
 LEAF = 14.75         # one bifold leaf
-DRYER_LEFT = 3       # left wall to dryer
-WASHER_RIGHT = 5     # right wall to washer
+DRYER_LEFT = 5       # left wall to dryer
+WASHER_RIGHT = 7     # right wall to washer
 BOX_W = 6            # valve and drain boxes
 BOX_H = 5.5
-VALVE_X = 42.875     # left wall to center
-DRAIN_X = 61.75
+VALVE_X = 45         # left wall to center
+DRAIN_X = 63.75
 BOX_LOW = 39.5       # floor to bottom of both boxes
-OUTLET_X = 41.125    # left wall to center
+OUTLET_X = 43        # left wall to center
 OUTLET_H = 51.75     # floor to center
 WIRING_BACK = 19     # back wall to wiring cabinet
 WIRING_W = 14.5
 WIRING_TOP = 69.25   # stays where it is now
-WIRING_H = 24        # shorter replacement
+WIRING_H = 23.5        # shorter replacement
 WALL_BOX_BACK = 18.25
 WALL_BOX_W = 11.25
 WALL_BOX_D = 3.5
@@ -49,7 +50,7 @@ MACHINE_H = 39
 # Counter and shelving: design sizes based on the guessed closet, all VERIFY
 PANEL_W = ROOM_W - 0.125
 PANEL_D = 28
-PANEL_T = 1.75
+PANEL_T = 2
 PANEL_BACK = 6       # panel's back edge to the back wall
 STRIP_W = ROOM_W - 0.5
 STRIP_D = 5.75
@@ -57,7 +58,7 @@ STRIP_BACK = 0.125   # strip to back wall
 CUT_D = 3            # cutouts, from the strip's back edge
 VALVE_CUT = 9.5
 DRAIN_CUT = 7
-COUNTER_H = 43.25    # top of counter
+COUNTER_H = 43.5     # top of counter
 ANGLE = 1.5          # 1-1/2 x 1-1/2 x 1/4 steel angle ledgers and arms
 LEDGER_L = 33
 ARM_L = 14
@@ -141,13 +142,14 @@ text("2 bifold pairs, folded open into the hall", ROOM_W/2, -19, 2)
 right_wall(0)
 box(0, SWITCH_FRONT-1.4, 0.5, SWITCH_FRONT+1.4)
 left("switch, timer", 1.5, SWITCH_FRONT, 1.6)
-size((0, ROOM_D), (ROOM_W, ROOM_D), (0, ROOM_D+7))
-size((0, 0), (0, ROOM_D), (-7, 0), 90)
+PLANS = ' FROM 2015 PLANS, VERIFY'
+dim((0, ROOM_D), (ROOM_W, ROOM_D), (0, ROOM_D+7), 0, inches(ROOM_W) + PLANS)
+dim((0, 0), (0, ROOM_D), (-7, 0), 90, inches(ROOM_D) + PLANS)
 size((ROOM_W, ROOM_D), (ROOM_W, ROOM_D-REAR_GAP), (ROOM_W+7, 0), 90)
 size((jamb, -FRONT_T), (ROOM_W-jamb, -FRONT_T), (0, -24))
 
 # 2. counter plan, below the machine plan
-Y = -104
+Y = -124
 back = Y + ROOM_D
 text("2. COUNTER, FROM ABOVE", ROOM_W/2, back+15, 2.8)
 room(Y)
@@ -178,7 +180,7 @@ size((panel_x, panel_front), (panel_x, back-PANEL_BACK), (-7, 0), 90)
 size((ROOM_W, s_front), (ROOM_W, s_back), (ROOM_W+7, 0), 90)
 
 # 3. section seen from the side: front of the closet on the left, back wall on the right
-X, F = 118, -52
+X, F = 126, -52
 B = X + ROOM_D       # back wall
 under = F + COUNTER_H - PANEL_T
 def sec(from_back, z0, depth, h, **attribs):
@@ -216,7 +218,7 @@ size((B-CAB_D, F+COUNTER_H), (B-CAB_D, F+CAB_BOTTOM), (B-CAB_D+6, 0), 90)
 size((B-CAB_D, F+CAB_BOTTOM+CAB_H), (B, F+CAB_BOTTOM+CAB_H), (0, F+ROOM_H+4))
 
 # 4. back wall seen from the front, without the machines
-W = 246
+W = 276
 text("4. BACK WALL, FROM THE FRONT", W+ROOM_W/2, F+ROOM_H+13, 2.8)
 def wall(x, z, w, h, **attribs):
     box(W+x, F+z, W+x+w, F+z+h, **attribs)
@@ -240,7 +242,9 @@ size((W+ROOM_W, F+CAB_BOTTOM), (W+ROOM_W, F+CAB_BOTTOM+CAB_H), (W+ROOM_W+7, 0), 
 
 for i, line in enumerate([
     "NOTES",
-    "Concept, not for construction. The room is judged by eye from photos: measure everything first.",
+    "Concept, not for construction. Width and depth are from 2015 plans, and the house may not match them.",
+    "Everything else in the room is judged by eye from photos. Measure it all first.",
+    "The plans label the door opening 54\" but draw it 66\". It is drawn here at 60\", from photos.",
     "Option without a mini rack. The wiring cabinet is a shorter replacement, with its top where it is now.",
     "Dashed lines are hidden, above or below the counter, or on a side wall.",
     'Side ledgers and arms: 1-1/2" x 1-1/2" x 1/4" steel angle. Ledgers screw into studs on the side walls.',
@@ -249,8 +253,8 @@ for i, line in enumerate([
     "Main panel: screwed up from below through the side ledgers. Rear holes are slots.",
     "Strip: loose, with a finger hole and cutouts for the valves and drain. Do not fasten.",
     "OPEN QUESTION: instead of the strip and arms, leave the gap open, with a small lip on the panel's back edge.",
-    f"The {inches(PANEL_W)} panel comes out only by raising one end, with about 0.1\" to spare between the walls.",
-    "OPEN QUESTION: split it into two halves that meet on a floor-standing support between the machines.",
+    f"The {inches(PANEL_W)} panel, about 102 lb, comes out only by raising one end, with about 0.1\" to spare between the walls.",
+    "OPEN QUESTION: split it into two sliding halves on a support between the machines (see the 3D viewer).",
     "A closet wider than drawn needs the counter's thickness and support checked again.",
 ]):
     left(line, X-22, F-12-3.8*i, 2.0)

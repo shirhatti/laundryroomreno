@@ -4,8 +4,8 @@
 // The room sizes below repeat model/main.asm.txt by hand: update both once the closet is measured.
 //   clang++ -O3 -o /tmp/fit tools/fit_check.cpp
 //   /tmp/fit c 1 th 32 show 1                        main panel, 1" to spare after the first tilt
-//   /tmp/fit strip 1 L 67.5 D 5.75 c 0.5             back strip
-//   /tmp/fit L 33.875 c 2                            half panel
+//   /tmp/fit strip 1 L 71.5 D 5.75 c 0.5             back strip
+//   /tmp/fit L 37 t 1.75 c 2                            half panel
 // Also: W, RD closet width and depth; OW, OH opening; hall, sw 0 (no switch), mach 0, doors 0.
 #include <cstdio>
 #include <cstdlib>
@@ -38,21 +38,21 @@ Q lerp(const Q&a,const Q&b,double t){Q q;for(int i=0;i<6;i++)q[i]=a[i]+(b[i]-a[i
 bool freeEdge(const Q&a,const Q&b,double step){int n=max(1,(int)ceil(dist(a,b)/step));for(int k=1;k<=n;k++)if(hit(lerp(a,b,(double)k/n)))return false;return true;}
 struct T{vector<Q>q;vector<int>p;};
 int main(int c,char**v){map<string,double>o;for(int i=1;i+1<c;i+=2)o[v[i]]=atof(v[i+1]);auto g=[&](const char*k,double d){return o.count(k)?o[k]:d;};
- double L=g("L",67.875),D=g("D",28),t=g("t",1.75),W=g("W",68),OW=g("OW",60),OH=g("OH",80),HALL=g("hall",48),RD=g("RD",48);clear_=g("c",.25);bool strip=g("strip",0),doors=g("doors",1),mach=g("mach",1),upper=g("upper",1),wire=g("wire",1);double sec=g("sec",40);int seed=g("seed",1);
- const double B=200;double x1=W,j0=(W-OW)/2,j1=W-j0,f0=RD,f1=RD+4.5;H={L/2,D/2,t/2};
+ double L=g("L",71.875),D=g("D",28),t=g("t",2),W=g("W",72),OW=g("OW",60),OH=g("OH",80),HALL=g("hall",42),RD=g("RD",64);clear_=g("c",.25);bool strip=g("strip",0),doors=g("doors",1),mach=g("mach",1),upper=g("upper",1),wire=g("wire",1);double sec=g("sec",40);int seed=g("seed",1);
+ const double B=200;double x1=W,j0=(W-OW)/2,j1=W-j0,f0=RD,f1=RD+4;H={L/2,D/2,t/2};
  add(-B,0,-B,f1,-B,B);add(x1,x1+B,-B,f1,-B,B);add(-B,B+x1,-B,0,-B,B);add(-B,B+x1,-B,B*2,-B,0);add(-B,B+x1,-B,B*2,96,B);
  add(-B,j0,f0,f1,0,96);add(j1,x1+B,f0,f1,0,96);add(-B,x1+B,f0,f1,OH,96);add(-B,x1+B,f1+HALL,f1+HALL+B,-B,B);
  if(doors){double a=1.26,b=16;for(int s=0;s<2;s++){double p=j0+.53,q=j0+3.41,k=j0+4.4;if(s){p=j1-3.41;q=j1-.53;k=j1-4.4;}add(p,q,f0+a,f0+b,.5,OH-1);if(s)add(k,p,f0+13.1,f0+14.3,35.4,36.6);else add(q,k,f0+13.1,f0+14.3,35.4,36.6);}}
- if(mach){add(3,30,4,35,0,38.75);add(x1-32,x1-5,4,35,0,39);}
+ if(mach){add(5,32,4,35,0,38.75);add(x1-34,x1-7,4,35,0,39);}
  add(0,1.5,0,33,40,41.5);add(x1-1.5,x1,0,33,40,41.5);
  if(upper){add(0,16.2,0,12.9,61,91);add(x1-18.1,x1,0,12.9,61,91);add(16,x1-18,8.5,9.5,79.5,80.5);}
- if(wire){add(x1-1,x1,19,33.5,45.25,69.25);add(x1-3.5,x1,18.3,29.6,70.75,85.25);}
- if(g("sw",1)){add(0,.4,RD-5.5,RD-2.5,41.7,46.3);add(0,1,RD-5.5,RD-2.5,53.7,58.3);}if(!strip){add(W*.63-3,W*.63+3,0,1,39.5,45);add(W*.908-3,W*.908+3,0,1,39.5,45);}
+ if(wire){add(x1-1,x1,19,33.5,45.75,69.25);add(x1-3.5,x1,18.3,29.6,70.75,85.25);}
+ if(g("sw",1)){add(0,.4,RD-5.5,RD-2.5,41.7,46.3);add(0,1,RD-5.5,RD-2.5,53.7,58.3);}if(!strip){add(42,48,0,1,39.5,45);add(60.75,66.75,0,1,39.5,45);}
  double c0=clear_;Q s;double z0=41.5,y0=6+D/2;
  // scripted first moves, checked with only a hair of clearance
  clear_=0.01;auto chk=[&](const Q&a,const Q&b,const char*n){if(!freeEdge(a,b,.02)){printf("BLOCKED first move: %s\n",n);exit(0);}};
- if(strip){Q a={W/2,.125+D/2,41.5+t/2+.02,0,0,0};if(1){add(.06,W-.06,6,34,41.5,43.25);}
-  Q b=a;b[2]=43.3+t/2;chk(a,b,"lift");z0=43.3;y0=b[1];}
+ if(strip){Q a={W/2,.125+D/2,41.5+t/2+.02,0,0,0};if(1){add(.06,W-.06,6,34,41.5,41.5+t);}
+  Q b=a;b[2]=41.55+t+t/2;chk(a,b,"lift");z0=41.55+t;y0=b[1];}
  {Q a={W/2,y0,z0+t/2+.02,0,0,0};double y=strip?13.0+c0+D/2:min(13.0+c0+D/2,max(13.0+D/2,(g("sw",1)?RD-5.6:RD)-c0-D/2));Q b=a;b[1]=y;chk(a,b,"slide forward");Q p=b;double th1=g("th",20)*M_PI/180;
   if(L>W-4){for(int k=1;k<=400;k++){double th=th1*k/400;Q n=b;n[4]=th;double wx=L*cos(th)+t*sin(th),wz=L*sin(th)+t*cos(th);n[0]=strip?.05+wx/2:W-.05-wx/2;n[2]=z0+.02+wz/2;if(wx<W-6)n[0]=max(W/2,n[0]-0);if(!freeEdge(p,n,.02)){printf("BLOCKED tilting at %.1f deg\n",th*57.3);return 0;}p=n;}
    s=p;s[0]=(W-1)/2;s[2]+=.1+c0;chk(p,s,"shift");Q u=s;u[1]=13.0+c0+D/2;chk(s,u,"forward again");s=u;}

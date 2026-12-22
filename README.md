@@ -6,7 +6,7 @@ A butcher block counter above the washer and dryer, with a cabinet on each side 
 
 [![3D model of the laundry closet](docs/preview.png)](https://shirhatti.github.io/laundryroomreno/)
 
-> **Concept only. Do not build from this.** The closet has not been measured. Its size (68" × 48" × 96"), the dryer, and the place of every door, box, outlet and switch are judged by eye from photos. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the counter.
+> **Concept only. Do not build from this.** The closet has not been measured. Its width and depth (72" × 64") come from 2015 plans, and the house may not match them. The height (96"), the door opening, the dryer, and the place of every box, outlet and switch are judged by eye from photos. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the counter.
 
 This is the first of two planned options. It has no mini rack, and assumes a shorter wiring cabinet on the right wall with its top where it is now. The back strip has cutouts because the counter crosses the valve and drain boxes, and it rests on steel arms under the main panel, so nothing in the counter is fixed to the back wall.
 

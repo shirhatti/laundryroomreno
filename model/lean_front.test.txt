@@ -1,6 +1,6 @@
 {
  "title": "Lean on front",
- "format": "2.120",
+ "format": "2.123",
  "target": 3,
  "maxDeflection_mm": 3.175,
  "body": "panel",
@@ -14,13 +14,13 @@
   "mark": 3637985209,
   "figuresMark": 636146462,
   "yieldWhenRun": 35,
-  "others": "dujhj2b2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap gp4i8 r4r68 5.8 2430000 844.5 0 38.1 1035,javou,jht75,my38c,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
-  "touchedWhenRun": [0.98,0.97,0],
-  "ranOn": "dujhj2b2166136261z 1203844090 1719169895 [0,0,1] 1808227561 1"
+  "others": "d178f6d42166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap 5mg62 76a30 5.8 2430000 895.3 0 38.1 1035,javou,jht75,my38c,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
+  "touchedWhenRun": [0.98,0.98,0],
+  "ranOn": "d178f6d42166136261z 3095124606 1719169895 [0,0,1] 554166342 1"
  },
  "partBox": [
-  [-862.01,-406.4,1054.1],
-  [862.01,304.8,1098.55]
+  [-912.81,-406.4,1054.1],
+  [912.81,304.8,1104.9]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -28,21 +28,21 @@
   {
    "name": "Right ledger",
    "faces": [
-    "slab flat [0,0,-1] from [-862.01,-406.4,1054.1] to [862.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [-912.81,-406.4,1054.1] to [912.81,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
-    "x": [825.5,862.01]
+    "x": [876.3,912.81]
    }
   },
   {
    "name": "Left ledger",
    "faces": [
-    "slab flat [0,0,-1] from [-862.01,-406.4,1054.1] to [862.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+    "slab flat [0,0,-1] from [-912.81,-406.4,1054.1] to [912.81,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
-    "x": [-862.01,-825.5]
+    "x": [-912.81,-876.3]
    }
   }
  ],
@@ -50,9 +50,9 @@
   {
    "name": "Person leaning",
    "faces": [
-    "slab flat [0,0,1] from [-862.01,-406.4,1098.55] to [862.01,304.8,1098.55] 0t7z-lpm3-100-@yjwq"
+    "slab flat [0,0,1] from [-912.81,-406.4,1104.9] to [912.81,304.8,1104.9] 0t7z-lpm3-100-@yjwq"
    ],
-   "spot": [0,-370,1098.55],
+   "spot": [0,-370,1104.9],
    "newtons": [0,0,-889.644323],
    "supports": false
   }
