@@ -1,0 +1,357 @@
+{
+ "title": "Build it",
+ "about": "Make the rails, counter and cabinets",
+ "show": "build",
+ "format": "2.118",
+ "before": [
+  {
+   "title": "Measure the real closet",
+   "note": "Every closet size here is a guess (58 in wide, 36 in deep). Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
+  },
+  {
+   "title": "Check machine height and hookups",
+   "note": "Level the washer and dryer, then measure to the top. Rails start at 40 in. Keep them clear of the valve box, outlet and dryer duct."
+  },
+  {
+   "title": "Check the door pockets",
+   "note": "Open both doors fully. Their tracks and panels must not overlap the side rails, counter panels or cabinet doors."
+  },
+  {
+   "title": "Find studs, pipes and wires",
+   "note": "Mark studs on all three walls. Move the drawn screw holes to land on studs; drywall anchors will not do. Scan for pipes and wires before drilling."
+  }
+ ],
+ "tools": [
+  "Table saw or circular saw with guide",
+  "Router with straight bit and 14 degree dovetail bit",
+  "Drill/driver",
+  "35 mm hinge bit",
+  "Stud finder",
+  "Level",
+  "Clamps",
+  "Tape measure",
+  "Hacksaw or tube cutter",
+  "Sander"
+ ],
+ "buy": [
+  {
+   "name": "Hard maple for side rails",
+   "note": "2 pieces, finished 2 in thick x 2.5 in wide x 34 in",
+   "count": 1
+  },
+  {
+   "name": "Hard maple for back ledger",
+   "note": "1.5 x 1.5 x 53 in; cut to fit between side rails",
+   "count": 1
+  },
+  {
+   "name": "Maple butcher block",
+   "note": "{panel_front.thick as length} thick: two panels, each 57-7/8 x about 17 in, grain running side to side",
+   "count": 1
+  },
+  {
+   "name": "3/4 in birch plywood",
+   "note": "One 4x8 sheet: cabinets, hanging strips, shelves, doors, two 1 x 30 in filler strips",
+   "count": 1
+  },
+  {
+   "name": "1/4 in birch plywood",
+   "note": "Two cabinet backs, 15 x 30 in",
+   "count": 1
+  },
+  {
+   "name": "1/4 x 4 in washer head structural screws",
+   "note": "Side rails",
+   "count": 6
+  },
+  {
+   "name": "1/4 x 3 in washer head structural screws",
+   "note": "Back ledger and cabinets",
+   "count": 12
+  },
+  {
+   "name": "Concealed cabinet hinges with plates",
+   "note": "Full overlay, two per door",
+   "count": 4
+  },
+  {
+   "name": "1-1/4 in wood screws and wood glue",
+   "count": 1
+  },
+  {
+   "name": "Water-resistant finish",
+   "note": "Polyurethane for wood; paint or clear coat for doors",
+   "count": 1
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "rail.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut two rail blanks",
+     "note": "Maple, 2 in tall x 2.5 in wide x 34 in long. Make a left and a right, mirror images.",
+     "by": "saw"
+    },
+    {
+     "title": "Shape the dovetail tongue",
+     "note": "Leave a tongue 1/2 in tall, 3/4 in wide at its base and 1 in at the top (14 degrees each side). Its center is 1-1/2 in from the wall face of the rail. Stop it 2 in short of the front. Test on scrap first.",
+     "by": "mill",
+     "with": "router"
+    },
+    {
+     "title": "Drill counterbored screw holes",
+     "note": "From the closet face, mid-height of the 1.5 in base: 5/8 in counterbore 3/8 deep, then 1/4 in through. Drawn 2, 18 and 29 in from the front; move to studs.",
+     "by": "drill",
+     "with": "cordless"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "back_rail.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and drill the back ledger",
+     "note": "Cut 1.5 x 1.5 in maple to fit between the rails. Counterbore 5/8 in, 3/8 deep, then drill 1/4 in through at each stud.",
+     "by": "saw"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "panel_front.part",
+    "panel_back.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut two counter panels",
+     "note": "Each 57-7/8 in side to side. Front is 17 in deep, back 16-29/32 in. Confirm width against your closet first.",
+     "by": "saw",
+     "with": "circular"
+    },
+    {
+     "title": "Rout the dovetail grooves",
+     "note": "Underside, one near each end, centered 1-7/16 in from the end. About 17/32 deep, 13/16 wide at the face, 1-1/16 at the bottom. Back panel: run right through. Front panel: open at the back, stop 2 in from the front. Test on scrap with the rail.",
+     "by": "mill",
+     "with": "router"
+    },
+    {
+     "title": "Sand and seal all faces",
+     "note": "Include the underside, ends and grooves so humidity acts evenly.",
+     "by": "coat",
+     "with": "wipe",
+     "color": "#c89b60"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cabinet.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut cabinet pieces",
+     "note": "Per cabinet, 3/4 ply: 2 sides 30 x 11; top and bottom 13-1/2 x 11; shelf 13-1/2 x 10-1/2; 2 hanging strips 13-1/2 x 3. 1/4 ply back 15 x 30. Check real ply thickness and adjust the 13-1/2."
+    },
+    {
+     "title": "Glue and screw the box",
+     "note": "Top and bottom between sides. Set shelf bottom 14-5/8 in above cabinet bottom. Keep square, then glue and screw on the back."
+    },
+    {
+     "title": "Add two hanging strips inside",
+     "note": "Glue and screw strips flat against the back, one under the top and one on the bottom, screwing through the sides into their ends. The 1/4 in back alone must not carry the cabinet."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "door.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut two doors",
+     "note": "14-7/8 x 29-7/8 in from 3/4 ply."
+    },
+    {
+     "title": "Drill hinge cups and pull",
+     "note": "Two 35 mm cups on the wall-side edge, set per the hinge maker's template. Fit the pull near the lower inner corner."
+    },
+    {
+     "title": "Finish the doors",
+     "by": "coat",
+     "with": "spray",
+     "color": "#d8c29a"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rod.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the rod last",
+     "note": "Hang the cabinets first. Cut 1 in stainless tube to the measured gap between flange seats, less 1/8 in. Deburr.",
+     "by": "saw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "filler.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut two filler strips",
+     "note": "1 x 30 in from 3/4 ply. Finish to match the cabinets.",
+     "by": "saw"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Mark level lines",
+   "note": "Mark 41-1/2 in above the floor on all three walls: the top of the rails' bases and the ledger. Check it clears both machines. Pull the machines out.",
+   "show": [
+    "walls"
+   ]
+  },
+  {
+   "title": "Screw up the side rails",
+   "note": "4 in screws into studs. Tongues on top, stopped end to the front. Check both are level and parallel; panel width must suit the measured gap.",
+   "moves": [
+    {
+     "add": "rail_r",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "rail_l",
+     "on": "walls",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw up the back ledger",
+   "note": "3 in screws into studs, top level with the rail bases.",
+   "moves": [
+    {
+     "add": "back_rail",
+     "on": "walls",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Hang both cabinets",
+   "note": "Bottoms 61 in above floor, tight to the back wall, 1 in off each side wall so the door pulls clear it. Prop on a temporary cleat, with a helper. Screw through back and hanging strips into studs, top and bottom. No stud behind a cabinet? Add a wall cleat first.",
+   "moves": [
+    {
+     "add": "cab_r",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "cab_l",
+     "on": "walls",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the filler strips",
+   "note": "Fill the 1 in gap at each side wall, set just behind the door face. Glue or pin to the cabinet side.",
+   "moves": [
+    {
+     "add": "filler_r",
+     "on": "cab_r",
+     "from": "-y"
+    },
+    {
+     "add": "filler_l",
+     "on": "cab_l",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit flanges and drop in rod",
+   "note": "Screw the closed flange to the left cabinet's inner side and the open-top one to the right, centers 80 in above floor and 9 in out from the back wall. Put one rod end in the closed flange, then lower the other into the open one.",
+   "moves": [
+    {
+     "add": "flange_l",
+     "on": "cab_l",
+     "from": "-y"
+    },
+    {
+     "add": "flange_r",
+     "on": "cab_r",
+     "from": "-y"
+    },
+    {
+     "add": "rod",
+     "on": "cab_r",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Hang the cabinet doors",
+   "note": "Adjust hinges for an even gap.",
+   "moves": [
+    {
+     "add": "door_r",
+     "on": "cab_r",
+     "from": "-y"
+    },
+    {
+     "add": "door_l",
+     "on": "cab_l",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Set the machines back",
+   "note": "Washer right, dryer left, 4 in off the back wall. Connect, level and run a spin cycle. Nothing should touch the rails.",
+   "moves": [
+    {
+     "add": "washer",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "dryer",
+     "on": "walls",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the counter panels",
+   "note": "Back panel first, then front, each from the front, held level. Each is about 37 lb and 58 in wide: use two people. Do not sit or stand on them.",
+   "moves": [
+    {
+     "add": "panel_b",
+     "on": "rail_r",
+     "from": "-y"
+    },
+    {
+     "add": "panel_f",
+     "on": "rail_r",
+     "from": "-y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "rod"
+ ]
+}

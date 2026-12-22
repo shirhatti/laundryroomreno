@@ -1,0 +1,10 @@
+partdown 2
+part "Cabinet filler strip" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#f1ede4"
+  made by saw then coat
+  sketch face on xz(-171.45) { outline = rect(25.4, 762, center: [723.9, 1930.4]) }
+  // why: holds the cabinet off the side wall so the door pull clears it
+  strip = extrude(face, 19.05, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Hanging rod" {
+  material "304 stainless"
+  color "#aab0b8"
+  made by saw
+  or bought
+  sketch ring on yz(-323.85) { outline = circle(d: 25.4, center: [228.6, 2032]) - circle(d: 22.86, center: [228.6, 2032]) }
+  // tube resting in the two cabinet sockets
+  tube1 = extrude(ring, 647.7)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

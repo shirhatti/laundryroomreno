@@ -1,0 +1,17 @@
+{
+  "name": "laundryroomreno",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:model": "node tools/build-model.mjs",
+    "build:viewer": "esbuild viewer/viewer.js --bundle --minify --format=esm --legal-comments=eof --outfile=docs/viewer.js && cp viewer/index.html docs/index.html",
+    "build": "npm run build:model && npm run build:viewer",
+    "serve": "python3 -m http.server 8123 --directory docs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "manifold-3d": "^4.0.0",
+    "three": "^0.188.0"
+  }
+}

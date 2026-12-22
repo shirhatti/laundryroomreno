@@ -1,0 +1,13 @@
+partdown 2
+part "Cabinet door" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#8fa396"
+  made by saw then drill then coat
+  sketch face on xz(-171.45) { outline = rect(377.825, 758.825, center: [543.56, 1930.4]) }
+  // flat slab door
+  slab = extrude(face, 19.05)
+  sketch pull on xz(-152.4) { outline = slot(from: [393.7, 1625.6], to: [393.7, 1752.6], width: 15.24) }
+  // door pull near the lower inner corner
+  handle = extrude(pull, 22.86)
+  frame hinge = place(origin: [732.4725, 152.4, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

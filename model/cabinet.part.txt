@@ -1,0 +1,24 @@
+partdown 2
+part "Wall cabinet" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  color "#f1ede4"
+  made by saw then drill then glue
+  sketch plan on xy(1549.4) { outline = rect(381, 285.75, center: [543.56, 314.325]) }
+  // cabinet box
+  box = extrude(plan, 762)
+  sketch inside on xz(-171.45) { outline = rect(342.9, 723.9, center: [543.56, 1930.4]) }
+  // hollow, leaving a 1/4 inch back
+  cavity = cut(inside, depth: 279.4)
+  sketch shelf_plan on xy(1920.875) { outline = rect(342.9, 266.7, center: [543.56, 317.5]) }
+  // middle shelf
+  shelf = extrude(shelf_plan, 19.05)
+  sketch cleats on xz(-431.8) {
+    top_cleat = rect(342.9, 76.2, center: [543.56, 2254.25])
+    low_cleat = rect(342.9, 76.2, center: [543.56, 1606.55])
+  }
+  // why: solid strips to screw through, since the thin back cannot carry the load
+  hang = extrude(cleats, 19.304, down: true)
+  // two screws per cleat into wall studs
+  screws = hole(box.back, at: [[-431.8, 2260.6], [-660.4, 2260.6], [-431.8, 1600.2], [-660.4, 1600.2]], d: 6.35, depth: 26.67)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

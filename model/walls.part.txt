@@ -1,0 +1,12 @@
+partdown 2
+part "Closet walls" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: closet size is a guess, 58 wide x 36 deep x 96 high
+  sketch plan on xy { outline = polygon([[-749.3, -457.2], [-736.6, -457.2], [-736.6, 457.2], [736.6, 457.2], [736.6, -457.2], [749.3, -457.2], [749.3, 469.9], [-749.3, 469.9]]) }
+  // the three closet walls
+  walls = extrude(plan, 2438.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

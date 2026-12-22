@@ -1,0 +1,16 @@
+partdown 2
+part "Closed rod flange" {
+  material "304 stainless"
+  color "#8d939b"
+  bought
+  designation "Closed rod flange, for 1 inch rod"
+  sketch disc on yz(-327.66) { outline = circle(d: 50.8, center: [228.6, 2032]) }
+  // plate screwed to the cabinet side
+  plate = extrude(disc, 3.175)
+  sketch ring on yz(-324.485) { outline = circle(d: 33.02, center: [228.6, 2032]) - circle(d: 26.162, center: [228.6, 2032]) }
+  // cup that holds the rod end
+  cup = extrude(ring, 12.7)
+  // two wood screws, 5/8 inch long
+  screws = hole(plate.right, at: [[248.92, 2032], [208.28, 2032]], d: 4.318)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
