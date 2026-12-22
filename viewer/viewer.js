@@ -22,7 +22,7 @@ const INK = 0x22303a;
 start().catch((err) => {
   console.error(err);
   status.hidden = false;
-  status.innerHTML = '<p>The 3D view could not start in this browser. Here is a still picture.</p><img src="preview.png" alt="Laundry closet model">';
+  status.innerHTML = `<p>The 3D view could not load. Try reloading the page. Here is a still picture.</p><img src="${PREVIEW_URL}" alt="Laundry closet model">`;
 });
 
 async function start() {
@@ -53,7 +53,7 @@ async function start() {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const gltf = await new GLTFLoader().loadAsync('model.glb');
+  const gltf = await new GLTFLoader().loadAsync(MODEL_URL);
   scene.add(gltf.scene);
   const closet = gltf.scene.getObjectByName('closet'); // mm, Z up, front facing -Y
   const parts = Object.fromEntries(closet.children.map((n) => [n.name, n]));

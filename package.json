@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build:model": "node tools/build-model.mjs",
-    "build:viewer": "esbuild viewer/viewer.js --bundle --minify --format=esm --legal-comments=eof --outfile=docs/viewer.js && cp viewer/index.html docs/index.html",
+    "build:viewer": "node tools/build-viewer.mjs",
     "build": "npm run build:model && npm run build:viewer",
     "serve": "python3 -m http.server 8123 --directory docs"
   },
