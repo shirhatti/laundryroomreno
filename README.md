@@ -13,6 +13,7 @@ This is the first of two planned options. It has no mini rack, and assumes a sho
 ## Options and open questions
 
 - **What goes behind the main counter?** The recommendation, and what is drawn, is a notched strip that lifts out. The other choice is an open gap of about 6" with a small lip along the counter's back edge. The main counter is the same either way. If the measured boxes need cutouts that take up most of the strip, the gap is better.
+- **One main panel or two?** One is drawn. In a computer check at these guessed sizes it comes out, but with only about 0.1" between the side walls at the first tilt. The recommendation is two halves that meet on a floor-standing support between the machines. That support is not drawn or tested yet.
 - **With or without a mini rack?** Only the version without one is drawn so far.
 
 ## What is here
@@ -21,7 +22,7 @@ This is the first of two planned options. It has no mini rack, and assumes a sho
 |---|---|
 | `drawings/` | 2D plans and side section: `laundry.py` (ezdxf) and the PDF and DXF it writes |
 | `model/` | 3D model source in Partdown, the language used by Claude's 3D Builds. Sizes are in mm. |
-| `tools/` | Turns `model/` into `docs/model.glb` |
+| `tools/` | Turns `model/` into `docs/model.glb`; `fit_check.cpp` checks whether the counter can be carried out |
 | `viewer/` | Source of the three.js viewer |
 | `docs/` | The built site, served by GitHub Pages |
 

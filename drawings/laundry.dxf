@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.5078703705
+2461397.5115393517
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.5078703705
+2461397.511550926
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1EE
+1EF
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{B16070DF-843E-4623-BE60-6B96D592FA16}
+{FEFEFEDC-DDBA-426D-B58A-843766174309}
   9
 $VERSIONGUID
   2
-{FAC98175-2982-4EE2-8A6F-ABAB231AF2D3}
+{3D110689-84C1-4D60-B624-D09C1AD33635}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -3113,7 +3113,7 @@ ACAD
   0
 APPID
   5
-1EB
+1EC
 330
 3
 100
@@ -3127,7 +3127,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1EC
+1ED
 330
 3
 100
@@ -14227,7 +14227,7 @@ AcDbText
  40
 2.0
   1
-The panel is 67-7/8" long and the open doors leave less than that. Check that it can be tilted in.
+The 67-7/8" panel comes out only by raising one end, with about 0.1" to spare between the walls.
  11
 96.0
  21
@@ -14259,11 +14259,43 @@ AcDbText
  40
 2.0
   1
-A closet wider than drawn needs the counter's thickness and support checked again.
+OPEN QUESTION: split it into two halves that meet on a floor-standing support between the machines.
  11
 96.0
  21
 -105.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1EB
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+96.0
+ 20
+-109.6
+ 30
+0.0
+ 40
+2.0
+  1
+A closet wider than drawn needs the counter's thickness and support checked again.
+ 11
+96.0
+ 21
+-109.6
  31
 0.0
 100
@@ -15361,7 +15393,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1ED
+1EE
   0
 DICTIONARYVAR
   5
@@ -15373,7 +15405,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-22T20:11:20.032327+00:00
+1.4.5 @ 2026-12-22T20:16:37.990334+00:00
   0
 VISUALSTYLE
   5
@@ -21927,7 +21959,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-1ED
+1EE
 330
 2D
 100
@@ -21935,7 +21967,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-22T20:11:20.041351+00:00
+1.4.5 @ 2026-12-22T20:16:38.001590+00:00
   0
 ENDSEC
   0

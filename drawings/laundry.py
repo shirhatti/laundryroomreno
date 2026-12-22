@@ -249,7 +249,8 @@ for i, line in enumerate([
     "Main panel: screwed up from below through the side ledgers. Rear holes are slots.",
     "Strip: loose, with a finger hole and cutouts for the valves and drain. Do not fasten.",
     "OPEN QUESTION: instead of the strip and arms, leave the gap open, with a small lip on the panel's back edge.",
-    f"The panel is {inches(PANEL_W)} long and the open doors leave less than that. Check that it can be tilted in.",
+    f"The {inches(PANEL_W)} panel comes out only by raising one end, with about 0.1\" to spare between the walls.",
+    "OPEN QUESTION: split it into two halves that meet on a floor-standing support between the machines.",
     "A closet wider than drawn needs the counter's thickness and support checked again.",
 ]):
     left(line, X-22, F-12-3.8*i, 2.0)
