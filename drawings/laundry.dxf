@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.4928125
+2461397.4942939817
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.4928125
+2461397.4942939817
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-16E
+173
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{7232389E-0B0F-4486-B88A-5F9FA1007562}
+{79DFFE45-DAEA-40E7-9747-274382AEE008}
   9
 $VERSIONGUID
   2
-{E4274D9B-8ADC-40A1-95FB-65BA81A4A85D}
+{FD086095-74E2-40AF-965F-009418744A9C}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -3113,7 +3113,7 @@ ACAD
   0
 APPID
   5
-16B
+170
 330
 3
 100
@@ -3127,7 +3127,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-16C
+171
 330
 3
 100
@@ -7563,7 +7563,7 @@ AcDbMText
  71
 5
   1
-43" VERIFY
+43" NOT SETTLED
   7
 OpenSansCondensed-Light
  50
@@ -8203,7 +8203,7 @@ AcDbText
  40
 2.2
   1
-2 folding pocket doors (verify type)
+2 pairs of bifold doors, folding out
  72
 1
  11
@@ -9109,7 +9109,7 @@ AcDbText
  40
 1.5
   1
-cabinet above
+NOT SETTLED
  72
 1
  11
@@ -9169,7 +9169,7 @@ AcDbEntity
 100
 AcDbText
  10
-38.5
+41.0
  20
 -59.4
  30
@@ -9177,11 +9177,11 @@ AcDbText
  40
 1.6
   1
-LIFT-OUT STRIP
+STRIP, NOT SETTLED
  72
 1
  11
-38.5
+41.0
  21
 -59.4
  31
@@ -10339,7 +10339,7 @@ EZDXF
  71
 5
   1
-43" VERIFY
+43" NOT SETTLED
 100
 AcDbAlignedDimension
  13
@@ -10647,7 +10647,7 @@ AcDbText
  40
 2.0
   1
-Concept, not for construction. Measure the closet first.
+Concept, not for construction. The closet looks larger than drawn: measure it first.
  11
 78.0
  21
@@ -10679,7 +10679,7 @@ AcDbText
  40
 2.0
   1
-Ledgers: 1-1/2" x 1-1/2" x 1/4" steel angle, screwed into studs on both sides
+NOT SETTLED: counter height, back ledger and strip. The valve box, drain box and
  11
 78.0
  21
@@ -10711,7 +10711,7 @@ AcDbText
  40
 2.0
   1
-and the back. Nothing stands on the floor. A qualified person must check the
+outlet on the back wall look close to counter height.
  11
 78.0
  21
@@ -10743,7 +10743,7 @@ AcDbText
  40
 2.0
   1
-studs, screws and ledgers.
+NOT SETTLED: right-hand cabinet, rod and right ledger. Equipment already on the
  11
 78.0
  21
@@ -10775,7 +10775,7 @@ AcDbText
  40
 2.0
   1
-Main panel: screwed up from below through the side ledgers. Rear holes are slots.
+right wall looks to be in the way, and its door must still open.
  11
 78.0
  21
@@ -10807,7 +10807,7 @@ AcDbText
  40
 2.0
   1
-Strip: loose, with a finger hole. Do not fasten.
+A wider counter bends more, so recheck its thickness and support once measured.
  11
 78.0
  21
@@ -10839,7 +10839,7 @@ AcDbText
  40
 2.0
   1
-With the strip out, the clear gap to the valves is about 4" front to back (VERIFY).
+Ledgers: 1-1/2" x 1-1/2" x 1/4" steel angle, screwed into studs on both sides
  11
 78.0
  21
@@ -10871,7 +10871,7 @@ AcDbText
  40
 2.0
   1
-Set the strip depth once the shutoff valves are located.
+and the back. Nothing stands on the floor. A qualified person must check the
  11
 78.0
  21
@@ -10903,11 +10903,171 @@ AcDbText
  40
 2.0
   1
-The strip is 57-1/2" long. Check that it can pass the folded pocket doors.
+studs, screws and ledgers.
  11
 78.0
  21
 -136.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+16B
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+78.0
+ 20
+-139.6
+ 30
+0.0
+ 40
+2.0
+  1
+Main panel: screwed up from below through the side ledgers. Rear holes are slots.
+ 11
+78.0
+ 21
+-139.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+16C
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+78.0
+ 20
+-143.2
+ 30
+0.0
+ 40
+2.0
+  1
+Strip: loose, with a finger hole. Do not fasten.
+ 11
+78.0
+ 21
+-143.2
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+16D
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+78.0
+ 20
+-146.8
+ 30
+0.0
+ 40
+2.0
+  1
+With the strip out, the clear gap to the valves is about 4" front to back (VERIFY).
+ 11
+78.0
+ 21
+-146.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+16E
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+78.0
+ 20
+-150.4
+ 30
+0.0
+ 40
+2.0
+  1
+Set the strip depth once the shutoff valves are located.
+ 11
+78.0
+ 21
+-150.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+16F
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+78.0
+ 20
+-154.0
+ 30
+0.0
+ 40
+2.0
+  1
+The strip is 57-1/2" long. Check that it can pass the open bifold doors.
+ 11
+78.0
+ 21
+-154.0
  31
 0.0
 100
@@ -12005,7 +12165,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-16D
+172
   0
 DICTIONARYVAR
   5
@@ -12017,7 +12177,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-22T19:49:39.909005+00:00
+1.4.5 @ 2026-12-22T19:51:47.819593+00:00
   0
 VISUALSTYLE
   5
@@ -18571,7 +18731,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-16D
+172
 330
 2D
 100
@@ -18579,7 +18739,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-22T19:49:39.928349+00:00
+1.4.5 @ 2026-12-22T19:51:47.829205+00:00
   0
 ENDSEC
   0

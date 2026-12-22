@@ -6,15 +6,15 @@
  "before": [
   {
    "title": "Measure the real closet",
-   "note": "Every closet size here is a guess (58 in wide, 36 in deep). Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
+   "note": "Do not cut anything yet. Every closet size here is a guess (58 in wide, 36 in deep), and the real closet looks larger. A wider counter bends more, so its thickness and support must be checked again. Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
   },
   {
    "title": "Check machine height and hookups",
-   "note": "Level the washer and dryer, then measure to the top. The steel ledgers start at 40 in, about 1 in above. Keep them clear of the valve box, outlet and dryer duct."
+   "note": "Level the washer and dryer, then measure to the top. The steel ledgers start at 40 in, about 1 in above. The valve box, drain box and outlet on the back wall look close to counter height, so the counter height, back ledger and strip are not settled."
   },
   {
-   "title": "Check the door pockets",
-   "note": "Open both doors fully. Their tracks and panels must not overlap the side ledgers, counter panels or cabinet doors. Check that a 57-1/2 in strip can be turned and carried out."
+   "title": "Check the right wall and doors",
+   "note": "Equipment already on the right wall looks to be in the way of the right cabinet, and perhaps the right ledger. Its door must still open. Open both bifold doors fully and check that they clear the counter and cabinets. Check that a 57-1/2 in strip can be turned and carried out."
   },
   {
    "title": "Find the shutoff valves",

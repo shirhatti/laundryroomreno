@@ -6,7 +6,9 @@ A butcher block counter above the washer and dryer, with a cabinet on each side 
 
 [![3D model of the laundry closet](docs/preview.png)](https://shirhatti.github.io/laundryroomreno/)
 
-> **Concept only. Do not build from this.** The closet has not been measured: 58" × 36" × 96" is a guess, and so is the dryer model. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the ledgers. The folding pocket doors are not in the 3D model yet.
+> **Concept only. Do not build from this.** The closet has not been measured: 58" × 36" × 96" is a guess, and so is the dryer model. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the ledgers. The bifold doors are not in the 3D model yet.
+>
+> **Not settled:** photos show that the closet is probably larger than drawn, that equipment on the right wall looks to block the right-hand cabinet and rod, and that the water, drain and power connections on the back wall look close to the counter height. The counter height, back strip and right-hand cabinet will change once the closet is measured.
 
 ## What is here
 

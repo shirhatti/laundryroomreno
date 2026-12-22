@@ -15,6 +15,8 @@ const GROUPS = {
   counter: ['ledger_r', 'ledger_l', 'ledger_b', 'panel', 'cleat', 'strip'],
   cabinets: ['cab_r', 'cab_l', 'door_r', 'door_l', 'rod', 'flange_l', 'flange_r', 'filler_r', 'filler_l'],
 };
+// Photos of the closet show fixtures where these are drawn, so they are ghosted.
+const UNSETTLED = ['cab_r', 'door_r', 'filler_r', 'flange_r', 'flange_l', 'rod', 'ledger_r', 'ledger_b', 'strip'];
 const INK = 0x22303a;
 
 start().catch((err) => {
@@ -202,6 +204,10 @@ function finish(name, mesh) {
     m.color.set(0xffffff);
     m.roughness = 0.55;
   }
+  if (UNSETTLED.includes(name)) {
+    Object.assign(m, { transparent: true, opacity: 0.35, depthWrite: false });
+    mesh.castShadow = false;
+  }
   mesh.add(edges);
 }
 
@@ -270,7 +276,7 @@ function inches(mm) {
 }
 
 function addSizes(group, room, size) {
-  const verify = ' <b>VERIFY</b>';
+  const verify = ' <b>VERIFY</b>', unsettled = ' <b>NOT SETTLED</b>';
   const ink = new THREE.LineBasicMaterial({ color: 0x24566b });
   const tag = (html, x, y, z) => {
     const el = document.createElement('div');
@@ -299,13 +305,14 @@ function addSizes(group, room, size) {
   span(`Closet width ${inches(max.x - min.x)}${verify}`, [min.x, min.y - 190, 0], [max.x, min.y - 190, 0], [0, 1, 0]);
   span(`Depth ${inches(max.y - min.y)}${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
   span(`Height ${inches(max.z)}${verify}`, [min.x - 150, min.y, 0], [min.x - 150, min.y, max.z], [1, 0, 0]);
-  span(`Counter top ${inches(counterTop)}${verify}`, [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
+  span(`Counter top ${inches(counterTop)}${unsettled}`, [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
 
   const front = (b, z) => [(b.min.x + b.max.x) / 2, b.min.y, z];
   name('dryer', 'Dryer<br>model <b>VERIFY</b>', ...front(size.dryer, 800));
   name('washer', 'Washer<br>LG WM4000HWA', ...front(size.washer, 800));
-  name('cab_l', `Cabinet, each<br>${inches(cab.x)} W × ${inches(cab.z)} H${verify}`, ...front(size.door_l, 2060));
-  name('rod', `Rod ${inches(rodZ)} up${verify}`, 60, size.rod.min.y, rodZ - 110);
+  name('cab_l', `Left cabinet<br>${inches(cab.x)} W × ${inches(cab.z)} H${verify}`, ...front(size.door_l, 2060));
+  name('cab_r', `Right cabinet<br>${unsettled}`, ...front(size.door_r, 1700));
+  name('rod', `Rod${unsettled}`, 60, size.rod.min.y, rodZ - 110);
   const depth = (b) => inches(b.max.y - b.min.y);
   const onTop = (part, html, x) => {
     const b = size[part];
@@ -313,6 +320,6 @@ function addSizes(group, room, size) {
     tags.at(-1).onTop = true;
   };
   onTop('panel', `Main panel, ${depth(size.panel)} deep${verify}`, 0);
-  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, 60);
+  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${unsettled}`, 60);
   return { spans, tags };
 }

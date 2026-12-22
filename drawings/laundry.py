@@ -1,6 +1,9 @@
 """Laundry closet drawings. Units: inches. Values marked VERIFY are guesses.
 Run: pip install ezdxf matplotlib && python laundry.py
 
+The counter height, back strip and right-hand cabinet are NOT SETTLED: photos of the
+closet show fixtures where they are drawn, and the closet looks larger than this.
+
 Three views on one sheet: machine plan, counter plan, and a section from the side.
 """
 import ezdxf
@@ -13,7 +16,7 @@ REAR_GAP = 4         # hoses / vent
 SIDE_GAP = 1
 APPL_W = 27
 WASHER_D = 30.25     # LG WM4000HWA
-DRYER_D = 30.125     # assumes LG DLEX4000W
+DRYER_D = 30.125     # VERIFY: placeholder, dryer model unknown
 DOOR_OPEN_D = 55     # washer depth, door open
 MACHINE_H = 39
 
@@ -66,7 +69,7 @@ msp.add_lwpolyline([(0, 0), (0, ROOM_D), (ROOM_W, ROOM_D), (ROOM_W, 0)])
 
 # front opening
 msp.add_line((0, 0), (ROOM_W, 0), dxfattribs=dashed)
-text("2 folding pocket doors (verify type)", ROOM_W/2, -3)
+text("2 pairs of bifold doors, folding out", ROOM_W/2, -3)
 
 appliance(SIDE_GAP, DRYER_D, "DRYER")
 appliance(ROOM_W - SIDE_GAP - APPL_W, WASHER_D, "WASHER")
@@ -125,9 +128,10 @@ box(ANGLE, Y+ROOM_D-ANGLE, ROOM_W-ANGLE, Y+ROOM_D, **dashed)
 box(ANGLE+0.125, Y+cleat_back-CLEAT_D, ROOM_W-ANGLE-0.125, Y+cleat_back, **dashed)
 for x in (CAB_SIDE, ROOM_W-CAB_SIDE-CAB_W):
     box(x, Y+ROOM_D-CAB_D, x+CAB_W, Y+ROOM_D, **dashed)
-    text("cabinet above", x+CAB_W/2, Y+ROOM_D-CAB_D+1.8, 1.5)
+    settled = x < ROOM_W / 2
+    text("cabinet above" if settled else "NOT SETTLED", x+CAB_W/2, Y+ROOM_D-CAB_D+1.8, 1.5)
 text("MAIN PANEL (stays put)", ROOM_W/2, Y+PANEL_FRONT+10)
-text("LIFT-OUT STRIP", ROOM_W/2 + 9.5, Y+strip_front+STRIP_D/2-0.4, 1.6)
+text("STRIP, NOT SETTLED", ROOM_W/2 + 12, Y+strip_front+STRIP_D/2-0.4, 1.6)
 size((panel_x, Y+PANEL_FRONT), (panel_x+PANEL_W, Y+PANEL_FRONT), (0, Y-5))
 size((strip_x, Y+strip_back), (strip_x+STRIP_W, Y+strip_back), (0, Y+ROOM_D+7))
 size((panel_x, Y+PANEL_FRONT), (panel_x, Y+panel_back), (-7, 0), 90)
@@ -159,7 +163,7 @@ note("back ledger, steel angle", (X+ROOM_D-0.2, F+under-0.8), (N, F+COUNTER_H+4)
 note("side ledger behind (dashed), steel angle", (X+panel_back-6, F+under-1.2), (N, F+COUNTER_H-7))
 note("maple cleat, glued and screwed to main panel", (X+cleat_back-0.5, F+under-0.5), (N, F+COUNTER_H-12))
 size((X, F), (X, F+ROOM_H), (X-20, 0), 90)
-size((X+PANEL_FRONT, F), (X+PANEL_FRONT, F+COUNTER_H), (X-8, 0), 90)
+dim((X+PANEL_FRONT, F), (X+PANEL_FRONT, F+COUNTER_H), (X-8, 0), 90, inches(COUNTER_H) + " NOT SETTLED")
 size((X+ROOM_D-CAB_D, F+COUNTER_H), (X+ROOM_D-CAB_D, F+CAB_BOTTOM), (X+14, 0), 90)
 size((X+ROOM_D-CAB_D, F+CAB_BOTTOM+CAB_H), (X+ROOM_D, F+CAB_BOTTOM+CAB_H), (0, F+ROOM_H-1))
 
@@ -167,7 +171,12 @@ access = ROOM_D - ANGLE - cleat_back
 for i, line in enumerate([
     "NOTES",
     "Dashed lines are below or above the counter, or behind the section.",
-    "Concept, not for construction. Measure the closet first.",
+    "Concept, not for construction. The closet looks larger than drawn: measure it first.",
+    "NOT SETTLED: counter height, back ledger and strip. The valve box, drain box and",
+    "outlet on the back wall look close to counter height.",
+    "NOT SETTLED: right-hand cabinet, rod and right ledger. Equipment already on the",
+    "right wall looks to be in the way, and its door must still open.",
+    "A wider counter bends more, so recheck its thickness and support once measured.",
     'Ledgers: 1-1/2" x 1-1/2" x 1/4" steel angle, screwed into studs on both sides',
     "and the back. Nothing stands on the floor. A qualified person must check the",
     "studs, screws and ledgers.",
@@ -175,7 +184,7 @@ for i, line in enumerate([
     "Strip: loose, with a finger hole. Do not fasten.",
     f"With the strip out, the clear gap to the valves is about {inches(access)} front to back (VERIFY).",
     "Set the strip depth once the shutoff valves are located.",
-    f"The strip is {inches(STRIP_W)} long. Check that it can pass the folded pocket doors.",
+    f"The strip is {inches(STRIP_W)} long. Check that it can pass the open bifold doors.",
 ]):
     left(line, X - 22, F - 12 - 3.6*i, 2.0)
 
