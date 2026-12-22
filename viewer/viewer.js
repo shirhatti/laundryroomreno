@@ -7,6 +7,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const stage = document.querySelector('main');
 const status = document.querySelector('#status');
+const slider = (id) => document.querySelector(`#${id}`);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
 const GROUPS = {
@@ -23,8 +24,11 @@ const MOVES = {
   bifolds: ['leaf_l', 'leaf_l2', 'leaf_r', 'leaf_r2'],
   doors: ['door_l', 'door_r'],
   wiring: ['wiring_lid'],
-  strip: ['strip'],
+  strip: ['strip', 'two_halves_strip'],
+  slide: [], // filled from the model
 };
+// Parts of the two-half counter that belong with the back strip.
+const WITH_STRIP = /^two_halves_(strip|arm_)/;
 const INK = 0x22303a;
 
 start().catch((err) => {
@@ -65,6 +69,11 @@ async function start() {
   scene.add(gltf.scene);
   const closet = gltf.scene.getObjectByName('closet'); // mm, Z up, front facing -Y
   const parts = Object.fromEntries(closet.children.map((n) => [n.name, n]));
+  for (const [name, { userData: { option, joint } }] of Object.entries(parts)) {
+    if (option !== 'two_halves') continue;
+    GROUPS[WITH_STRIP.test(name) ? 'strip' : 'counter'].push(name);
+    if (/^slide_/.test(joint?.follows ?? joint?.name)) MOVES.slide.push(name);
+  }
   for (const name of Object.values(GROUPS).flat()) if (!parts[name]) throw new Error(`Model has no ${name}`);
   const joints = Object.fromEntries(Object.values(parts).filter((p) => p.userData.joint).map((p) => [p.userData.joint.name, p]));
 
@@ -156,7 +165,13 @@ async function start() {
 
   const stripTag = tags.find((t) => t.part === 'strip');
   stripTag.z = stripTag.label.position.z;
-  const update = () => {
+  const update = (event) => {
+    const option = document.querySelector('[name=counter]:checked').value;
+    // The strip has to be out before the halves can slide.
+    if (event?.target === slider('slide') && Number(slider('slide').value)) slider('strip').value = 100;
+    if (option === 'one' || Number(slider('strip').value) < 100) slider('slide').value = 0;
+    slider('slide').disabled = option === 'one';
+    stripTag.part = option === 'one' ? 'strip' : 'two_halves_strip';
     for (const [slider, names] of Object.entries(MOVES)) {
       const share = document.querySelector(`#${slider}`).value / 100;
       for (const name of names) {
@@ -164,8 +179,12 @@ async function start() {
         parts[name].matrix.copy(moved(parts[name].userData.joint, share, joints));
       }
     }
-    stripTag.label.position.z = stripTag.z + parts.strip.matrix.elements[14];
-    for (const input of $$('[data-group]')) groups[input.dataset.group].forEach((o) => { o.visible = input.checked; });
+    stripTag.label.position.z = stripTag.z + parts[stripTag.part].matrix.elements[14];
+    for (const box of $$('[data-group]')) {
+      for (const o of groups[box.dataset.group]) {
+        o.visible = box.checked && (!o.userData.option || o.userData.option === option);
+      }
+    }
     redraw();
   };
   $$('aside input').forEach((i) => i.addEventListener('input', update));
@@ -182,7 +201,7 @@ function moved(joint, share, joints) {
   const own = new THREE.Matrix4();
   if (joint.type === 'prismatic') own.setPosition(axis.multiplyScalar(travel));
   else own.makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(axis, THREE.MathUtils.degToRad(travel))).multiply(new THREE.Matrix4().makeTranslation(at.negate()));
-  return lead ? moved(lead, share, joints).multiply(own) : own;
+  return joint.rides ? moved(lead, share, joints).multiply(own) : own;
 }
 
 // The walls are a U-shaped slab, so the room is what lies inside its thickness.
@@ -208,9 +227,9 @@ function finish(name, mesh) {
   m.polygonOffset = true;
   m.polygonOffsetFactor = m.polygonOffsetUnits = 1;
   if (/^(rod|flange)/.test(name)) Object.assign(m, { metalness: 0.9, roughness: 0.3 });
-  if (/^(ledger|arm)/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
+  if (/^(two_halves_)?(ledger|arm|hook|seam|floor_ch|wall_ch)/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
   if (/^(washer|dryer)$/.test(name)) m.roughness = 0.4;
-  if (/^(panel|strip)$/.test(name)) {
+  if (/^(two_halves_)?(panel|strip|half_.)$/.test(name)) {
     woodUVs(mesh.geometry);
     m.map = butcherBlock();
     m.color.set(0xffffff);
@@ -334,6 +353,10 @@ function addSizes(group, room, size) {
     tags.at(-1).onTop = true;
   };
   onTop('panel', `Main panel, ${depth(size.panel)} deep${verify}`, 0);
+  for (const [part, side] of [['two_halves_half_l', 'Left'], ['two_halves_half_r', 'Right']]) {
+    const { min: a, max: b } = size[part];
+    onTop(part, `${side} half, ${inches(b.x - a.x)} long${verify}`, (a.x + b.x) / 2);
+  }
   onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, -350);
   return { spans, tags };
 }

@@ -1,0 +1,82 @@
+{
+ "title": "Lean, left half",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 3.175,
+ "body": "half_l",
+ "dependsOn": [
+  "ledger_l",
+  "seam_l",
+  "upright"
+ ],
+ "partMaterial": "Maple butcher block",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 636146462,
+  "yieldWhenRun": 35,
+  "others": "d1u5k9zb2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse 4nyak ejsi5 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap 1jx1p ymgbf 6.94 3320000 844.5 25.4 28.6 1028.7,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,u37xd 1k8cb iahw7 12.6 57400000 0 0 26.8 528.6,v46oo,xurny,zj4j0",
+  "touchedWhenRun": [1,1,0,0,0],
+  "ranOn": "d1u5k9zb2166136261z 3109364138 1719169895 [0,0,1] 1453667279 1"
+ },
+ "partBox": [
+  [-836.61,-406.4,1054.1],
+  [-0.8,304.8,1098.55]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Side ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-836.61,-406.4,1054.1] to [-0.8,304.8,1054.1] 9jei-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-836.61,-800.1],
+    "y": [-400,304.8]
+   }
+  },
+  {
+   "name": "Seam support",
+   "faces": [
+    "slab flat [0,0,-1] from [-836.61,-406.4,1054.1] to [-0.8,304.8,1054.1] 9jei-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-47.6,-15.9],
+    "y": [-400,304.8]
+   }
+  },
+  {
+   "name": "Seam hook",
+   "faces": [
+    "slab flat [0,0,-1] from [-836.61,-406.4,1054.1] to [-0.8,304.8,1054.1] 9jei-lpm3-100-@4tj3"
+   ],
+   "between": {
+    "x": [-87.6,-49.6],
+    "y": [20,80]
+   }
+  },
+  {
+   "name": "Wall hook",
+   "faces": [
+    "slab flat [0,0,-1] from [-836.61,-406.4,1054.1] to [-0.8,304.8,1054.1] 9jei-lpm3-100-@4tj3"
+   ],
+   "between": {
+    "x": [-798.09,-760.09],
+    "y": [240,300]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Person leaning",
+   "faces": [
+    "slab flat [0,0,1] from [-836.61,-406.4,1098.55] to [-0.8,304.8,1098.55] 9jei-lpm3-100-@yjwq"
+   ],
+   "spot": [-418,-370,1098.55],
+   "newtons": [0,0,-889.644323]
+  }
+ ]
+}

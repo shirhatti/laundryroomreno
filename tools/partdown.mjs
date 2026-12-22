@@ -316,7 +316,7 @@ export function readAssembly(text) {
       // The first frame is the assembly's own, or one on a part already placed.
       const [first] = e.args, onPart = first.member && { use: first.ref, frame: first.member };
       if (!onPart && !frames[first.ref]) r.fail('unknown frame');
-      if (!!onPart !== !!e.opts.follows) r.fail('joint on a part that follows nothing');
+      if (onPart && !e.opts.follows) r.fail('joint on a part that follows nothing');
       asm.joints.push({
         name, type: e.call, frame: frames[first.ref], onPart, follows: e.opts.follows?.ref, ratio: e.opts.ratio,
         use: e.args[1].ref, on: e.args[1].member, limit: e.opts.limit?.range,

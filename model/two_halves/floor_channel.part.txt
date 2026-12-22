@@ -1,0 +1,10 @@
+partdown 2
+part "Floor channel" {
+  material "Aluminum 6063" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 145 MPa)
+  color "#b9bec2"
+  made by saw then drill
+  // 3/4 x 3/4 x 1/8 inch channel, so no wider than the upright; keeps the foot of the upright from moving sideways
+  sketch section on xz(-437) { outline = polygon([[-9.525, 0], [9.525, 0], [9.525, 19.05], [6.35, 19.05], [6.35, 3.175], [-6.35, 3.175], [-6.35, 19.05], [-9.525, 19.05]]) }
+  channel = extrude(section, 835)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

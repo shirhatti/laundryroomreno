@@ -24,7 +24,7 @@
   label { display: block; padding: 5px 0; cursor: pointer; }
   input { accent-color: var(--accent); }
   input[type="range"] { display: block; width: 100%; margin: 6px 0 4px; }
-  input[type="checkbox"] { width: 16px; height: 16px; margin: 0 9px 0 0; vertical-align: -3px; }
+  input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0 9px 0 0; vertical-align: -3px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   a { color: var(--accent); }
   nav a { display: block; padding: 4px 0; }
@@ -64,11 +64,16 @@
     <button type="button" data-view="top" aria-pressed="false">Top</button>
   </div>
 
+  <h2>Main counter</h2>
+  <label><input type="radio" name="counter" value="one" checked>One piece</label>
+  <label><input type="radio" name="counter" value="two_halves">Two halves that slide</label>
+
   <h2>Move</h2>
   <label>Close the bifold doors <input type="range" id="bifolds" min="0" max="100" value="0"></label>
   <label>Open cabinet doors <input type="range" id="doors" min="0" max="100" value="0"></label>
   <label>Open the wiring cabinet <input type="range" id="wiring" min="0" max="100" value="0"></label>
   <label>Lift out the back strip <input type="range" id="strip" min="0" max="100" value="0"></label>
+  <label>Slide the two halves forward <input type="range" id="slide" min="0" max="100" value="0"></label>
 
   <h2>Show</h2>
   <label><input type="checkbox" data-group="dims" checked>Sizes</label>
@@ -86,8 +91,9 @@
   <p><strong>Open gap of about 6″ with a small lip.</strong> Simpler to build, and the valves are always in reach, but things can still fall behind. Untick “Back strip and its arms” above to see the gap. The lip is not drawn.</p>
   <p>The main counter is the same either way, so the strip could be added later. If the measured boxes need cutouts that take up most of the strip, the gap is the better choice.</p>
   <h3>One main panel or two?</h3>
-  <p><strong>One panel (shown).</strong> In a computer check at these guessed sizes, it does come out past the cabinets and folded doors. But the first tilt leaves only about 0.1″ in total between the side walls, so a slightly uneven wall would jam it. It weighs about 84 lb.</p>
-  <p><strong>Two halves, left and right (recommended).</strong> Each is about 34″ long and 42 lb, and comes out with inches to spare. The seam would sit on a narrow floor-standing support between the machines, which needs a wide enough gap there. The support is not drawn or tested yet.</p>
+  <p><strong>One panel.</strong> In a computer check at these guessed sizes, it does come out past the cabinets and folded doors. But the first tilt leaves only about 0.1″ in total between the side walls, so a slightly uneven wall would jam it. It weighs about 84 lb. With 200 lb on the front edge, it bends an estimated 0.10″.</p>
+  <p><strong>Two halves, left and right (recommended).</strong> Pick “Two halves that slide” above to see them. Each is about 34″ long and 42 lb, and bends an estimated 0.015″ under the same load. They meet on a ¾″ upright that stands between the machines, so that gap must be measured first.</p>
+  <p>With the back strip out, each half slides 8″ forward without lifting, which leaves about 14″ open behind it. Steel hooks underneath are meant to stop it tipping, and a screw reached from the front locks it. The wall and floor screws have not been tested, and someone qualified should check them. The upright could also block a hose, cord or duct that crosses behind the machines.</p>
   <h3>With or without a mini rack?</h3>
   <p><strong>Without (shown).</strong> A shorter wiring cabinet on the right wall.</p>
   <p><strong>With.</strong> Not designed yet.</p>
@@ -103,6 +109,6 @@
   <div id="labels" aria-hidden="true"></div>
   <div id="status" role="status">Loading the model…</div>
 </main>
-<script type="module" src="viewer.js?v=ab9a8eb140"></script>
+<script type="module" src="viewer.js?v=32fc1c96cf"></script>
 </body>
 </html>

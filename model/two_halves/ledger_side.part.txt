@@ -1,0 +1,23 @@
+partdown 2
+part "Steel side ledger" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 250 MPa)
+  color "#8a9096"
+  made by saw then drill then coat
+  // why: 2 x 1-1/2 x 1/4 inch angle, long leg on the wall so the screws pull less; bottom sits 1/2 inch above the machines, and nothing stands on the floor
+  sketch angle on xz(-457.2) { outline = polygon([[736.6, 1003.3], [736.6, 1054.1], [698.5, 1054.1], [698.5, 1047.75], [730.25, 1047.75], [730.25, 1003.3]]) }
+  // runs from the back wall to 1/4 inch behind the counter's front edge
+  ledger = extrude(angle, 857.2)
+  // screws into the side wall studs; move them to suit the studs
+  screws = hole(ledger.left, at: [[355, 1036.6375], [-50.8, 1036.6375], [-330.2, 1036.6375]], d: 7.14375)
+  sketch gap_plan on xy(1054.1) {
+    lift_gap = rect(25, 66, center: [701, 170])
+    // flat-head bolt set flush, hanging below: stops the hook at 8 inches
+    stop_bolt = circle(d: 6.35, center: [706, 33])
+  }
+  // why: with the half 4 inches forward its hook lines up with this gap, so it can lift out
+  lift_gap = cut(gap_plan, depth: 6.35)
+  sketch corner_plan on xy(1054.1) { corner = polygon([[690, -410], [712, -410], [690, -388]]) }
+  // why: the slid-out half bears hardest on this front corner, so it is cut back and rounded over
+  front_corner = cut(corner_plan, depth: 6.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

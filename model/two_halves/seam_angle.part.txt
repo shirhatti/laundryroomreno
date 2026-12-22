@@ -1,0 +1,23 @@
+partdown 2
+part "Center support angle" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 250 MPa)
+  color "#8a9096"
+  made by saw then drill then coat
+  // same 1-1/2 x 1-1/2 x 1/4 inch angle as the side ledgers; one each side of the upright, tops level with the ledgers
+  sketch angle on xz(-453) { outline = polygon([[9.525, 1016], [15.875, 1016], [15.875, 1047.75], [47.625, 1047.75], [47.625, 1054.1], [9.525, 1054.1]]) }
+  angle_bar = extrude(angle, 853)
+  // five 1/4 inch bolts go through both angles and the upright
+  bolts = hole(angle_bar.left, at: [[350, 1031], [290, 1031], [80, 1031], [-180, 1031], [-410, 1031]], d: 7.14375)
+  sketch top_holes on xy(1054.1) {
+    hand_screw = circle(d: 7.14375, center: [30, -305])
+    // why: a flat-head bolt set flush here hangs below the steel and stops the hook at 8 inches
+    stop_bolt = circle(d: 6.35, center: [41, -187])
+    // why: with the half 4 inches forward its hook lines up with this gap, so it can lift out
+    lift_gap = rect(25, 66, center: [45.5, -50])
+  }
+  top_screws = cut(top_holes, depth: 6.35)
+  sketch corner_plan on xy(1054.1) { corner = polygon([[34, -410], [56, -410], [56, -388]]) }
+  // why: the slid-out half bears hardest on this front corner, so it is cut back and rounded over
+  front_corner = cut(corner_plan, depth: 6.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

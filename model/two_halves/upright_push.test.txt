@@ -1,0 +1,89 @@
+{
+ "title": "Machine nudge",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 12.7,
+ "body": "upright",
+ "dependsOn": [
+  "seam_r",
+  "seam_l",
+  "floor_channel"
+ ],
+ "partMaterial": "Birch plywood",
+ "partMade": {
+  "formedBy": "glue",
+  "mark": 3637985209,
+  "figuresMark": 1939548502,
+  "yieldWhenRun": 25,
+  "others": "d1u5k9zb2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse 9we2v rk8t8 5.82 2480000 28.6 0 26.5 1035,goj6p,i6nmi,ihqap,javou,jht75,my38c,o3opu,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny,zj4j0 qszeu 15x58 0.364 303000 0 0 19.5 9.5",
+  "touchedWhenRun": [0.71,1,1,0.98,0.73,0.7,0],
+  "ranOn": "d1u5k9zb2166136261z 4140028147 3715438976 [0,0,1] 4263668650 36"
+ },
+ "partBox": [
+  [-32,-400,3.6],
+  [32,453.5,1053.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Rear bolt",
+   "faces": [
+    "bolts hole [-1,0,0] from [-9.52,406.43,1027.43] to [9.52,413.57,1034.57] 0t7z-a9ww-314-6upd-6upd-@oa93"
+   ]
+  },
+  {
+   "name": "Floor channel right",
+   "faces": [
+    "board flat [1,0,0] from [6.1,-400,3.6] to [6.1,453.5,995] 0t7z-nq4e-4-z9zk-nl82-@dktf"
+   ],
+   "rests": true,
+   "between": {
+    "y": [-398,437],
+    "z": [3.6,19.05]
+   }
+  },
+  {
+   "name": "Floor channel left",
+   "faces": [
+    "board flat [-1,0,0] from [-6.1,-400,3.6] to [-6.1,453.5,995] 0t7z-xghk-4-tdod-n9wf-@u4p5"
+   ],
+   "rests": true,
+   "between": {
+    "y": [-398,437],
+    "z": [3.6,19.05]
+   }
+  },
+  {
+   "name": "Floor",
+   "faces": [
+    "board flat [0,0,-1] from [-6.1,-400,3.6] to [6.1,453.5,3.6] 0t7z-eww0-100-fvo8-97r9-@ldv0"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Head right",
+   "faces": [
+    "head flat [1,0,0] from [32,-400,994] to [32,453,1047.5] 0t7z-yz2g-100-3oxf-8pcn-@di3j"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Head left",
+   "faces": [
+    "head flat [-1,0,0] from [-32,-400,994] to [-32,453,1047.5] 0t7z-beti-100-nivu-54n0-@br7e"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Machine pushing",
+   "faces": [
+    "board flat [1,0,0] from [9.53,-400,20] to [9.53,437,994] 0t7z-zu0h-100-hiw5-nl82-@985p"
+   ],
+   "spot": [9.53,-365,520],
+   "newtons": [-444.822162,0,0]
+  }
+ ]
+}

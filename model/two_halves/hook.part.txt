@@ -1,0 +1,17 @@
+partdown 2
+part "Hold-down hook" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 250 MPa)
+  color "#6f767c"
+  made by saw then drill then coat
+  // two flat bars, 5/16 and 1/4 inch thick, screwed up under a counter half; x = 0 is the edge of the steel it hooks under
+  // why: stops the half tipping when it is slid forward, and guides it side to side
+  sketch side on xz(-30) { outline = polygon([[2, 1054.1], [2, 1046.2], [-13.6, 1046.2], [-13.6, 1039.85], [40, 1039.85], [40, 1054.1]]) }
+  bars = extrude(side, 60)
+  sketch screws on xy(1054.1) {
+    front = circle(d: 7.14375, center: [18, -18])
+    back = circle(d: 7.14375, center: [18, 18])
+  }
+  lag_screws = cut(screws, depth: 14.25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

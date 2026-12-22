@@ -1,0 +1,20 @@
+partdown 2
+part "Butcher block half" {
+  material "Maple butcher block" (density: 0.0007 g/mm3, modulus: 10000 MPa, yield: 35 MPa, ultimate: 90 MPa)
+  color "#d9a866"
+  made by saw then drill then coat
+  // local x = 0 is the seam; the left half is this one mirrored
+  param thick: length = 44.45 in 31.75..57.15 "Thickness"
+  param long: length = 886.6 in 500..1300 "Length, seam to wall"
+  // VERIFY: 28 inches deep, 1/32 inch short of the seam and 1/16 inch short of the wall
+  sketch plan on xy(1054.1) { outline = rect(long, 711.2, center: [0.8 + long / 2, -50.8]) }
+  slab = extrude(plan, thick)
+  // why: a hand screw comes up through the center support into one of these, reached from the front: one holds the half home, the other holds it slid 8 inches forward
+  sketch insert_plan on xy(1079.1) {
+    home = circle(d: 9.5, center: [30, -305])
+    forward = circle(d: 9.5, center: [30, -101.8])
+  }
+  inserts = cut(insert_plan, depth: 25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

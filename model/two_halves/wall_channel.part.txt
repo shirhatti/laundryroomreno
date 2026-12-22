@@ -1,0 +1,10 @@
+partdown 2
+part "Wall channel" {
+  material "Aluminum 6063" (density: 0.0027 g/mm3, modulus: 69000 MPa, yield: 145 MPa)
+  color "#b9bec2"
+  made by saw then drill
+  // 3/4 x 3/4 x 1/8 inch channel, so no wider than the upright; upright on the back wall, clear of the valve box
+  sketch section on xy { outline = polygon([[-9.525, 457.2], [9.525, 457.2], [9.525, 438.15], [6.35, 438.15], [6.35, 454.025], [-6.35, 454.025], [-6.35, 438.15], [-9.525, 438.15]]) }
+  channel = extrude(section, 990)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

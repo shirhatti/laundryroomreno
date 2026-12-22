@@ -1,0 +1,58 @@
+{
+ "title": "Pull on hook",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 1.6,
+ "body": "hook_seam_r",
+ "dependsOn": [
+  "half_r",
+  "seam_r",
+  "upright"
+ ],
+ "partMaterial": "Mild steel",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 994234074,
+  "yieldWhenRun": 250,
+  "others": "d1u5k9zb2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2pdzo,2rmsf,4iv5w,5b1i7,8tco1,akg7d,bmhp0,dxcse aa8qu hrwtl 5.82 2480000 28.6 -47.6 -23.5 1035,goj6p,i6nmi,ihqap,javou,jht75,my38c,o3opu yvtpe 0hwbu 38.1 54500000 431.4 -34.9 -100.8 1076.3,q0f08,r25ae,rrmd8,u1fge,u23x8,u37xd 2dgq8 tntfp 12.6 57400000 0 -47.6 -23.3 528.6,v46oo,xurny,zj4j0",
+  "touchedWhenRun": [0,0,1,0.93],
+  "ranOn": "d1u5k9zb2166136261z 3812676307 4196522123 [0,0,1] 1164717899 1"
+ },
+ "partBox": [
+  [-13.6,-30,1039.85],
+  [40,30,1054.1]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Front lag screw",
+   "faces": [
+    "lag_screws hole [0,0,-1] from [14.43,-21.57,1039.85] to [21.57,-14.43,1054.1] 0t7z-m3x4-314-6ts9-@6zhn"
+   ]
+  },
+  {
+   "name": "Back lag screw",
+   "faces": [
+    "lag_screws hole [0,0,-1] from [14.43,14.43,1039.85] to [21.57,21.57,1054.1] 0t7z-o4ff-314-jl0y-@nri1"
+   ]
+  },
+  {
+   "name": "Counter half",
+   "faces": [
+    "bars flat [0,0,1] from [2,-30,1054.1] to [40,30,1054.1] 0t7z-10xk-97-5k3p-@wl9r"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hook holding",
+   "faces": [
+    "bars flat [0,0,1] from [-13.6,-30,1046.2] to [2,30,1046.2] 0t7z-m3x4-100-dkl4-@i1mr"
+   ],
+   "newtons": [0,0,-678]
+  }
+ ]
+}
