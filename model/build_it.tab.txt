@@ -1,6 +1,6 @@
 {
  "title": "Build it",
- "about": "Make the rails, counter and cabinets",
+ "about": "Make the ledgers, counter and cabinets",
  "show": "build",
  "format": "2.118",
  "before": [
@@ -10,11 +10,15 @@
   },
   {
    "title": "Check machine height and hookups",
-   "note": "Level the washer and dryer, then measure to the top. Rails start at 40 in. Keep them clear of the valve box, outlet and dryer duct."
+   "note": "Level the washer and dryer, then measure to the top. The steel ledgers start at 40 in, about 1 in above. Keep them clear of the valve box, outlet and dryer duct."
   },
   {
    "title": "Check the door pockets",
-   "note": "Open both doors fully. Their tracks and panels must not overlap the side rails, counter panels or cabinet doors."
+   "note": "Open both doors fully. Their tracks and panels must not overlap the side ledgers, counter panels or cabinet doors. Check that a 57-1/2 in strip can be turned and carried out."
+  },
+  {
+   "title": "Find the shutoff valves",
+   "note": "Measure where they are and reach for them over a 34 in deep counter. The strip should open above them, and leaves about 4 in clear front to back. If they are hard to reach, change the strip's depth, or have a plumber move them, before cutting wood."
   },
   {
    "title": "Find studs, pipes and wires",
@@ -23,30 +27,32 @@
  ],
  "tools": [
   "Table saw or circular saw with guide",
-  "Router with straight bit and 14 degree dovetail bit",
+  "Hacksaw or metal-cutting saw",
+  "Metal file",
   "Drill/driver",
+  "9/32 in and 1/4 in metal drill bits",
+  "1-1/4 in Forstner bit",
   "35 mm hinge bit",
   "Stud finder",
   "Level",
   "Clamps",
   "Tape measure",
-  "Hacksaw or tube cutter",
   "Sander"
  ],
  "buy": [
   {
-   "name": "Hard maple for side rails",
-   "note": "2 pieces, finished 2 in thick x 2.5 in wide x 34 in",
+   "name": "1-1/2 x 1-1/2 x 1/4 in steel angle",
+   "note": "About 11 ft: two side ledgers 33 in, one back ledger 54-3/4 in",
    "count": 1
   },
   {
-   "name": "Hard maple for back ledger",
-   "note": "1.5 x 1.5 x 53 in; cut to fit between side rails",
+   "name": "Hard maple for the strip cleat",
+   "note": "3/4 x 2 x 54-3/4 in; cut to fit between the side ledgers",
    "count": 1
   },
   {
    "name": "Maple butcher block",
-   "note": "{panel_front.thick as length} thick: two panels, each 57-7/8 x about 17 in, grain running side to side",
+   "note": "{panel_main.thick as length} thick: main panel 57-7/8 x 28 in and strip 57-1/2 x 5-3/4 in, grain running side to side",
    "count": 1
   },
   {
@@ -61,13 +67,23 @@
   },
   {
    "name": "1/4 x 4 in washer head structural screws",
-   "note": "Side rails",
+   "note": "Side ledgers, into studs",
    "count": 6
   },
   {
    "name": "1/4 x 3 in washer head structural screws",
    "note": "Back ledger and cabinets",
    "count": 12
+  },
+  {
+   "name": "#12 x 1-1/4 in pan head screws with washers",
+   "note": "Side ledgers up into the main panel",
+   "count": 6
+  },
+  {
+   "name": "#8 x 1-1/2 in wood screws",
+   "note": "Cleat up into the main panel; must not break through the top",
+   "count": 4
   },
   {
    "name": "Concealed cabinet hinges with plates",
@@ -82,66 +98,102 @@
    "name": "Water-resistant finish",
    "note": "Polyurethane for wood; paint or clear coat for doors",
    "count": 1
+  },
+  {
+   "name": "Metal primer and paint",
+   "note": "For the steel ledgers",
+   "count": 1
   }
  ],
  "making": [
   {
    "parts": [
-    "rail.part"
+    "ledger_side.part"
    ],
    "steps": [
     {
-     "title": "Cut two rail blanks",
-     "note": "Maple, 2 in tall x 2.5 in wide x 34 in long. Make a left and a right, mirror images.",
+     "title": "Cut two side ledgers",
+     "note": "Steel angle, 33 in long. Make a left and a right, mirror images.",
      "by": "saw"
     },
     {
-     "title": "Shape the dovetail tongue",
-     "note": "Leave a tongue 1/2 in tall, 3/4 in wide at its base and 1 in at the top (14 degrees each side). Its center is 1-1/2 in from the wall face of the rail. Stop it 2 in short of the front. Test on scrap first.",
-     "by": "mill",
-     "with": "router"
+     "title": "Drill the ledgers",
+     "note": "Wall leg: 9/32 in holes, drawn 2, 17 and 28 in from the front end; move them to hit studs. Top leg: 1/4 in hole near the front, then two 1/4 x 3/4 in slots running front to back, which let the wood move.",
+     "by": "drill",
+     "with": "machine"
     },
     {
-     "title": "Drill counterbored screw holes",
-     "note": "From the closet face, mid-height of the 1.5 in base: 5/8 in counterbore 3/8 deep, then 1/4 in through. Drawn 2, 18 and 29 in from the front; move to studs.",
-     "by": "drill",
-     "with": "cordless"
+     "title": "File smooth and paint",
+     "note": "Round the front corners and remove every sharp edge, then prime and paint.",
+     "by": "coat",
+     "with": "spray"
     }
    ]
   },
   {
    "parts": [
-    "back_rail.part"
+    "ledger_back.part"
    ],
    "steps": [
     {
      "title": "Cut and drill the back ledger",
-     "note": "Cut 1.5 x 1.5 in maple to fit between the rails. Counterbore 5/8 in, 3/8 deep, then drill 1/4 in through at each stud.",
+     "note": "Steel angle, 54-3/4 in, to fit between the side ledgers. Drill 9/32 in at each stud. File, prime and paint it like the others.",
      "by": "saw"
     }
    ]
   },
   {
    "parts": [
-    "panel_front.part",
-    "panel_back.part"
+    "cleat.part"
    ],
    "steps": [
     {
-     "title": "Cut two counter panels",
-     "note": "Each 57-7/8 in side to side. Front is 17 in deep, back 16-29/32 in. Confirm width against your closet first.",
+     "title": "Cut the strip cleat",
+     "note": "Maple, 3/4 x 2 x 54-3/4 in. Drill four 3/16 in holes, 3/4 in from the front edge.",
+     "by": "saw"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "panel_main.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the main panel",
+     "note": "57-7/8 in side to side x 28 in deep. Confirm the width against your closet first.",
      "by": "saw",
      "with": "circular"
     },
     {
-     "title": "Rout the dovetail grooves",
-     "note": "Underside, one near each end, centered 1-7/16 in from the end. About 17/32 deep, 13/16 wide at the face, 1-1/16 at the bottom. Back panel: run right through. Front panel: open at the back, stop 2 in from the front. Test on scrap with the rail.",
-     "by": "mill",
-     "with": "router"
+     "title": "Sand and seal all faces",
+     "note": "Ease the edges. Include the underside and ends so humidity acts evenly.",
+     "by": "coat",
+     "with": "wipe",
+     "color": "#c89b60"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strip.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut the lift-out strip",
+     "note": "57-1/2 x 5-3/4 in. The depth is a guess until the valves are located.",
+     "by": "saw",
+     "with": "circular"
     },
     {
-     "title": "Sand and seal all faces",
-     "note": "Include the underside, ends and grooves so humidity acts evenly.",
+     "title": "Bore the finger hole",
+     "note": "1-1/4 in, centered end to end, 2-3/8 in from the front edge. Back it with scrap, then round the rim.",
+     "by": "drill",
+     "with": "cordless"
+    },
+    {
+     "title": "Sand and seal the strip",
+     "note": "All faces, plus inside the hole.",
      "by": "coat",
      "with": "wipe",
      "color": "#c89b60"
@@ -217,22 +269,22 @@
  "steps": [
   {
    "title": "Mark level lines",
-   "note": "Mark 41-1/2 in above the floor on all three walls: the top of the rails' bases and the ledger. Check it clears both machines. Pull the machines out.",
+   "note": "Mark 41-1/2 in above the floor on all three walls: the top of the ledgers. Check it clears both machines. Pull the machines out.",
    "show": [
     "walls"
    ]
   },
   {
-   "title": "Screw up the side rails",
-   "note": "4 in screws into studs. Tongues on top, stopped end to the front. Check both are level and parallel; panel width must suit the measured gap.",
+   "title": "Screw up the side ledgers",
+   "note": "4 in screws into studs, wall leg down. Check both are level and at the same height.",
    "moves": [
     {
-     "add": "rail_r",
+     "add": "ledger_r",
      "on": "walls",
      "from": "-y"
     },
     {
-     "add": "rail_l",
+     "add": "ledger_l",
      "on": "walls",
      "from": "-y"
     }
@@ -240,12 +292,23 @@
   },
   {
    "title": "Screw up the back ledger",
-   "note": "3 in screws into studs, top level with the rail bases.",
+   "note": "3 in screws into studs, top level with the side ledgers.",
    "moves": [
     {
-     "add": "back_rail",
+     "add": "ledger_b",
      "on": "walls",
      "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Test fit the back strip",
+   "note": "Lay it on the ledgers against the back wall. Check it lifts out freely and can be carried out past the doors, then set it aside until the end.",
+   "moves": [
+    {
+     "add": "strip",
+     "on": "ledger_b",
+     "from": "+z"
     }
    ]
   },
@@ -319,8 +382,35 @@
    ]
   },
   {
+   "title": "Fit the main panel and cleat",
+   "note": "On a bench, glue and screw the cleat under the panel's back edge, sticking out 1/2 in and clear of both ends. Then two people slide the panel, about 60 lb, onto the side ledgers from the front.",
+   "moves": [
+    {
+     "add": "panel",
+     "on": "ledger_r",
+     "from": "-y"
+    },
+    {
+     "add": "cleat",
+     "on": "panel",
+     "from": "-z",
+     "by": "screw",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw down the main panel",
+   "note": "From below, drive three #12 screws up through each side ledger. Leave the ones in slots just snug, so the wood can move.",
+   "show": [
+    "panel",
+    "ledger_r",
+    "ledger_l"
+   ]
+  },
+  {
    "title": "Set the machines back",
-   "note": "Washer right, dryer left, 4 in off the back wall. Connect, level and run a spin cycle. Nothing should touch the rails.",
+   "note": "Washer right, dryer left, 4 in off the back wall. Connect, level and run a spin cycle. Nothing should touch the ledgers or cleat.",
    "moves": [
     {
      "add": "washer",
@@ -335,19 +425,13 @@
    ]
   },
   {
-   "title": "Slide in the counter panels",
-   "note": "Back panel first, then front, each from the front, held level. Each is about 37 lb and 58 in wide: use two people. Do not sit or stand on them.",
-   "moves": [
-    {
-     "add": "panel_b",
-     "on": "rail_r",
-     "from": "-y"
-    },
-    {
-     "add": "panel_f",
-     "on": "rail_r",
-     "from": "-y"
-    }
+   "title": "Drop in the back strip",
+   "note": "Lower it onto the ledgers and cleat. Leave it loose. To reach the valves, lift it by the finger hole. Do not sit or stand on the counter.",
+   "show": [
+    "strip",
+    "panel",
+    "ledger_b",
+    "cleat"
    ]
   }
  ],

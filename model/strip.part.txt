@@ -1,0 +1,15 @@
+partdown 2
+part "Lift-out back strip" {
+  material "Maple butcher block" (density: 0.0007 g/mm3, modulus: 10000 MPa, yield: 35 MPa, ultimate: 90 MPa)
+  color "#d9a866"
+  made by saw then drill then coat
+  param thick: length = 38.1 in 31.75..44.45 "Thickness"
+  // why: lifts out to reach the shutoff valves; VERIFY its depth once the valves are located
+  sketch plan on xy(1054.1) { outline = rect(1460.5, 146.05, center: [0, 381]) }
+  // loose, with 1/4 inch of room at each end and about 1/8 inch front and back
+  slab = extrude(plan, thick)
+  sketch finger on xy(1054.1) { hole = circle(d: 31.75, center: [0, 368.3]) }
+  // finger hole for lifting, clear of the back ledger
+  finger_hole = cut(finger)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

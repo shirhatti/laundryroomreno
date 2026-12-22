@@ -1,12 +1,12 @@
 {
  "title": "Stress test (edited)",
- "format": "2.118",
+ "format": "2.120",
  "target": 3,
  "maxDeflection_mm": 3.175,
- "body": "panel_f",
+ "body": "panel",
  "dependsOn": [
-  "rail_r",
-  "rail_l"
+  "ledger_r",
+  "ledger_l"
  ],
  "partMaterial": "Maple butcher block",
  "partMade": {
@@ -14,34 +14,35 @@
   "mark": 3637985209,
   "figuresMark": 636146462,
   "yieldWhenRun": 35,
-  "others": "d1mhkasz2166136261:06q9a,0k7kk,155qd,4iv5w,bmhp0,i6nmi,jht75,t3b50 u5tzn b9f2u 3.23 5570000 704.8 0 25.4 1041.4,u1fge,u23x8,xurny,yps0g",
-  "touchedWhenRun": [1,1,0]
+  "others": "d1oa9rh12166136261:0k7kk,155qd,4iv5w,93vnx,bmhp0,i6nmi,ihqap yex0z 003v8 5.8 2430000 717.5 0 38.1 1035,jht75,my38c,o8f17,u1fge,u23x8,xurny",
+  "touchedWhenRun": [0.97,0.97,0],
+  "ranOn": "d1oa9rh12166136261z 4278562076 1719169895 [0,0,1] 2250136664 1"
  },
  "partBox": [
   [-735.01,-406.4,1054.1],
-  [735.01,24.64,1092.2]
+  [735.01,304.8,1092.2]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
  "clamps": [
   {
-   "name": "Right rail",
+   "name": "Right ledger",
    "faces": [
-    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,24.64,1054.1] 0t7z-lpm3-97-@4tj3"
+    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
-    "x": [673.1,684.9]
+    "x": [698.5,735.01]
    }
   },
   {
-   "name": "Left rail",
+   "name": "Left ledger",
    "faces": [
-    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,24.64,1054.1] 0t7z-lpm3-97-@4tj3"
+    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
    ],
    "rests": true,
    "between": {
-    "x": [-684.9,-673.1]
+    "x": [-735.01,-698.5]
    }
   }
  ],
@@ -49,15 +50,12 @@
   {
    "name": "Person leaning",
    "faces": [
-    "slab flat [0,0,1] from [-735.01,-406.4,1092.2] to [735.01,24.64,1092.2] 0t7z-lpm3-100-@yjwq"
+    "slab flat [0,0,1] from [-735.01,-406.4,1092.2] to [735.01,304.8,1092.2] 0t7z-lpm3-100-@yjwq"
    ],
    "spot": [-297.71,-195.75,1092.2],
    "newtons": [0,0,-1334.46648],
    "supports": false
   }
  ],
- "original": {
-  "mark": 1484669511,
-  "setup": "{\"title\":\"Stress test\",\"target\":3,\"maxDeflection_mm\":3.175,\"partBox\":[[-735.01,-406.4,1054.1],[735.01,24.64,1092.2]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Right rail\",\"faces\":[\"slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,24.64,1054.1] 0t7z-lpm3-97-@4tj3\"],\"rests\":true,\"between\":{\"x\":[673.1,684.9]}},{\"name\":\"Left rail\",\"faces\":[\"slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,24.64,1054.1] 0t7z-lpm3-97-@4tj3\"],\"rests\":true,\"between\":{\"x\":[-684.9,-673.1]}}],\"forces\":[{\"name\":\"Person leaning\",\"faces\":[\"slab flat [0,0,1] from [-735.01,-406.4,1092.2] to [735.01,24.64,1092.2] 0t7z-lpm3-100-@yjwq\"],\"spot\":[0,-190,1092.2],\"newtons\":[0,0,-889.644323],\"supports\":false}],\"others\":\"d1mhkasz2166136261:06q9a,0k7kk,155qd,4iv5w,bmhp0,i6nmi,jht75,t3b50 u5tzn b9f2u 3.23 5570000 704.8 0 25.4 1041.4,u1fge,u23x8,xurny,yps0g\",\"touchedWhenRun\":[1,1,0],\"format\":\"2.118\"}"
- }
+ "original": null
 }

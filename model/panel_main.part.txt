@@ -1,0 +1,12 @@
+partdown 2
+part "Main butcher block panel" {
+  material "Maple butcher block" (density: 0.0007 g/mm3, modulus: 10000 MPa, yield: 35 MPa, ultimate: 90 MPa)
+  color "#d9a866"
+  made by saw then drill then coat
+  param thick: length = 38.1 in 31.75..44.45 "Thickness"
+  // why: stays put as the folding surface, resting on both side ledgers; grain runs side to side
+  sketch plan on xy(1054.1) { outline = rect(1470.025, 711.2, center: [0, -50.8]) }
+  // VERIFY: 28 inches deep and 57-7/8 wide, from the guessed closet size
+  slab = extrude(plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

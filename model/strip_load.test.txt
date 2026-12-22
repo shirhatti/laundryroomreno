@@ -1,0 +1,82 @@
+{
+ "title": "Load on strip",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 3.175,
+ "body": "strip",
+ "dependsOn": [
+  "ledger_r",
+  "ledger_l",
+  "ledger_b",
+  "cleat"
+ ],
+ "partMaterial": "Maple butcher block",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 636146462,
+  "yieldWhenRun": 35,
+  "others": "d1oa9rh12166136261:0k7kk,155qd,4grba,4iv5w,93vnx j0pyt 2k8gt 4.83 2020000 0 0 438.2 1035,bmhp0,i6nmi,ihqap ezlsr hy3py 5.8 2430000 717.5 0 38.1 1035,jht75,o8f17 56rly hrbij 0.941 1350000 0 0 292.1 1044.6,u1fge,u23x8,xurny",
+  "touchedWhenRun": [1,1,1,1,0],
+  "ranOn": "d1oa9rh12166136261z 3242685664 1719169895 [0,0,1] 1634010510 1"
+ },
+ "partBox": [
+  [-730.25,307.98,1054.1],
+  [730.25,454.02,1092.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-730.25,307.98,1054.1] to [730.25,454.02,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [698.5,730.25]
+   }
+  },
+  {
+   "name": "Left ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-730.25,307.98,1054.1] to [730.25,454.02,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-730.25,-698.5]
+   }
+  },
+  {
+   "name": "Back ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-730.25,307.98,1054.1] to [730.25,454.02,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "y": [419.1,454.02]
+   }
+  },
+  {
+   "name": "Cleat",
+   "faces": [
+    "slab flat [0,0,-1] from [-730.25,307.98,1054.1] to [730.25,454.02,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "y": [307.98,317.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leaning hand",
+   "faces": [
+    "slab flat [0,0,1] from [-730.25,307.98,1092.2] to [730.25,454.02,1092.2] 0t7z-lpm3-100-@yjwq"
+   ],
+   "spot": [100,325,1092.2],
+   "newtons": [0,0,-444.822162],
+   "supports": false
+  }
+ ]
+}

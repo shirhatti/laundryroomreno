@@ -1,0 +1,60 @@
+{
+ "title": "Lean on front",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 3.175,
+ "body": "panel",
+ "dependsOn": [
+  "ledger_r",
+  "ledger_l"
+ ],
+ "partMaterial": "Maple butcher block",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 636146462,
+  "yieldWhenRun": 35,
+  "others": "d1oa9rh12166136261:0k7kk,155qd,4iv5w,93vnx,bmhp0,i6nmi,ihqap yex0z 003v8 5.8 2430000 717.5 0 38.1 1035,jht75,my38c,o8f17,u1fge,u23x8,xurny",
+  "touchedWhenRun": [0.97,0.97,0],
+  "ranOn": "d1oa9rh12166136261z 4278562076 1719169895 [0,0,1] 3269031481 1"
+ },
+ "partBox": [
+  [-735.01,-406.4,1054.1],
+  [735.01,304.8,1092.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Right ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [698.5,735.01]
+   }
+  },
+  {
+   "name": "Left ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-735.01,-406.4,1054.1] to [735.01,304.8,1054.1] 0t7z-lpm3-100-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-735.01,-698.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Person leaning",
+   "faces": [
+    "slab flat [0,0,1] from [-735.01,-406.4,1092.2] to [735.01,304.8,1092.2] 0t7z-lpm3-100-@yjwq"
+   ],
+   "spot": [0,-370,1092.2],
+   "newtons": [0,0,-889.644323],
+   "supports": false
+  }
+ ]
+}

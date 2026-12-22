@@ -1,0 +1,22 @@
+partdown 2
+part "Steel side ledger" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 250 MPa)
+  color "#8a9096"
+  made by saw then drill then coat
+  // why: 1-1/2 x 1-1/2 x 1/4 inch angle; bottom sits 1 inch above the machines, and nothing stands on the floor
+  sketch angle on xz(-457.2) { outline = polygon([[736.6, 1016], [736.6, 1054.1], [698.5, 1054.1], [698.5, 1047.75], [730.25, 1047.75], [730.25, 1016]]) }
+  // runs from the back wall to 1 inch behind the counter's front edge
+  ledger = extrude(angle, 838.2)
+  // screws into the side wall studs; move them to suit the studs
+  screws = hole(ledger.left, at: [[330.2, 1036.6375], [-50.8, 1036.6375], [-330.2, 1036.6375]], d: 7.14375)
+  sketch front_hole on xy(1054.1) { round_hole = circle(d: 6.35, center: [715, -330.2]) }
+  // holds the main panel's front edge in place, screwed up from below
+  panel_screw = cut(front_hole, depth: 6.35)
+  sketch back_slots on xy(1054.1) {
+    middle = slot(from: [715, -57.15], to: [715, -44.45], width: 6.35)
+    rear = slot(from: [715, 222.25], to: [715, 234.95], width: 6.35)
+  }
+  // why: slots let the wide panel swell and shrink front to back without splitting
+  panel_slots = cut(back_slots, depth: 6.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

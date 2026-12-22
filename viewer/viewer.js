@@ -12,7 +12,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const GROUPS = {
   walls: ['walls'],
   machines: ['washer', 'dryer'],
-  counter: ['rail_r', 'rail_l', 'back_rail', 'panel_f', 'panel_b'],
+  counter: ['ledger_r', 'ledger_l', 'ledger_b', 'panel', 'cleat', 'strip'],
   cabinets: ['cab_r', 'cab_l', 'door_r', 'door_l', 'rod', 'flange_l', 'flange_r', 'filler_r', 'filler_l'],
 };
 const INK = 0x22303a;
@@ -88,8 +88,8 @@ async function start() {
     const look = camera.getWorldDirection(new THREE.Vector3());
     // A size seen end-on has no visible length, so its label only gets in the way.
     for (const s of spans) s.label.visible = Math.abs(look.dot(s.along)) < 0.93;
-    // Name tags sit on the fronts, so show them from the front and only with their part.
-    for (const t of tags) t.label.visible = -look.z > 0.45 && parts[t.part].visible;
+    // Name tags show only from the side they sit on, and only with their part.
+    for (const t of tags) t.label.visible = (t.onTop ? -look.y > 0.3 : -look.z > 0.45) && parts[t.part].visible;
     renderer.render(scene, camera);
     labels.render(scene, camera);
   };
@@ -140,21 +140,20 @@ async function start() {
     });
   }
 
-  const doors = document.querySelector('#doors'), counter = document.querySelector('#counter');
+  const doors = document.querySelector('#doors'), strip = document.querySelector('#strip');
+  const stripTag = tags.find((t) => t.part === 'strip');
+  stripTag.z = stripTag.label.position.z;
   const update = () => {
     for (const name of ['door_r', 'door_l']) {
       const { origin, limit } = parts[name].userData.joint;
       const far = Math.abs(limit[0]) > Math.abs(limit[1]) ? limit[0] : limit[1];
       turn(parts[name], origin, THREE.MathUtils.degToRad(far * doors.value / 100));
     }
-    // The front panel has to come off before the back one can slide forward.
-    const front = parts.panel_f.userData.joint, back = parts.panel_b.userData.joint;
-    const total = front.limit[1] + back.limit[1];
-    const travel = total * counter.value / 100;
-    slide(parts.panel_f, front, Math.min(travel, front.limit[1]));
-    slide(parts.panel_b, back, Math.max(0, travel - front.limit[1]));
+    const lift = parts.strip.userData.joint;
+    const height = lift.limit[1] * strip.value / 100;
+    slide(parts.strip, lift, height);
+    stripTag.label.position.z = stripTag.z + height;
     for (const input of $$('[data-group]')) groups[input.dataset.group].forEach((o) => { o.visible = input.checked; });
-    if (travel > front.limit[1]) parts.panel_f.visible = false; // lifted away
     redraw();
   };
   $$('aside input').forEach((i) => i.addEventListener('input', update));
@@ -195,8 +194,9 @@ function finish(name, mesh) {
   m.polygonOffset = true;
   m.polygonOffsetFactor = m.polygonOffsetUnits = 1;
   if (/^(rod|flange)/.test(name)) Object.assign(m, { metalness: 0.9, roughness: 0.3 });
+  if (/^ledger/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
   if (/^(washer|dryer)$/.test(name)) m.roughness = 0.4;
-  if (/^panel/.test(name)) {
+  if (/^(panel|strip)$/.test(name)) {
     woodUVs(mesh.geometry);
     m.map = butcherBlock();
     m.color.set(0xffffff);
@@ -294,7 +294,7 @@ function addSizes(group, room, size) {
   };
 
   const { min, max } = room;
-  const counterTop = size.panel_f.max.z, cab = size.cab_l.getSize(new THREE.Vector3());
+  const counterTop = size.panel.max.z, cab = size.cab_l.getSize(new THREE.Vector3());
   const rodZ = (size.rod.min.z + size.rod.max.z) / 2;
   span(`Closet width ${inches(max.x - min.x)}${verify}`, [min.x, min.y - 190, 0], [max.x, min.y - 190, 0], [0, 1, 0]);
   span(`Depth ${inches(max.y - min.y)}${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
@@ -306,5 +306,13 @@ function addSizes(group, room, size) {
   name('washer', 'Washer<br>LG WM4000HWA', ...front(size.washer, 800));
   name('cab_l', `Cabinet, each<br>${inches(cab.x)} W × ${inches(cab.z)} H${verify}`, ...front(size.door_l, 2060));
   name('rod', `Rod ${inches(rodZ)} up${verify}`, 60, size.rod.min.y, rodZ - 110);
+  const depth = (b) => inches(b.max.y - b.min.y);
+  const onTop = (part, html, x) => {
+    const b = size[part];
+    name(part, html, x, (b.min.y + b.max.y) / 2, b.max.z);
+    tags.at(-1).onTop = true;
+  };
+  onTop('panel', `Main panel, ${depth(size.panel)} deep${verify}`, 0);
+  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, 60);
   return { spans, tags };
 }
