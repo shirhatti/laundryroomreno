@@ -6,9 +6,14 @@ A butcher block counter above the washer and dryer, with a cabinet on each side 
 
 [![3D model of the laundry closet](docs/preview.png)](https://shirhatti.github.io/laundryroomreno/)
 
-> **Concept only. Do not build from this.** The closet has not been measured: 58" × 36" × 96" is a guess, and so is the dryer model. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the ledgers. The bifold doors are not in the 3D model yet.
->
-> **Not settled:** photos show that the closet is probably larger than drawn, that equipment on the right wall looks to block the right-hand cabinet and rod, and that the water, drain and power connections on the back wall look close to the counter height. The counter height, back strip and right-hand cabinet will change once the closet is measured.
+> **Concept only. Do not build from this.** The closet has not been measured. Its size (68" × 48" × 96"), the dryer, and the place of every door, box, outlet and switch are judged by eye from photos. Anything marked VERIFY is unconfirmed, and nobody has checked the screws or studs that hold the counter.
+
+This is the first of two planned options. It has no mini rack, and assumes a shorter wiring cabinet on the right wall with its top where it is now. The back strip has cutouts because the counter crosses the valve and drain boxes, and it rests on steel arms under the main panel, so nothing in the counter is fixed to the back wall.
+
+## Options and open questions
+
+- **What goes behind the main counter?** The recommendation, and what is drawn, is a notched strip that lifts out. The other choice is an open gap of about 6" with a small lip along the counter's back edge. The main counter is the same either way. If the measured boxes need cutouts that take up most of the strip, the gap is better.
+- **With or without a mini rack?** Only the version without one is drawn so far.
 
 ## What is here
 
@@ -32,7 +37,7 @@ python laundry.py
 
 ## Change the 3D model
 
-Edit the files in `model/`, then rebuild and look at the result on http://localhost:8123:
+The room sizes and fixture positions are the `param` lines at the top of `model/main.asm.txt`, in mm. Edit the files in `model/`, then rebuild and look at the result on http://localhost:8123:
 
 ```bash
 npm install

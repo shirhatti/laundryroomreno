@@ -24,12 +24,18 @@ const linear = (hex) => [1, 3, 5].map((i) => {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 });
 
+const placed = {}; // where each part's frames end up
 for (const [id, use] of Object.entries(asm.uses)) {
   const joints = asm.joints.filter((j) => j.use === id);
   if (joints.length !== 1) throw new Error(`${id} needs exactly one joint`);
   const [joint] = joints;
-  const part = readPart(await source(use.file), wasm);
+  const part = readPart(await source(use.file), wasm, use.sizes);
+  if (joint.onPart) joint.frame = placed[joint.onPart.use][joint.onPart.frame];
   const shift = shiftFor(joint, part.frames[joint.on], use.mirror);
+  placed[id] = Object.fromEntries(Object.entries(part.frames).map(([k, f]) => {
+    const flip = ([x, y, z]) => [use.mirror ? -x : x, y, z];
+    return [k, { origin: flip(f.origin).map((v, i) => v + shift[i]), z: flip(f.z), x: flip(f.x) }];
+  }));
   const solid = (use.mirror ? part.solid.mirror([1, 0, 0]) : part.solid).translate(shift);
   if (solid.status() !== 'NoError') throw new Error(`${id}: ${solid.status()}`);
 
@@ -47,6 +53,7 @@ for (const [id, use] of Object.entries(asm.uses)) {
   const extras = { label: part.name, material: part.material };
   if (joint.type !== 'fixed') {
     extras.joint = { name: joint.name, type: joint.type, origin: joint.frame.origin, axis: joint.frame.z, limit: joint.limit };
+    if (joint.follows) Object.assign(extras.joint, { follows: joint.follows, ratio: joint.ratio });
   }
   top.addChild(doc.createNode(id).setMesh(doc.createMesh(id).addPrimitive(prim)).setExtras(extras));
 

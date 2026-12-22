@@ -3,13 +3,26 @@ part "Lift-out back strip" {
   material "Maple butcher block" (density: 0.0007 g/mm3, modulus: 10000 MPa, yield: 35 MPa, ultimate: 90 MPa)
   color "#d9a866"
   made by saw then drill then coat
-  param thick: length = 38.1 in 31.75..44.45 "Thickness"
+  param thick: length = 44.45 in 31.75..57.15 "Thickness"
+  param long: length = 1714.5 in 1350..2200 "Length, side to side"
+  // rough: cutout places and sizes are guesses until the valve and drain boxes are measured
+  param valve_at: length = 225 in -950..950 "Valve cutout, right of center"
+  param valve_wide: length = 241.3 in 100..350 "Valve cutout width"
+  param drain_at: length = 705 in -950..950 "Drain cutout, right of center"
+  param drain_wide: length = 177.8 in 100..300 "Drain cutout width"
+  param cut_deep: length = 76.2 in 25..90 "Cutout depth from the back edge"
   // why: lifts out to reach the shutoff valves; VERIFY its depth once the valves are located
-  sketch plan on xy(1054.1) { outline = rect(1460.5, 146.05, center: [0, 381]) }
+  sketch plan on xy(1054.1) { outline = rect(long, 146.05, center: [0, 381]) }
   // loose, with 1/4 inch of room at each end and about 1/8 inch front and back
   slab = extrude(plan, thick)
   sketch finger on xy(1054.1) { hole = circle(d: 31.75, center: [0, 368.3]) }
-  // finger hole for lifting, clear of the back ledger
+  // finger hole for lifting
   finger_hole = cut(finger)
+  sketch notches on xy(1054.1) {
+    valves = rect(valve_wide, cut_deep + 20, center: [valve_at, 464.025 - cut_deep / 2], corner: 12)
+    drain = rect(drain_wide, cut_deep + 20, center: [drain_at, 464.025 - cut_deep / 2], corner: 12)
+  }
+  // why: open at the back, so the strip can lift past the hoses and valves; VERIFY against the real boxes
+  box_cutouts = cut(notches)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

@@ -13,9 +13,9 @@
   "mark": 3637985209,
   "figuresMark": 994234074,
   "yieldWhenRun": 250,
-  "others": "d1oa9rh12166136261:0k7kk,155qd,4grba mcyos cr4i7 27.9 39800000 0 0 -50.8 1073.1,4iv5w,93vnx,bmhp0,i6nmi,ihqap,jht75,my38c,o8f17,u1fge,u23x8,xurny",
+  "others": "dujhj2b2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4grba si4ge cr4i7 38.2 54500000 0 -127 -50.8 1076.3,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap,javou,jht75,my38c,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
   "touchedWhenRun": [0,0,0,0,1],
-  "ranOn": "d1oa9rh12166136261z 1061355249 4196522123 [0,0,1] 3849648286 1"
+  "ranOn": "dujhj2b2166136261z 1061355249 4196522123 [0,0,1] 798373694 3"
  },
  "partBox": [
   [698.5,-381,1016],
@@ -69,7 +69,7 @@
     "ledger flat [0,0,1] from [698.5,-381,1054.1] to [736.6,457.2,1054.1] 0t7z-lpm3-99-@qnzk"
    ],
    "spot": [705,-365,1054.1],
-   "newtons": [0,0,-1023.09097],
+   "newtons": [0,0,-1076.46963],
    "supports": false
   }
  ]

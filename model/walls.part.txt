@@ -4,9 +4,12 @@ part "Closet walls" {
   color "#e8e4da"
   bought
   designation ""
-  // rough: closet size is a guess, 58 wide x 36 deep x 96 high
-  sketch plan on xy { outline = polygon([[-749.3, -457.2], [-736.6, -457.2], [-736.6, 457.2], [736.6, 457.2], [736.6, -457.2], [749.3, -457.2], [749.3, 469.9], [-749.3, 469.9]]) }
+  // rough: sizes judged by eye from photos, set in main.asm; the back wall's face stays at y = 457.2
+  param wide: length = 1727.2 in 1400..2200 "Closet width"
+  param deep: length = 1219.2 in 850..1600 "Closet depth"
+  param tall: length = 2438.4 in 2100..3000 "Closet height"
+  sketch plan on xy { outline = polygon([[-wide / 2 - 12.7, 457.2 - deep], [-wide / 2, 457.2 - deep], [-wide / 2, 457.2], [wide / 2, 457.2], [wide / 2, 457.2 - deep], [wide / 2 + 12.7, 457.2 - deep], [wide / 2 + 12.7, 469.9], [-wide / 2 - 12.7, 469.9]]) }
   // the three closet walls
-  walls = extrude(plan, 2438.4)
+  walls = extrude(plan, tall)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
 }

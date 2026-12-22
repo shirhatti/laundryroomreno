@@ -1,0 +1,19 @@
+partdown 2
+part "Drain box" {
+  material "ABS"
+  color "#e4e6e6"
+  bought
+  designation ""
+  // rough: size and place judged by eye; local origin is the bottom center, on the wall face
+  param wide: length = 152.4 in 100..300 "Box width"
+  param tall: length = 139.7 in 100..300 "Box height"
+  sketch rim_plan on xz { outline = rect(wide, tall, center: [0, tall / 2]) - rect(wide - 38.1, tall - 38.1, center: [0, tall / 2]) }
+  // only the frame in front of the wall is drawn, with a thin plate for the recess behind
+  rim = extrude(rim_plan, 7.62)
+  sketch back on xz { outline = rect(wide, tall, center: [0, tall / 2]) }
+  plate = extrude(back, 1.27)
+  sketch pipe_plan on xz(1) { outline = circle(d: 38.1, center: [0, 44.45]) }
+  // rough: stand-in for the drain hose end
+  pipe = extrude(pipe_plan, 24.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

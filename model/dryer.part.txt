@@ -4,12 +4,12 @@ part "Dryer" {
   color "#dfe2e6"
   bought
   designation ""
-  mass 90000 g
-  // rough: plain stand-in for the machine, 27 wide x 39 high
-  sketch plan on xy { outline = rect(685.8, 765.175, center: [-368.3, 355.6 - 765.175 / 2]) }
+  mass 57000 g
+  // rough: not the matching LG; brand, model and sizes unknown, drawn by eye with its sloped control panel
+  sketch side on yz(-342.9) { outline = polygon([[355.6, 0], [355.6, 984.25], [-290, 984.25], [-409.575, 850], [-409.575, 0]]) }
   // machine cabinet
-  body = extrude(plan, 990.6)
-  sketch ring on xz(409.575) { outline = circle(d: 457.2, center: [-368.3, 508]) - circle(d: 355.6, center: [-368.3, 508]) }
+  body = extrude(side, 685.8)
+  sketch ring on xz(409.575) { outline = circle(d: 520, center: [0, 470]) - circle(d: 330, center: [0, 470]) }
   // door rim
   door = extrude(ring, 19.05)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])

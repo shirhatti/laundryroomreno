@@ -1,0 +1,11 @@
+partdown 2
+part "Wall box" {
+  material "ABS"
+  color "#e3dcc8"
+  bought
+  designation ""
+  // rough: existing box, size and place judged by eye; local origin is its bottom corner nearest the back wall, on the right wall
+  sketch side on yz(-88.9) { outline = polygon([[0, 0], [-285.75, 0], [-285.75, 368.3], [0, 368.3]]) }
+  body = extrude(side, 88.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

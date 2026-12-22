@@ -6,10 +6,10 @@ part "Washer LG WM4000HWA" {
   designation ""
   mass 90000 g
   // rough: plain stand-in for the machine, 27 wide x 39 high
-  sketch plan on xy { outline = rect(685.8, 768.35, center: [368.3, 355.6 - 768.35 / 2]) }
+  sketch side on yz(-342.9) { outline = polygon([[355.6, 0], [355.6, 990.6], [-412.75, 990.6], [-412.75, 0]]) }
   // machine cabinet
-  body = extrude(plan, 990.6)
-  sketch ring on xz(412.75) { outline = circle(d: 457.2, center: [368.3, 508]) - circle(d: 355.6, center: [368.3, 508]) }
+  body = extrude(side, 685.8)
+  sketch ring on xz(412.75) { outline = circle(d: 457.2, center: [0, 508]) - circle(d: 355.6, center: [0, 508]) }
   // door rim
   door = extrude(ring, 19.05)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])

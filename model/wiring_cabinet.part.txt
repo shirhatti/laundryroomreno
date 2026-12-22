@@ -1,0 +1,17 @@
+partdown 2
+part "Wiring cabinet" {
+  material "ABS"
+  color "#dfe3e6"
+  bought
+  designation "Shorter recessed wiring cabinet, about 14-1/2 x 24 inch, size to VERIFY"
+  // rough: size and place are guesses; local origin is its bottom corner nearest the back wall, on the right wall
+  param wide: length = 368.3 in 250..500 "Width"
+  param tall: length = 609.6 in 300..1000 "Height"
+  sketch face on yz(-19.05) { outline = rect(wide, tall, center: [-wide / 2, tall / 2]) - rect(wide - 50.8, tall - 50.8, center: [-wide / 2, tall / 2]) }
+  // thin frame standing off the wall
+  rim = extrude(face, 19.05)
+  sketch back on yz(-2.54) { outline = rect(wide, tall, center: [-wide / 2, tall / 2]) }
+  // stands in for the recess behind
+  recess = extrude(back, 2.54)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

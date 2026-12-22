@@ -1,0 +1,13 @@
+partdown 2
+part "Wiring cabinet door" {
+  material "ABS"
+  color "#dfe3e6"
+  bought
+  designation ""
+  // rough: a plain flat door, hinged on the side nearest the back wall
+  param wide: length = 368.3 in 250..500 "Cabinet width"
+  param tall: length = 609.6 in 300..1000 "Cabinet height"
+  sketch face on yz(-25.4) { outline = rect(wide - 19.05, tall - 25.4, center: [-wide / 2, tall / 2]) }
+  slab = extrude(face, 6.35)
+  frame hinge = place(origin: [-22.225, -9.525, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

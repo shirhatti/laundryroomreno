@@ -6,27 +6,28 @@
  "before": [
   {
    "title": "Measure the real closet",
-   "note": "Do not cut anything yet. Every closet size here is a guess (58 in wide, 36 in deep), and the real closet looks larger. A wider counter bends more, so its thickness and support must be checked again. Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
+   "note": "Do not cut anything yet. Every closet size here is a guess from photos (68 in wide, 48 in deep). A wider counter bends more, so its thickness and support must be checked again. Measure width at front and back, depth, height, and check for square. Resize the design before buying wood."
   },
   {
    "title": "Check machine height and hookups",
-   "note": "Level the washer and dryer, then measure to the top. The steel ledgers start at 40 in, about 1 in above. The valve box, drain box and outlet on the back wall look close to counter height, so the counter height, back ledger and strip are not settled."
+   "note": "Level the washer and dryer, then measure to the top. The steel ledgers start at 40 in, about 1 in above. The counter meets the valve and drain boxes, so measure each box's height, width and place before cutting the strip."
   },
   {
    "title": "Check the right wall and doors",
-   "note": "Equipment already on the right wall looks to be in the way of the right cabinet, and perhaps the right ledger. Its door must still open. Open both bifold doors fully and check that they clear the counter and cabinets. Check that a 57-1/2 in strip can be turned and carried out."
+   "note": "Every place and size here is a guess. The 12 in deep right cabinet needs about 14 in between the back wall and the wall box or wiring cabinet. Hang its door on the left, since the wall box would block it on the right. Open both bifold doors fully. Folded, they leave a gap of about 53 in, so check that the 68 in panel and strip can be tilted through it."
   },
   {
    "title": "Find the shutoff valves",
-   "note": "Measure where they are and reach for them over a 34 in deep counter. The strip should open above them, and leaves about 4 in clear front to back. If they are hard to reach, change the strip's depth, or have a plumber move them, before cutting wood."
+   "note": "Measure where they are and reach for them over a 34 in deep counter. With the strip out, about 6 in is clear front to back, and about 12 in side to side between the arms. If they are hard to reach, change the strip's depth, or have a plumber move them, before cutting wood."
   },
   {
    "title": "Find studs, pipes and wires",
-   "note": "Mark studs on all three walls. Move the drawn screw holes to land on studs; drywall anchors will not do. Scan for pipes and wires before drilling."
+   "note": "Mark studs on all three walls. Move the drawn screw holes to land on studs; drywall anchors will not do. Scan for pipes and wires before drilling, above all below the wiring cabinet and near the water boxes."
   }
  ],
  "tools": [
   "Table saw or circular saw with guide",
+  "Jigsaw",
   "Hacksaw or metal-cutting saw",
   "Metal file",
   "Drill/driver",
@@ -42,22 +43,17 @@
  "buy": [
   {
    "name": "1-1/2 x 1-1/2 x 1/4 in steel angle",
-   "note": "About 11 ft: two side ledgers 33 in, one back ledger 54-3/4 in",
-   "count": 1
-  },
-  {
-   "name": "Hard maple for the strip cleat",
-   "note": "3/4 x 2 x 54-3/4 in; cut to fit between the side ledgers",
+   "note": "About 12 ft: two side ledgers 33 in, five strip arms 14 in",
    "count": 1
   },
   {
    "name": "Maple butcher block",
-   "note": "{panel_main.thick as length} thick: main panel 57-7/8 x 28 in and strip 57-1/2 x 5-3/4 in, grain running side to side",
+   "note": "{panel_main.thick as length} thick: main panel 67-7/8 x 28 in and strip 67-1/2 x 5-3/4 in, grain running side to side",
    "count": 1
   },
   {
    "name": "3/4 in birch plywood",
-   "note": "One 4x8 sheet: cabinets, hanging strips, shelves, doors, two 1 x 30 in filler strips",
+   "note": "One 4x8 sheet: cabinets, hanging strips, shelves, doors, filler strips 1 x 30 in and 3 x 30 in",
    "count": 1
   },
   {
@@ -72,8 +68,8 @@
   },
   {
    "name": "1/4 x 3 in washer head structural screws",
-   "note": "Back ledger and cabinets",
-   "count": 12
+   "note": "Cabinets, into studs",
+   "count": 8
   },
   {
    "name": "#12 x 1-1/4 in pan head screws with washers",
@@ -81,9 +77,9 @@
    "count": 6
   },
   {
-   "name": "#8 x 1-1/2 in wood screws",
-   "note": "Cleat up into the main panel; must not break through the top",
-   "count": 4
+   "name": "1/4 x 1-1/2 in lag screws with washers",
+   "note": "Arms up into the main panel. Drill pilot holes, and check they stop short of the top.",
+   "count": 15
   },
   {
    "name": "Concealed cabinet hinges with plates",
@@ -101,7 +97,7 @@
   },
   {
    "name": "Metal primer and paint",
-   "note": "For the steel ledgers",
+   "note": "For the steel ledgers and arms",
    "count": 1
   }
  ],
@@ -132,24 +128,12 @@
   },
   {
    "parts": [
-    "ledger_back.part"
+    "arm.part"
    ],
    "steps": [
     {
-     "title": "Cut and drill the back ledger",
-     "note": "Steel angle, 54-3/4 in, to fit between the side ledgers. Drill 9/32 in at each stud. File, prime and paint it like the others.",
-     "by": "saw"
-    }
-   ]
-  },
-  {
-   "parts": [
-    "cleat.part"
-   ],
-   "steps": [
-    {
-     "title": "Cut the strip cleat",
-     "note": "Maple, 3/4 x 2 x 54-3/4 in. Drill four 3/16 in holes, 3/4 in from the front edge.",
+     "title": "Cut and drill five arms",
+     "note": "Steel angle, 14 in long. In one leg, drill two 9/32 in holes 6-1/4 and 7-1/4 in from the back end. Cut a 9/32 x 3/4 in slot running front to back, centered 13-1/4 in from the back end. File every edge smooth, above all the back ends, then prime and paint.",
      "by": "saw"
     }
    ]
@@ -161,7 +145,7 @@
    "steps": [
     {
      "title": "Cut the main panel",
-     "note": "57-7/8 in side to side x 28 in deep. Confirm the width against your closet first.",
+     "note": "67-7/8 in side to side x 28 in deep. Confirm the width against your closet first.",
      "by": "saw",
      "with": "circular"
     },
@@ -181,9 +165,15 @@
    "steps": [
     {
      "title": "Cut the lift-out strip",
-     "note": "57-1/2 x 5-3/4 in. The depth is a guess until the valves are located.",
+     "note": "67-1/2 x 5-3/4 in. The depth is a guess until the valves are located.",
      "by": "saw",
      "with": "circular"
+    },
+    {
+     "title": "Cut around the boxes",
+     "note": "VERIFY first. Drawn from the back edge: a 9-1/2 x 3 in notch for the valves and a 7 x 3 in notch for the drain, corners rounded 1/2 in. Make a cardboard template and check it lifts past the hoses.",
+     "by": "saw",
+     "with": "jigsaw"
     },
     {
      "title": "Bore the finger hole",
@@ -260,7 +250,7 @@
    "steps": [
     {
      "title": "Cut two filler strips",
-     "note": "1 x 30 in from 3/4 ply. Finish to match the cabinets.",
+     "note": "Left 1 x 30 in, right 3 x 30 in, from 3/4 ply. Finish to match the cabinets.",
      "by": "saw"
     }
    ]
@@ -269,9 +259,49 @@
  "steps": [
   {
    "title": "Mark level lines",
-   "note": "Mark 41-1/2 in above the floor on all three walls: the top of the ledgers. Check it clears both machines. Pull the machines out.",
-   "show": [
-    "walls"
+   "note": "Mark 41-1/2 in above the floor on both side walls: the top of the ledgers. Check it clears both machines. Pull the machines out. The water boxes, outlet and switches shown are already there.",
+   "moves": [
+    {
+     "add": "valve_box",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "drain_box",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "outlet",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "switch",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "timer",
+     "on": "walls",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Swap the wiring cabinet",
+   "note": "Have someone qualified fit the shorter one, with its top where the old one is and its bottom about 2 in above the counter. Keep all its wiring clear of the ledger screws.",
+   "moves": [
+    {
+     "add": "wiring",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "wiring_lid",
+     "on": "wiring",
+     "from": "-y"
+    }
    ]
   },
   {
@@ -291,30 +321,8 @@
    ]
   },
   {
-   "title": "Screw up the back ledger",
-   "note": "3 in screws into studs, top level with the side ledgers.",
-   "moves": [
-    {
-     "add": "ledger_b",
-     "on": "walls",
-     "from": "-y"
-    }
-   ]
-  },
-  {
-   "title": "Test fit the back strip",
-   "note": "Lay it on the ledgers against the back wall. Check it lifts out freely and can be carried out past the doors, then set it aside until the end.",
-   "moves": [
-    {
-     "add": "strip",
-     "on": "ledger_b",
-     "from": "+z"
-    }
-   ]
-  },
-  {
    "title": "Hang both cabinets",
-   "note": "Bottoms 61 in above floor, tight to the back wall, 1 in off each side wall so the door pulls clear it. Prop on a temporary cleat, with a helper. Screw through back and hanging strips into studs, top and bottom. No stud behind a cabinet? Add a wall cleat first.",
+   "note": "Bottoms 61 in above floor, tight to the back wall, 1 in off the left wall and 3 in off the right, so the doors clear the wall and wall box. Prop on a temporary cleat, with a helper. Screw through back and hanging strips into studs, top and bottom. No stud behind a cabinet? Add a wall cleat first.",
    "moves": [
     {
      "add": "cab_r",
@@ -330,12 +338,12 @@
   },
   {
    "title": "Fit the filler strips",
-   "note": "Fill the 1 in gap at each side wall, set just behind the door face. Glue or pin to the cabinet side.",
+   "note": "Fill the gap at each side wall, 1 in left and 3 in right, set just behind the door face. Glue or pin to the cabinet side.",
    "moves": [
     {
      "add": "filler_r",
      "on": "cab_r",
-     "from": "-y"
+     "from": "+z"
     },
     {
      "add": "filler_l",
@@ -382,8 +390,8 @@
    ]
   },
   {
-   "title": "Fit the main panel and cleat",
-   "note": "On a bench, glue and screw the cleat under the panel's back edge, sticking out 1/2 in and clear of both ends. Then two people slide the panel, about 60 lb, onto the side ledgers from the front.",
+   "title": "Fit the arms and main panel",
+   "note": "On a bench, screw the five arms under the panel, sticking out 5-1/2 in behind it and clear of both boxes. Drive the round-hole screws tight and leave the ones in slots just snug. Then two people slide the panel, about 85 lb, onto the side ledgers from the front.",
    "moves": [
     {
      "add": "panel",
@@ -391,11 +399,34 @@
      "from": "-y"
     },
     {
-     "add": "cleat",
+     "add": "arm_a",
      "on": "panel",
      "from": "-z",
-     "by": "screw",
-     "glue": true
+     "by": "screw"
+    },
+    {
+     "add": "arm_b",
+     "on": "panel",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "arm_c",
+     "on": "panel",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "arm_d",
+     "on": "panel",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "arm_e",
+     "on": "panel",
+     "from": "-z",
+     "by": "screw"
     }
    ]
   },
@@ -410,7 +441,7 @@
   },
   {
    "title": "Set the machines back",
-   "note": "Washer right, dryer left, 4 in off the back wall. Connect, level and run a spin cycle. Nothing should touch the ledgers or cleat.",
+   "note": "Washer right, dryer left, 4 in off the back wall. Connect, level and run a spin cycle. Nothing should touch the ledgers or arms.",
    "moves": [
     {
      "add": "washer",
@@ -426,12 +457,54 @@
   },
   {
    "title": "Drop in the back strip",
-   "note": "Lower it onto the ledgers and cleat. Leave it loose. To reach the valves, lift it by the finger hole. Do not sit or stand on the counter.",
-   "show": [
-    "strip",
-    "panel",
-    "ledger_b",
-    "cleat"
+   "note": "Lower it onto the arms and side ledgers. Leave it loose. Check it lifts out past the hoses, and that both valves turn with it out. Do not sit or stand on the counter.",
+   "moves": [
+    {
+     "add": "strip",
+     "on": "arm_b",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Check the bifold doors",
+   "note": "The front wall, wall box and doors are already there, and only drawn last here. Rehang them if they came off. Fold and unfold both pairs. They should clear the counter and both machines.",
+   "moves": [
+    {
+     "add": "wall_box",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "front_wall",
+     "on": "walls",
+     "from": "-y"
+    },
+    {
+     "add": "leaf_l",
+     "on": "front_wall",
+     "from": "-y"
+    },
+    {
+     "add": "leaf_l2",
+     "on": "leaf_l",
+     "from": "-y"
+    },
+    {
+     "add": "leaf_r",
+     "on": "front_wall",
+     "from": "-y"
+    },
+    {
+     "add": "leaf_r2",
+     "on": "leaf_r",
+     "from": "-y"
+    }
    ]
   }
  ],

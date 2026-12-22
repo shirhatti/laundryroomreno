@@ -11,12 +11,20 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 const GROUPS = {
   walls: ['walls'],
+  front: ['front_wall', 'leaf_l', 'leaf_l2', 'leaf_r', 'leaf_r2'],
+  fixtures: ['valve_box', 'drain_box', 'outlet', 'switch', 'timer', 'wall_box', 'wiring', 'wiring_lid'],
   machines: ['washer', 'dryer'],
-  counter: ['ledger_r', 'ledger_l', 'ledger_b', 'panel', 'cleat', 'strip'],
+  counter: ['ledger_r', 'ledger_l', 'panel'],
+  strip: ['strip', 'arm_a', 'arm_b', 'arm_c', 'arm_d', 'arm_e'],
   cabinets: ['cab_r', 'cab_l', 'door_r', 'door_l', 'rod', 'flange_l', 'flange_r', 'filler_r', 'filler_l'],
 };
-// Photos of the closet show fixtures where these are drawn, so they are ghosted.
-const UNSETTLED = ['cab_r', 'door_r', 'filler_r', 'flange_r', 'flange_l', 'rod', 'ledger_r', 'ledger_b', 'strip'];
+// Each slider moves these from where the model rests to the far end of their joints.
+const MOVES = {
+  bifolds: ['leaf_l', 'leaf_l2', 'leaf_r', 'leaf_r2'],
+  doors: ['door_l', 'door_r'],
+  wiring: ['wiring_lid'],
+  strip: ['strip'],
+};
 const INK = 0x22303a;
 
 start().catch((err) => {
@@ -58,6 +66,7 @@ async function start() {
   const closet = gltf.scene.getObjectByName('closet'); // mm, Z up, front facing -Y
   const parts = Object.fromEntries(closet.children.map((n) => [n.name, n]));
   for (const name of Object.values(GROUPS).flat()) if (!parts[name]) throw new Error(`Model has no ${name}`);
+  const joints = Object.fromEntries(Object.values(parts).filter((p) => p.userData.joint).map((p) => [p.userData.joint.name, p]));
 
   const size = {};
   for (const [name, mesh] of Object.entries(parts)) {
@@ -91,7 +100,7 @@ async function start() {
     // A size seen end-on has no visible length, so its label only gets in the way.
     for (const s of spans) s.label.visible = Math.abs(look.dot(s.along)) < 0.93;
     // Name tags show only from the side they sit on, and only with their part.
-    for (const t of tags) t.label.visible = (t.onTop ? -look.y > 0.3 : -look.z > 0.45) && parts[t.part].visible;
+    for (const t of tags) t.label.visible = (t.onTop ? -look.y > 0.3 : -look.z > 0.45) && parts[t.part].visible && groups.dims[0].visible;
     renderer.render(scene, camera);
     labels.render(scene, camera);
   };
@@ -102,7 +111,10 @@ async function start() {
   let view = 'angle';
   const frame = () => {
     // The box holds the closet and the size lines around it.
-    const box = new THREE.Box3(new THREE.Vector3(-1.02, -0.04, -0.48), new THREE.Vector3(1.02, 2.5, 0.72));
+    const m = (v) => v / 1000;
+    const box = new THREE.Box3(
+      new THREE.Vector3(m(room.min.x) - 0.28, -0.04, -m(room.max.y) - 0.02),
+      new THREE.Vector3(m(room.max.x) + 0.28, m(room.max.z) + 0.06, -m(room.min.y) + 0.6));
     const dir = new THREE.Vector3(...VIEWS[view]).normalize();
     const target = box.getCenter(new THREE.Vector3());
     camera.position.copy(target).add(dir);
@@ -142,19 +154,17 @@ async function start() {
     });
   }
 
-  const doors = document.querySelector('#doors'), strip = document.querySelector('#strip');
   const stripTag = tags.find((t) => t.part === 'strip');
   stripTag.z = stripTag.label.position.z;
   const update = () => {
-    for (const name of ['door_r', 'door_l']) {
-      const { origin, limit } = parts[name].userData.joint;
-      const far = Math.abs(limit[0]) > Math.abs(limit[1]) ? limit[0] : limit[1];
-      turn(parts[name], origin, THREE.MathUtils.degToRad(far * doors.value / 100));
+    for (const [slider, names] of Object.entries(MOVES)) {
+      const share = document.querySelector(`#${slider}`).value / 100;
+      for (const name of names) {
+        parts[name].matrixAutoUpdate = false;
+        parts[name].matrix.copy(moved(parts[name].userData.joint, share, joints));
+      }
     }
-    const lift = parts.strip.userData.joint;
-    const height = lift.limit[1] * strip.value / 100;
-    slide(parts.strip, lift, height);
-    stripTag.label.position.z = stripTag.z + height;
+    stripTag.label.position.z = stripTag.z + parts.strip.matrix.elements[14];
     for (const input of $$('[data-group]')) groups[input.dataset.group].forEach((o) => { o.visible = input.checked; });
     redraw();
   };
@@ -163,14 +173,16 @@ async function start() {
   status.hidden = true;
 }
 
-function turn(mesh, [x, y], angle) {
-  const c = Math.cos(angle), s = Math.sin(angle);
-  mesh.rotation.z = angle;
-  mesh.position.set(x - c * x + s * y, y - s * x - c * y, 0);
-}
-
-function slide(mesh, joint, distance) {
-  mesh.position.set(...joint.axis).multiplyScalar(distance);
+// Where a joint puts its part. A joint that follows another rides on that one's part.
+function moved(joint, share, joints) {
+  const lead = joint.follows && joints[joint.follows].userData.joint;
+  const [a, b] = (lead ?? joint).limit;
+  const travel = (Math.abs(a) > Math.abs(b) ? a : b) * share * (lead ? joint.ratio : 1);
+  const axis = new THREE.Vector3(...joint.axis), at = new THREE.Vector3(...joint.origin);
+  const own = new THREE.Matrix4();
+  if (joint.type === 'prismatic') own.setPosition(axis.multiplyScalar(travel));
+  else own.makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(axis, THREE.MathUtils.degToRad(travel))).multiply(new THREE.Matrix4().makeTranslation(at.negate()));
+  return lead ? moved(lead, share, joints).multiply(own) : own;
 }
 
 // The walls are a U-shaped slab, so the room is what lies inside its thickness.
@@ -196,7 +208,7 @@ function finish(name, mesh) {
   m.polygonOffset = true;
   m.polygonOffsetFactor = m.polygonOffsetUnits = 1;
   if (/^(rod|flange)/.test(name)) Object.assign(m, { metalness: 0.9, roughness: 0.3 });
-  if (/^ledger/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
+  if (/^(ledger|arm)/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
   if (/^(washer|dryer)$/.test(name)) m.roughness = 0.4;
   if (/^(panel|strip)$/.test(name)) {
     woodUVs(mesh.geometry);
@@ -204,9 +216,9 @@ function finish(name, mesh) {
     m.color.set(0xffffff);
     m.roughness = 0.55;
   }
-  if (UNSETTLED.includes(name)) {
-    Object.assign(m, { transparent: true, opacity: 0.35, depthWrite: false });
-    mesh.castShadow = false;
+  if (name === 'front_wall') { // see-through, or it would hide the closet
+    Object.assign(m, { transparent: true, opacity: 0.12, depthWrite: false });
+    mesh.castShadow = mesh.receiveShadow = false;
   }
   mesh.add(edges);
 }
@@ -276,7 +288,7 @@ function inches(mm) {
 }
 
 function addSizes(group, room, size) {
-  const verify = ' <b>VERIFY</b>', unsettled = ' <b>NOT SETTLED</b>';
+  const verify = ' <b>VERIFY</b>';
   const ink = new THREE.LineBasicMaterial({ color: 0x24566b });
   const tag = (html, x, y, z) => {
     const el = document.createElement('div');
@@ -302,17 +314,19 @@ function addSizes(group, room, size) {
   const { min, max } = room;
   const counterTop = size.panel.max.z, cab = size.cab_l.getSize(new THREE.Vector3());
   const rodZ = (size.rod.min.z + size.rod.max.z) / 2;
-  span(`Closet width ${inches(max.x - min.x)}${verify}`, [min.x, min.y - 190, 0], [max.x, min.y - 190, 0], [0, 1, 0]);
+  span(`Closet width ${inches(max.x - min.x)}${verify}`, [min.x, min.y - 540, 0], [max.x, min.y - 540, 0], [0, 1, 0]);
   span(`Depth ${inches(max.y - min.y)}${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
   span(`Height ${inches(max.z)}${verify}`, [min.x - 150, min.y, 0], [min.x - 150, min.y, max.z], [1, 0, 0]);
-  span(`Counter top ${inches(counterTop)}${unsettled}`, [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
+  span(`Counter top ${inches(counterTop)}${verify}`, [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
 
   const front = (b, z) => [(b.min.x + b.max.x) / 2, b.min.y, z];
   name('dryer', 'Dryer<br>model <b>VERIFY</b>', ...front(size.dryer, 800));
   name('washer', 'Washer<br>LG WM4000HWA', ...front(size.washer, 800));
   name('cab_l', `Left cabinet<br>${inches(cab.x)} W × ${inches(cab.z)} H${verify}`, ...front(size.door_l, 2060));
-  name('cab_r', `Right cabinet<br>${unsettled}`, ...front(size.door_r, 1700));
-  name('rod', `Rod${unsettled}`, 60, size.rod.min.y, rodZ - 110);
+  name('cab_r', `Right cabinet<br>${verify}`, ...front(size.door_r, 2150));
+  name('wiring', `Shorter wiring<br>cabinet${verify}`, size.wiring.min.x, size.wiring.min.y, 1740);
+  name('valve_box', `Valves, drain${verify}`, (size.valve_box.min.x + size.drain_box.max.x) / 2, size.valve_box.min.y, size.valve_box.max.z + 50);
+  name('rod', `Rod${verify}`, 60, size.rod.min.y, rodZ - 110);
   const depth = (b) => inches(b.max.y - b.min.y);
   const onTop = (part, html, x) => {
     const b = size[part];
@@ -320,6 +334,6 @@ function addSizes(group, room, size) {
     tags.at(-1).onTop = true;
   };
   onTop('panel', `Main panel, ${depth(size.panel)} deep${verify}`, 0);
-  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${unsettled}`, 60);
+  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, -350);
   return { spans, tags };
 }

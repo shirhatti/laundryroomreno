@@ -1,0 +1,126 @@
+{
+ "title": "Load by the valves",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 3.175,
+ "body": "strip",
+ "dependsOn": [
+  "ledger_r",
+  "ledger_l",
+  "arm_a",
+  "arm_b",
+  "arm_c",
+  "arm_d",
+  "arm_e"
+ ],
+ "partMaterial": "Maple butcher block",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 636146462,
+  "yieldWhenRun": 35,
+  "others": "dujhj2b2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4grba,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap 71umg epcdy 5.8 2430000 844.5 0 38.1 1035,javou,jht75,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo qpol0 x0k76 6.14 2580000 350.1 53.3 266.7 1035,xurny",
+  "touchedWhenRun": [1,1,1,1,1,1,1,0],
+  "ranOn": "dujhj2b2166136261z 1617755380 2915741298 [0,0,1] 3156163730 1"
+ },
+ "partBox": [
+  [-857.25,307.98,1054.1],
+  [857.25,454.02,1098.55]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "weaker across the grain",
+   "strength": 0.5,
+   "stiffness": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Right ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [825.5,857.25]
+   }
+  },
+  {
+   "name": "Left ledger",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-857.25,-825.5]
+   }
+  },
+  {
+   "name": "Arm A",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-554.48,-516.38],
+    "y": [307.98,444.5]
+   }
+  },
+  {
+   "name": "Arm B",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-252.22,-214.12],
+    "y": [307.98,444.5]
+   }
+  },
+  {
+   "name": "Arm C",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [40.95,79.05],
+    "y": [307.98,444.5]
+   }
+  },
+  {
+   "name": "Arm D",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [370.95,409.05],
+    "y": [307.98,444.5]
+   }
+  },
+  {
+   "name": "Arm E",
+   "faces": [
+    "slab flat [0,0,-1] from [-857.25,307.98,1054.1] to [857.25,454.02,1054.1] 0t7z-lpm3-87-@4tj3"
+   ],
+   "rests": true,
+   "between": {
+    "x": [565.95,604.05],
+    "y": [307.98,444.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leaning hand",
+   "faces": [
+    "slab flat [0,0,1] from [-857.25,307.98,1098.55] to [857.25,454.02,1098.55] 0t7z-lpm3-87-@yjwq"
+   ],
+   "spot": [225,345,1098.55],
+   "newtons": [0,0,-444.822162]
+  }
+ ]
+}

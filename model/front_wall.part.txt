@@ -1,0 +1,16 @@
+partdown 2
+part "Front wall and door opening" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: opening size and wall thickness judged by eye; casing left out
+  param wide: length = 1727.2 in 1400..2200 "Closet width"
+  param tall: length = 2438.4 in 2100..3000 "Closet height"
+  param open_wide: length = 1524 in 1100..2000 "Door opening width"
+  param open_tall: length = 2032 in 1900..2400 "Door opening height"
+  // closet side of this wall is at y = 0
+  sketch face on xz { outline = polygon([[-wide / 2 - 12.7, 0], [-open_wide / 2, 0], [-open_wide / 2, open_tall], [open_wide / 2, open_tall], [open_wide / 2, 0], [wide / 2 + 12.7, 0], [wide / 2 + 12.7, tall], [-wide / 2 - 12.7, tall]]) }
+  wall = extrude(face, 114.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

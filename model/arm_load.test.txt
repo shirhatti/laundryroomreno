@@ -1,0 +1,69 @@
+{
+ "title": "Load on arm",
+ "format": "2.120",
+ "target": 3,
+ "maxDeflection_mm": 1.6,
+ "body": "arm_c",
+ "dependsOn": [
+  "panel",
+  "strip"
+ ],
+ "partMaterial": "Mild steel",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 994234074,
+  "yieldWhenRun": 250,
+  "others": "dujhj2b2166136261:04ewr,0k7kk,155qd,1a8mk,2i01u,2rmsf,4grba m93wm 43gaj 38.2 54500000 0 -60 -50.8 1076.3,4iv5w,5b1i7,8tco1,bmhp0,goj6p,i6nmi,ihqap,javou,jht75,my38c jcd06 gtma9 6.78 11100000 0 -60 381 1076.3,q0f08,r25ae,rrmd8,u1fge,u23x8,v46oo,xurny",
+  "touchedWhenRun": [0,0,1,1],
+  "ranOn": "dujhj2b2166136261z 2391958749 4196522123 [0,0,1] 1174206347 1"
+ },
+ "partBox": [
+  [-19.05,88.9,1016],
+  [19.05,444.5,1054.1]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Back screw",
+   "faces": [
+    "arm flat [0,0,-1] from [-12.7,88.9,1047.75] to [19.05,444.5,1047.75] 0t7z-10xk-98-og30-@swc8"
+   ],
+   "between": {
+    "x": [-4.8,11.2],
+    "y": [277.75,293.75]
+   }
+  },
+  {
+   "name": "Second screw",
+   "faces": [
+    "arm flat [0,0,-1] from [-12.7,88.9,1047.75] to [19.05,444.5,1047.75] 0t7z-10xk-98-og30-@swc8"
+   ],
+   "between": {
+    "x": [-4.8,11.2],
+    "y": [252.35,268.35]
+   }
+  },
+  {
+   "name": "Panel above",
+   "faces": [
+    "arm flat [0,0,1] from [-19.05,88.9,1054.1] to [19.05,444.5,1054.1] 0t7z-lpm3-98-@1xbe"
+   ],
+   "rests": true,
+   "between": {
+    "y": [88.9,304.8]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leaning on strip",
+   "faces": [
+    "arm flat [0,0,1] from [-19.05,88.9,1054.1] to [19.05,444.5,1054.1] 0t7z-lpm3-98-@1xbe"
+   ],
+   "spot": [0,425,1054.1],
+   "newtons": [0,0,-444.822162]
+  }
+ ]
+}

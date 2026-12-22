@@ -1,46 +1,74 @@
 """Laundry closet drawings. Units: inches. Values marked VERIFY are guesses.
 Run: pip install ezdxf matplotlib && python laundry.py
 
-The counter height, back strip and right-hand cabinet are NOT SETTLED: photos of the
-closet show fixtures where they are drawn, and the closet looks larger than this.
+Every room size and fixture position is judged by eye from photos: VERIFY all of them.
+This is the option without a mini rack.
 
-Three views on one sheet: machine plan, counter plan, and a section from the side.
+Four views on one sheet: machine plan, counter plan, section from the side, back wall.
 """
 import ezdxf
 from ezdxf.addons.drawing import matplotlib
 from ezdxf.enums import TextEntityAlignment as Align
 
-ROOM_W = 58          # VERIFY: inside width
-ROOM_D = 36          # VERIFY: back wall to front opening
+# Room, by eye from photos, all VERIFY
+ROOM_W = 68          # inside width
+ROOM_D = 48          # back wall to the closet side of the front wall
+ROOM_H = 96
+FRONT_T = 4.5        # front wall thickness
+OPEN_W = 60          # door opening
+OPEN_H = 80
+LEAF = 14.75         # one bifold leaf
+DRYER_LEFT = 3       # left wall to dryer
+WASHER_RIGHT = 5     # right wall to washer
+BOX_W = 6            # valve and drain boxes
+BOX_H = 5.5
+VALVE_X = 42.875     # left wall to center
+DRAIN_X = 61.75
+BOX_LOW = 39.5       # floor to bottom of both boxes
+OUTLET_X = 41.125    # left wall to center
+OUTLET_H = 51.75     # floor to center
+WIRING_BACK = 19     # back wall to wiring cabinet
+WIRING_W = 14.5
+WIRING_TOP = 69.25   # stays where it is now
+WIRING_H = 24        # shorter replacement
+WALL_BOX_BACK = 18.25
+WALL_BOX_W = 11.25
+WALL_BOX_D = 3.5
+WALL_BOX_LOW = 70.75
+WALL_BOX_H = 14.5
+SWITCH_FRONT = 4     # front wall to switch and timer, on the left wall
+
+# Machines
 REAR_GAP = 4         # hoses / vent
-SIDE_GAP = 1
 APPL_W = 27
 WASHER_D = 30.25     # LG WM4000HWA
-DRYER_D = 30.125     # VERIFY: placeholder, dryer model unknown
+DRYER_D = 30.125     # VERIFY: dryer model unknown
 DOOR_OPEN_D = 55     # washer depth, door open
 MACHINE_H = 39
 
 # Counter and shelving: design sizes based on the guessed closet, all VERIFY
-ROOM_H = 96
-PANEL_W = 57.875
+PANEL_W = ROOM_W - 0.125
 PANEL_D = 28
-PANEL_FRONT = 2      # panel's front edge, back from the opening
-PANEL_T = 1.5
-PANEL_GAP = 0.125    # main panel to strip
-STRIP_W = 57.5
-STRIP_D = 5.75       # set this once the shutoff valves are located
-COUNTER_H = 43       # top of counter
-ANGLE = 1.5          # 1-1/2 x 1-1/2 x 1/4 steel angle ledgers
-ANGLE_T = 0.25
-LEDGER_FRONT = 3     # front end of the side ledgers
-CLEAT_T = 0.75
-CLEAT_D = 2          # sticks out 1/2 under the strip
-CLEAT_LAP = 0.5
+PANEL_T = 1.75
+PANEL_BACK = 6       # panel's back edge to the back wall
+STRIP_W = ROOM_W - 0.5
+STRIP_D = 5.75
+STRIP_BACK = 0.125   # strip to back wall
+CUT_D = 3            # cutouts, from the strip's back edge
+VALVE_CUT = 9.5
+DRAIN_CUT = 7
+COUNTER_H = 43.25    # top of counter
+ANGLE = 1.5          # 1-1/2 x 1-1/2 x 1/4 steel angle ledgers and arms
+LEDGER_L = 33
+ARM_L = 14
+ARM_BACK = 0.5       # arm to back wall
+ARMS = [ROOM_W/2 - 0.31*ROOM_W, ROOM_W/2 - 0.135*ROOM_W, VALVE_X - 6.5, VALVE_X + 6.5, DRAIN_X - 4.75]
 CAB_W = 15
-CAB_D = 12           # including the door
+CAB_D = 12.875       # including the door
 CAB_H = 30
 CAB_BOTTOM = 61
-CAB_SIDE = 1         # cabinet to side wall
+CAB_LEFT = 1         # left cabinet to side wall
+CAB_RIGHT = 3        # right cabinet to side wall, so its door clears the wall box
 ROD_H = 80
 ROD_BACK = 9         # rod center to back wall
 
@@ -52,38 +80,12 @@ dashed = {"layer": "DASHED", "ltscale": 8}
 def text(s, x, y, h=2.2):
     msp.add_text(s, height=h).set_placement((x, y), align=Align.MIDDLE_CENTER)
 
-def appliance(x, d, label):
-    y = ROOM_D - REAR_GAP - d
-    msp.add_lwpolyline([(x, y), (x+APPL_W, y), (x+APPL_W, y+d), (x, y+d)], close=True)
-    text(label, x + APPL_W/2, y + d/2)
-
 def dim(p1, p2, base, angle=0, label="<>\""):
     msp.add_linear_dim(
         base=base, p1=p1, p2=p2, angle=angle, dimstyle="EZDXF", text=label,
         override={"dimtxt": 2.2, "dimasz": 1.5, "dimexe": 1, "dimexo": 1,
                   "dimlfac": 1, "dimdec": 0},
     ).render()
-
-# side and back walls
-msp.add_lwpolyline([(0, 0), (0, ROOM_D), (ROOM_W, ROOM_D), (ROOM_W, 0)])
-
-# front opening
-msp.add_line((0, 0), (ROOM_W, 0), dxfattribs=dashed)
-text("2 pairs of bifold doors, folding out", ROOM_W/2, -3)
-
-appliance(SIDE_GAP, DRYER_D, "DRYER")
-appliance(ROOM_W - SIDE_GAP - APPL_W, WASHER_D, "WASHER")
-
-# washer door reach
-x = ROOM_W - SIDE_GAP - APPL_W
-reach = ROOM_D - REAR_GAP - DOOR_OPEN_D
-msp.add_line((x, reach), (x + APPL_W, reach), dxfattribs=dashed)
-text("washer door open", x + APPL_W/2, reach - 3)
-
-dim((0, ROOM_D), (ROOM_W, ROOM_D), base=(0, ROOM_D+7), label='<>" VERIFY')
-dim((0, 0), (0, ROOM_D), base=(-7, 0), angle=90, label='<>" VERIFY')
-dim((ROOM_W, ROOM_D), (ROOM_W, ROOM_D-REAR_GAP), base=(ROOM_W+7, 0), angle=90, label='<>" VERIFY')
-
 
 def inches(v):
     eighths = round(v * 8)
@@ -106,88 +108,152 @@ def size(p1, p2, base, angle=0):
     d = abs(p2[0] - p1[0]) if angle == 0 else abs(p2[1] - p1[1])
     dim(p1, p2, base, angle, inches(d) + " VERIFY")
 
+
+def room(y):
+    """Closet walls in plan, open at the front between the jambs."""
+    jamb = (ROOM_W - OPEN_W) / 2
+    msp.add_lwpolyline([(jamb, y), (0, y), (0, y+ROOM_D), (ROOM_W, y+ROOM_D), (ROOM_W, y), (ROOM_W-jamb, y)])
+    for x0, x1 in ((0, jamb), (ROOM_W-jamb, ROOM_W)):
+        box(x0, y-FRONT_T, x1, y)
+    return jamb
+
+def right_wall(y, **attribs):
+    back = y + ROOM_D
+    box(ROOM_W-0.75, back-WIRING_BACK-WIRING_W, ROOM_W, back-WIRING_BACK, **attribs)
+
+# 1. machines in plan
+jamb = room(0)
 text("1. MACHINES, FROM ABOVE", ROOM_W/2, ROOM_D + 15, 2.8)
+for x, d, label in ((DRYER_LEFT, DRYER_D, "DRYER"), (ROOM_W-WASHER_RIGHT-APPL_W, WASHER_D, "WASHER")):
+    y = ROOM_D - REAR_GAP - d
+    box(x, y, x+APPL_W, y+d)
+    text(label, x+APPL_W/2, y+d/2)
+reach = ROOM_D - REAR_GAP - DOOR_OPEN_D
+x = ROOM_W - WASHER_RIGHT - APPL_W
+msp.add_line((x, reach), (x+APPL_W, reach), dxfattribs=dashed)
+text("washer door open", x+APPL_W/2, reach-2.5, 1.8)
+for side in (0, 1):  # folded bifold pairs, standing out in the hall
+    for x0 in (0.5, 2):
+        a, b = jamb+x0, jamb+x0+1.375
+        if side: a, b = ROOM_W-b, ROOM_W-a
+        box(a, -16, b, -16+LEAF)
+text("2 bifold pairs, folded open into the hall", ROOM_W/2, -19, 2)
+right_wall(0)
+box(0, SWITCH_FRONT-1.4, 0.5, SWITCH_FRONT+1.4)
+left("switch, timer", 1.5, SWITCH_FRONT, 1.6)
+size((0, ROOM_D), (ROOM_W, ROOM_D), (0, ROOM_D+7))
+size((0, 0), (0, ROOM_D), (-7, 0), 90)
+size((ROOM_W, ROOM_D), (ROOM_W, ROOM_D-REAR_GAP), (ROOM_W+7, 0), 90)
+size((jamb, -FRONT_T), (ROOM_W-jamb, -FRONT_T), (0, -24))
 
 # 2. counter plan, below the machine plan
-Y = -92
-wall_x = ROOM_W
-panel_x = (ROOM_W - PANEL_W) / 2
-strip_x = (ROOM_W - STRIP_W) / 2
-panel_back = PANEL_FRONT + PANEL_D
-strip_front = panel_back + PANEL_GAP
-strip_back = strip_front + STRIP_D
-cleat_back = panel_back + CLEAT_LAP
-text("2. COUNTER, FROM ABOVE", ROOM_W/2, Y + ROOM_D + 15, 2.8)
-msp.add_lwpolyline([(0, Y), (0, Y+ROOM_D), (ROOM_W, Y+ROOM_D), (ROOM_W, Y)])
-box(panel_x, Y+PANEL_FRONT, panel_x+PANEL_W, Y+panel_back)
-box(strip_x, Y+strip_front, strip_x+STRIP_W, Y+strip_back)
-msp.add_circle((ROOM_W/2, Y+strip_front+2.375), 0.625)
-box(0, Y+LEDGER_FRONT, ANGLE, Y+ROOM_D, **dashed)
-box(ROOM_W-ANGLE, Y+LEDGER_FRONT, ROOM_W, Y+ROOM_D, **dashed)
-box(ANGLE, Y+ROOM_D-ANGLE, ROOM_W-ANGLE, Y+ROOM_D, **dashed)
-box(ANGLE+0.125, Y+cleat_back-CLEAT_D, ROOM_W-ANGLE-0.125, Y+cleat_back, **dashed)
-for x in (CAB_SIDE, ROOM_W-CAB_SIDE-CAB_W):
-    box(x, Y+ROOM_D-CAB_D, x+CAB_W, Y+ROOM_D, **dashed)
-    settled = x < ROOM_W / 2
-    text("cabinet above" if settled else "NOT SETTLED", x+CAB_W/2, Y+ROOM_D-CAB_D+1.8, 1.5)
-text("MAIN PANEL (stays put)", ROOM_W/2, Y+PANEL_FRONT+10)
-text("STRIP, NOT SETTLED", ROOM_W/2 + 12, Y+strip_front+STRIP_D/2-0.4, 1.6)
-size((panel_x, Y+PANEL_FRONT), (panel_x+PANEL_W, Y+PANEL_FRONT), (0, Y-5))
-size((strip_x, Y+strip_back), (strip_x+STRIP_W, Y+strip_back), (0, Y+ROOM_D+7))
-size((panel_x, Y+PANEL_FRONT), (panel_x, Y+panel_back), (-7, 0), 90)
-size((strip_x+STRIP_W, Y+strip_front), (strip_x+STRIP_W, Y+strip_back), (ROOM_W+7, 0), 90)
+Y = -104
+back = Y + ROOM_D
+text("2. COUNTER, FROM ABOVE", ROOM_W/2, back+15, 2.8)
+room(Y)
+panel_x, strip_x = (ROOM_W-PANEL_W)/2, (ROOM_W-STRIP_W)/2
+panel_front = back - PANEL_BACK - PANEL_D
+box(panel_x, panel_front, panel_x+PANEL_W, back-PANEL_BACK)
+s_back, s_front = back-STRIP_BACK, back-STRIP_BACK-STRIP_D
+v0, v1 = VALVE_X-VALVE_CUT/2, VALVE_X+VALVE_CUT/2
+d0, d1 = DRAIN_X-DRAIN_CUT/2, DRAIN_X+DRAIN_CUT/2
+cut = s_back - CUT_D
+msp.add_lwpolyline([(strip_x, s_front), (strip_x+STRIP_W, s_front), (strip_x+STRIP_W, s_back), (d1, s_back), (d1, cut), (d0, cut),
+                    (d0, s_back), (v1, s_back), (v1, cut), (v0, cut), (v0, s_back), (strip_x, s_back)], close=True)
+msp.add_circle((ROOM_W/2, s_front+2.375), 0.625)
+for x in (0, ROOM_W-ANGLE):
+    box(x, back-LEDGER_L, x+ANGLE, back, **dashed)
+for c in ARMS:
+    box(c-ANGLE/2, back-ARM_BACK-ARM_L, c+ANGLE/2, back-ARM_BACK, **dashed)
+for x in (CAB_LEFT, ROOM_W-CAB_RIGHT-CAB_W):
+    box(x, back-CAB_D, x+CAB_W, back, **dashed)
+right_wall(Y, **dashed)
+text("MAIN PANEL (stays put)", ROOM_W/2, panel_front+8)
+text("STRIP", 18.8, s_front+STRIP_D/2, 1.6)
+note("cutouts", (VALVE_X, s_back-1), (VALVE_X+6, back+3.5), 1.6)
+msp.add_line((DRAIN_X, s_back-1), (VALVE_X+14, back+3.5))
+size((panel_x, panel_front), (panel_x+PANEL_W, panel_front), (0, Y-FRONT_T-5))
+size((strip_x, s_back), (strip_x+STRIP_W, s_back), (0, back+7.5))
+size((panel_x, panel_front), (panel_x, back-PANEL_BACK), (-7, 0), 90)
+size((ROOM_W, s_front), (ROOM_W, s_back), (ROOM_W+7, 0), 90)
 
 # 3. section seen from the side: front of the closet on the left, back wall on the right
-X, F = 100, -88
-def sec(x0, z0, x1, z1, **attribs):
-    box(X+x0, F+z0, X+x1, F+z1, **attribs)
-under = COUNTER_H - PANEL_T
-text("3. SECTION, FROM THE SIDE", X+ROOM_D/2, F+ROOM_H+8, 2.8)
-msp.add_line((X-4, F), (X+ROOM_D, F))
-msp.add_line((X+ROOM_D, F), (X+ROOM_D, F+ROOM_H))
-sec(ROOM_D-REAR_GAP-WASHER_D, 0, ROOM_D-REAR_GAP, MACHINE_H)
-text("WASHER / DRYER", X+ROOM_D-REAR_GAP-WASHER_D/2, F+MACHINE_H/2)
-sec(PANEL_FRONT, under, panel_back, COUNTER_H)
-sec(strip_front, under, strip_back, COUNTER_H)
-sec(cleat_back-CLEAT_D, under-CLEAT_T, cleat_back, under)
-msp.add_lwpolyline([(X+ROOM_D-dx, F+under-dz) for dx, dz in (
-    (0, 0), (ANGLE, 0), (ANGLE, ANGLE_T), (ANGLE_T, ANGLE_T), (ANGLE_T, ANGLE), (0, ANGLE))], close=True)
-sec(LEDGER_FRONT, under-ANGLE, ROOM_D, under, **dashed)
-sec(ROOM_D-CAB_D, CAB_BOTTOM, ROOM_D, CAB_BOTTOM+CAB_H)
-text("CABINET", X+ROOM_D-CAB_D/2, F+CAB_BOTTOM+CAB_H-5, 1.8)
-msp.add_circle((X+ROOM_D-ROD_BACK, F+ROD_H), 0.5)
-N = X + ROOM_D + 5
-note("rod, center " + inches(ROD_H) + " up VERIFY", (X+ROOM_D-ROD_BACK+0.5, F+ROD_H), (N, F+ROD_H))
-note("lift-out strip, " + inches(PANEL_T) + " butcher block", (X+strip_back-1, F+COUNTER_H), (N, F+COUNTER_H+9))
-note("back ledger, steel angle", (X+ROOM_D-0.2, F+under-0.8), (N, F+COUNTER_H+4))
-note("side ledger behind (dashed), steel angle", (X+panel_back-6, F+under-1.2), (N, F+COUNTER_H-7))
-note("maple cleat, glued and screwed to main panel", (X+cleat_back-0.5, F+under-0.5), (N, F+COUNTER_H-12))
-size((X, F), (X, F+ROOM_H), (X-20, 0), 90)
-dim((X+PANEL_FRONT, F), (X+PANEL_FRONT, F+COUNTER_H), (X-8, 0), 90, inches(COUNTER_H) + " NOT SETTLED")
-size((X+ROOM_D-CAB_D, F+COUNTER_H), (X+ROOM_D-CAB_D, F+CAB_BOTTOM), (X+14, 0), 90)
-size((X+ROOM_D-CAB_D, F+CAB_BOTTOM+CAB_H), (X+ROOM_D, F+CAB_BOTTOM+CAB_H), (0, F+ROOM_H-1))
+X, F = 118, -52
+B = X + ROOM_D       # back wall
+under = F + COUNTER_H - PANEL_T
+def sec(from_back, z0, depth, h, **attribs):
+    """A box `from_back` off the back wall and `depth` deep, z0 above the floor."""
+    box(B-from_back-depth, F+z0, B-from_back, F+z0+h, **attribs)
+text("3. SECTION, FROM THE SIDE", X+ROOM_D/2, F+ROOM_H+13, 2.8)
+msp.add_line((X-FRONT_T-6, F), (B, F))
+msp.add_line((B, F), (B, F+ROOM_H))
+box(X-FRONT_T, F+OPEN_H, X, F+ROOM_H)
+sec(REAR_GAP, 0, WASHER_D, MACHINE_H)
+text("WASHER / DRYER", B-REAR_GAP-WASHER_D/2, F+MACHINE_H/2)
+sec(PANEL_BACK, COUNTER_H-PANEL_T, PANEL_D, PANEL_T)
+sec(STRIP_BACK, COUNTER_H-PANEL_T, STRIP_D, PANEL_T)
+sec(ARM_BACK, COUNTER_H-PANEL_T-ANGLE, ARM_L, ANGLE)
+sec(0, COUNTER_H-PANEL_T-ANGLE, LEDGER_L, ANGLE, **dashed)
+sec(0, BOX_LOW, 1, BOX_H)
+sec(0, CAB_BOTTOM, CAB_D, CAB_H)
+text("CABINET", B-CAB_D/2, F+CAB_BOTTOM+CAB_H-5, 1.8)
+msp.add_circle((B-ROD_BACK, F+ROD_H), 0.5)
+sec(WIRING_BACK, WIRING_TOP-WIRING_H, WIRING_W, WIRING_H, **dashed)
+sec(WALL_BOX_BACK, WALL_BOX_LOW, WALL_BOX_W, WALL_BOX_H, **dashed)
+text("WIRING", B-WIRING_BACK-WIRING_W/2, F+WIRING_TOP-10, 1.6)
+text("CABINET", B-WIRING_BACK-WIRING_W/2, F+WIRING_TOP-13, 1.6)
+text("WALL BOX", B-WALL_BOX_BACK-WALL_BOX_W/2, F+WALL_BOX_LOW+7, 1.4)
+N = B + 5
+note("rod, center " + inches(ROD_H) + " up VERIFY", (B-ROD_BACK+0.5, F+ROD_H), (N, F+ROD_H))
+note("lift-out strip, " + inches(PANEL_T) + " butcher block", (B-2, F+COUNTER_H), (N, F+COUNTER_H+8))
+note("valve and drain boxes, in the back wall", (B-0.5, F+BOX_LOW+0.5), (N, F+COUNTER_H-5))
+note("steel arm, screwed under the panel", (B-3, under-1.2), (N, F+COUNTER_H-10))
+note("side ledger (dashed), steel angle", (B-20, under-1.2), (N, F+COUNTER_H-15))
+size((X, F), (X, F+ROOM_H), (X-24, 0), 90)
+size((X, F), (X, F+OPEN_H), (X-16, 0), 90)
+size((B-PANEL_BACK-PANEL_D, F), (B-PANEL_BACK-PANEL_D, F+COUNTER_H), (X+6, 0), 90)
+size((B-CAB_D, F+COUNTER_H), (B-CAB_D, F+CAB_BOTTOM), (B-CAB_D+6, 0), 90)
+size((B-CAB_D, F+CAB_BOTTOM+CAB_H), (B, F+CAB_BOTTOM+CAB_H), (0, F+ROOM_H+4))
 
-access = ROOM_D - ANGLE - cleat_back
+# 4. back wall seen from the front, without the machines
+W = 246
+text("4. BACK WALL, FROM THE FRONT", W+ROOM_W/2, F+ROOM_H+13, 2.8)
+def wall(x, z, w, h, **attribs):
+    box(W+x, F+z, W+x+w, F+z+h, **attribs)
+wall(0, 0, ROOM_W, ROOM_H)
+wall(0, COUNTER_H-PANEL_T, ROOM_W, PANEL_T, **dashed)
+for x in (CAB_LEFT, ROOM_W-CAB_RIGHT-CAB_W):
+    wall(x, CAB_BOTTOM, CAB_W, CAB_H)
+    text("CABINET", W+x+CAB_W/2, F+CAB_BOTTOM+CAB_H/2, 1.8)
+msp.add_line((W+CAB_LEFT+CAB_W, F+ROD_H), (W+ROOM_W-CAB_RIGHT-CAB_W, F+ROD_H))
+text("rod", W+ROOM_W/2, F+ROD_H+2, 1.8)
+for c, label in ((VALVE_X, "VALVES"), (DRAIN_X, "DRAIN")):
+    wall(c-BOX_W/2, BOX_LOW, BOX_W, BOX_H)
+    text(label, W+c, F+BOX_LOW+BOX_H+1.6, 1.4)
+wall(OUTLET_X-1.4, OUTLET_H-2.25, 2.8, 4.5)
+left("outlet", W+OUTLET_X+2.5, F+OUTLET_H, 1.6)
+text("counter (dashed)", W+16, F+COUNTER_H+2, 1.6)
+size((W, F+BOX_LOW), (W+VALVE_X, F+BOX_LOW), (0, F+29))
+size((W, F+BOX_LOW), (W+DRAIN_X, F+BOX_LOW), (0, F+22))
+size((W+ROOM_W, F), (W+ROOM_W, F+BOX_LOW), (W+ROOM_W+7, 0), 90)
+size((W+ROOM_W, F+CAB_BOTTOM), (W+ROOM_W, F+CAB_BOTTOM+CAB_H), (W+ROOM_W+7, 0), 90)
+
 for i, line in enumerate([
     "NOTES",
-    "Dashed lines are below or above the counter, or behind the section.",
-    "Concept, not for construction. The closet looks larger than drawn: measure it first.",
-    "NOT SETTLED: counter height, back ledger and strip. The valve box, drain box and",
-    "outlet on the back wall look close to counter height.",
-    "NOT SETTLED: right-hand cabinet, rod and right ledger. Equipment already on the",
-    "right wall looks to be in the way, and its door must still open.",
-    "A wider counter bends more, so recheck its thickness and support once measured.",
-    'Ledgers: 1-1/2" x 1-1/2" x 1/4" steel angle, screwed into studs on both sides',
-    "and the back. Nothing stands on the floor. A qualified person must check the",
-    "studs, screws and ledgers.",
+    "Concept, not for construction. The room is judged by eye from photos: measure everything first.",
+    "Option without a mini rack. The wiring cabinet is a shorter replacement, with its top where it is now.",
+    "Dashed lines are hidden, above or below the counter, or on a side wall.",
+    'Side ledgers and arms: 1-1/2" x 1-1/2" x 1/4" steel angle. Ledgers screw into studs on the side walls.',
+    "Five arms screw up into the main panel and carry the strip. No counter part is fixed to the back wall.",
+    "A qualified person must check the studs, screws, ledgers and arms.",
     "Main panel: screwed up from below through the side ledgers. Rear holes are slots.",
-    "Strip: loose, with a finger hole. Do not fasten.",
-    f"With the strip out, the clear gap to the valves is about {inches(access)} front to back (VERIFY).",
-    "Set the strip depth once the shutoff valves are located.",
-    f"The strip is {inches(STRIP_W)} long. Check that it can pass the open bifold doors.",
+    "Strip: loose, with a finger hole and cutouts for the valves and drain. Do not fasten.",
+    "OPEN QUESTION: instead of the strip and arms, leave the gap open, with a small lip on the panel's back edge.",
+    f"The panel is {inches(PANEL_W)} long and the open doors leave less than that. Check that it can be tilted in.",
+    "A closet wider than drawn needs the counter's thickness and support checked again.",
 ]):
-    left(line, X - 22, F - 12 - 3.6*i, 2.0)
+    left(line, X-22, F-12-3.8*i, 2.0)
 
 doc.saveas("laundry.dxf")
 matplotlib.qsave(msp, "laundry.pdf", bg="#FFFFFF")
-matplotlib.qsave(msp, "laundry.png", bg="#FFFFFF", dpi=150)
+matplotlib.qsave(msp, "laundry.png", bg="#FFFFFF", dpi=220)

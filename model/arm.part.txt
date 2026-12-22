@@ -1,0 +1,22 @@
+partdown 2
+part "Steel strip arm" {
+  material "Mild steel" (density: 0.00785 g/mm3, modulus: 200000 MPa, yield: 250 MPa)
+  color "#8a9096"
+  made by saw then drill then coat
+  // why: screwed under the main panel and reaches back to carry the lift-out strip, so nothing is fixed to the back wall
+  sketch angle on xz(-444.5) { outline = polygon([[-19.05, 1054.1], [19.05, 1054.1], [19.05, 1047.75], [-12.7, 1047.75], [-12.7, 1016], [-19.05, 1016]]) }
+  // 14 inches long, stopping 1/2 inch short of the back wall
+  arm = extrude(angle, 355.6)
+  sketch back_holes on xy(1054.1) {
+    rear = circle(d: 7.14375, center: [3.175, 285.75])
+    second = circle(d: 7.14375, center: [3.175, 260.35])
+  }
+  // why: close to the panel's back edge, since these screws take most of the pull when someone leans on the strip
+  back_screws = cut(back_holes, depth: 6.35)
+  sketch front_slot on xy(1054.1) {
+    front = slot(from: [3.175, 101.6], to: [3.175, 114.3], width: 7.14375)
+  }
+  // why: a slot lets the wide panel swell and shrink front to back without splitting
+  front_screw = cut(front_slot, depth: 6.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

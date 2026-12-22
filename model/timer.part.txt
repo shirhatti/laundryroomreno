@@ -1,0 +1,13 @@
+partdown 2
+part "Wall timer" {
+  material "ABS"
+  color "#f2f2ee"
+  bought
+  designation ""
+  // rough: place judged by eye; local origin is its center, on the left wall
+  sketch plate_plan on yz { outline = rect(73.025, 114.3) }
+  plate = extrude(plate_plan, 6.35)
+  sketch knob_plan on yz(6.35) { outline = circle(d: 38) }
+  knob = extrude(knob_plan, 18)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -145,14 +145,24 @@ function shape2d(e, wasm, line) {
   const c = e.opts?.center ?? [0, 0];
   switch (e.call) {
     case 'rect':
-      allow(e, line, ['center']);
+      allow(e, line, ['center', 'corner']);
+      if (e.opts.corner) {
+        const [w, h] = e.args, r = e.opts.corner;
+        const dots = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) =>
+          CrossSection.circle(r, SEGMENTS).translate([x * (w / 2 - r), y * (h / 2 - r)]));
+        return CrossSection.hull(dots).translate(c);
+      }
       return CrossSection.square(e.args, true).translate(c);
     case 'circle':
       allow(e, line, ['center', 'd']);
       return CrossSection.circle(e.opts.d / 2, SEGMENTS).translate(c);
     case 'polygon':
       allow(e, line, []);
-      return new CrossSection([e.args[0]]);
+      {
+        const pts = e.args[0]; // either winding is fine in Partdown; the mesher wants anticlockwise
+        const area = pts.reduce((sum, [x, y], i) => { const [p, q] = pts[(i + 1) % pts.length]; return sum + x * q - p * y; }, 0);
+        return new CrossSection([area < 0 ? [...pts].reverse() : pts]);
+      }
     case 'slot': {
       allow(e, line, ['from', 'to', 'width']);
       const end = (p) => CrossSection.circle(e.opts.width / 2, SEGMENTS).translate(p);
@@ -162,7 +172,9 @@ function shape2d(e, wasm, line) {
   throw new Error(`Unsupported shape: ${line}`);
 }
 
-export function readPart(text, wasm) {
+// `sizes` are the values the assembly passes in, in place of the part's defaults.
+export function readPart(text, wasm, sizes = {}) {
+  const unused = new Set(Object.keys(sizes));
   const { Manifold } = wasm;
   const part = { name: '', material: '', color: '#cccccc', made: '', frames: {}, params: {} };
   const sketches = {}, features = {};
@@ -206,6 +218,8 @@ export function readPart(text, wasm) {
       r.need(':'); r.name(); r.need('=');
       part.params[name] = r.expr();
       if (typeof part.params[name] !== 'number') r.fail('param default');
+      if (name in sizes) part.params[name] = sizes[name];
+      unused.delete(name);
       continue;
     }
     if (word === 'sketch') {
@@ -258,6 +272,7 @@ export function readPart(text, wasm) {
       }
     } else throw new Error(`Unsupported feature: ${line}`);
   }
+  if (unused.size) throw new Error(`${part.name} has no size named ${[...unused]}`);
   if (!(solid instanceof Manifold) || solid.isEmpty()) throw new Error(`${part.name}: empty solid`);
   part.solid = solid;
   return part;
@@ -271,28 +286,39 @@ function readFrame(e, line) {
 
 export function readAssembly(text) {
   const asm = { name: '', uses: {}, joints: [] };
-  const frames = {};
+  const frames = {}, params = {};
   for (const line of lines(text)) {
     if (line === '}') continue;
-    const r = new Reader(line);
+    const r = new Reader(line, params);
     const word = r.name();
     if (word === 'partdown') continue;
     if (word === 'assembly') { asm.name = r.expr(); continue; }
     const name = r.name();
+    if (word === 'param') {
+      r.need(':'); r.name(); r.need('=');
+      params[name] = r.expr();
+      if (typeof params[name] !== 'number') r.fail('param value');
+      continue;
+    }
     r.need('=');
     const e = r.expr();
     r.end();
     if (word === 'use') {
-      allow(e, line, ['mirror']);
-      if (e.opts.mirror && e.opts.mirror.ref !== 'yz') r.fail('mirror plane');
-      asm.uses[name] = { file: e.args[0], mirror: !!e.opts.mirror };
+      const { mirror, ...sizes } = e.opts;
+      if (Object.values(sizes).some((v) => typeof v !== 'number')) r.fail('part size');
+      if (mirror && mirror.ref !== 'yz') r.fail('mirror plane');
+      asm.uses[name] = { file: e.args[0], mirror: !!mirror, sizes };
     } else if (word === 'frame') frames[name] = readFrame(e, line);
     else if (word === 'joint') {
       if (!['fixed', 'prismatic', 'revolute'].includes(e.call)) r.fail('joint type');
-      allow(e, line, ['same_way', 'limit', 'at']);
+      allow(e, line, ['same_way', 'limit', 'at', 'follows', 'ratio']);
       if (e.opts.at) r.fail('joint that does not start at 0');
+      // The first frame is the assembly's own, or one on a part already placed.
+      const [first] = e.args, onPart = first.member && { use: first.ref, frame: first.member };
+      if (!onPart && !frames[first.ref]) r.fail('unknown frame');
+      if (!!onPart !== !!e.opts.follows) r.fail('joint on a part that follows nothing');
       asm.joints.push({
-        name, type: e.call, frame: frames[e.args[0].ref],
+        name, type: e.call, frame: frames[first.ref], onPart, follows: e.opts.follows?.ref, ratio: e.opts.ratio,
         use: e.args[1].ref, on: e.args[1].member, limit: e.opts.limit?.range,
       });
     } else r.fail('statement');
