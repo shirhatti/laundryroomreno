@@ -5,10 +5,9 @@ Places come from the owner's description by sector, not from measuring: VERIFY.
 Keep them the same as the frames in model/main.asm.txt. The script stops if anything overlaps.
 """
 from itertools import combinations
-from math import hypot
 
 from room import (CLOSET_OPENINGS, DOOR_FROM_GARAGE, DOOR_W, LEAF, ROOM_D, ROOM_L, W, WINDOWS,
-                  closet_doors, outline, rect, sectors, shape)
+                  closet_doors, distance, facing, outline, rect, sectors, shape)
 from drawing import dim, inches, msp, notes, save, text
 
 BED_X, BED_W, BED_L = 12, 60, 83        # queen mattress, 60 x 80, and a 3" headboard (a guess)
@@ -17,37 +16,15 @@ BIKE_AT, BIKE = (135, 92), (54.6, 30.7)  # its middle, and the maker's listed si
 TV_X, TV_W = 81, 38                      # a 43" TV, a guess
 TV = (TV_X - TV_W/2, 5, TV_X + TV_W/2, 8)
 
-# The bike points at the TV.
-dx, dy = TV_X - BIKE_AT[0], 3 - BIKE_AT[1]
-ux, uy = dx / hypot(dx, dy), dy / hypot(dx, dy)
-def on_bike(along, across):
-    return (BIKE_AT[0] + along*ux - across*uy, BIKE_AT[1] + along*uy + across*ux)
+on_bike = facing(BIKE_AT, (TV_X, 3))
 
 bed = rect(BED_X, ROOM_D - BED_L, BED_X + BED_W, ROOM_D)
 desk = rect(DESK_X, 0, DESK_X + DESK[0], DESK[1])
-l, w = BIKE[0]/2, BIKE[1]/2
-bike = [on_bike(*p) for p in ((-l, -w), (l, -w), (l, w), (-l, w))]
+l = BIKE[0]/2
+bike = [on_bike(*p) for p in rect(-l, -BIKE[1]/2, l, BIKE[1]/2)]
 exit_window = rect(WINDOWS[0][0], ROOM_D - 36, WINDOWS[0][1], ROOM_D)
 door = rect(0, DOOR_FROM_GARAGE, DOOR_W, DOOR_FROM_GARAGE + DOOR_W)
 closets = [rect(ROOM_L - LEAF, a, ROOM_L, b) for a, b in CLOSET_OPENINGS]
-
-def distance(a, b):
-    """Between two convex shapes; 0 or less if they overlap."""
-    def edges(p):
-        return list(zip(p, p[1:] + p[:1]))
-    best = -1e9
-    for (x0, y0), (x1, y1) in edges(a) + edges(b):  # separating axes
-        n = hypot(x1-x0, y1-y0)
-        nx, ny = (y1-y0)/n, -(x1-x0)/n
-        pa, pb = [x*nx+y*ny for x, y in a], [x*nx+y*ny for x, y in b]
-        best = max(best, min(pb)-max(pa), min(pa)-max(pb))
-    if best <= 0:
-        return best
-    def to_edge(p, e):
-        (x0, y0), (x1, y1) = e
-        t = max(0, min(1, ((p[0]-x0)*(x1-x0) + (p[1]-y0)*(y1-y0)) / ((x1-x0)**2 + (y1-y0)**2)))
-        return hypot(p[0]-x0-t*(x1-x0), p[1]-y0-t*(y1-y0))
-    return min([to_edge(p, e) for p in a for e in edges(b)] + [to_edge(p, e) for p in b for e in edges(a)])
 
 things = {"bed": bed, "desk": desk, "bike": bike, "tv": rect(*TV)}
 clear = {"exit window": exit_window, "room door": door, "closet door 1": closets[0], "closet door 2": closets[1]}

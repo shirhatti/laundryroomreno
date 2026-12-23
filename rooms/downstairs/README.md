@@ -44,12 +44,20 @@ What each type is made of is in [`shared/house.md`](../../shared/house.md).
 
 ## Options and open questions
 
-The room needs a queen bed, possibly a wall bed, two desks (one is there now, and a second is assumed) of 63" x 31-1/2", and a Schwinn IC4 bike, 54.6" x 30.7". Both layouts are in [`drawings/layouts.pdf`](drawings/layouts.pdf), with the bed up and down. Neither is picked.
+The room needs a queen bed, a 63" x 31-1/2" desk (a second is not confirmed), a Schwinn IC4 bike, 54.6" x 30.7", dumbbells, and open floor for yoga and stretching. None of these layouts is picked.
+
+In [`drawings/open_floor.pdf`](drawings/open_floor.pdf), with the desk and TV where they are now:
+
+- **Layout 3, regular bed pushed over:** the bed goes against the door wall and the bike moves toward the closet. Leaves about 5'-5" x 8'-10" open.
+- **Layout 4, side-fold wall bed on the door wall:** leaves about 9'-1" x 7'-6" open with the bed up. It stays off the fire-rated garage wall, but has only 7" to spare between the door's opening and the window wall.
+- Both keep a 36" x 18" space under the TV for dumbbells.
+
+In [`drawings/layouts.pdf`](drawings/layouts.pdf), drawn earlier with two desks on the window wall:
 
 - **Layout 1, side-fold wall bed:** leaves 28-1/2" between the open bed and the desks.
 - **Layout 2, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.
 - A regular queen bed, 60" x 80", would leave 32-1/2" between bed and desks all the time.
-- The wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
+- In layouts 1 and 2 the wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
 
 ## Sizes
 
