@@ -1,6 +1,6 @@
 # Downstairs room
 
-The room and its closet as they are drawn on 2015 plans, empty. Nothing is designed yet.
+The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model and main drawings still show it empty, until a layout is picked.
 
 **[Open the 3D viewer](https://shirhatti.github.io/laundryroomreno/downstairs/)** · [Drawings (PDF)](drawings/downstairs.pdf) · [Drawings (DXF)](drawings/downstairs.dxf)
 
@@ -29,7 +29,12 @@ What each type is made of is in [`shared/house.md`](../../shared/house.md).
 
 ## Options and open questions
 
-- None yet.
+The room needs a queen bed, possibly a wall bed, two desks (the number is assumed) of 63" x 31-1/2", and a Schwinn IC4 bike, 54.6" x 30.7". Both layouts are in [`drawings/layouts.pdf`](drawings/layouts.pdf), with the bed up and down. Neither is picked.
+
+- **A, side-fold wall bed:** leaves 28-1/2" between the open bed and the desks.
+- **B, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.
+- A regular queen bed, 60" x 80", would leave 32-1/2" between bed and desks all the time.
+- The wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
 
 ## Sizes
 
