@@ -64,6 +64,16 @@ In [`drawings/layouts.pdf`](drawings/layouts.pdf), drawn earlier with two desks 
 - A regular queen bed, 60" x 80", would leave 32-1/2" between bed and desks all the time.
 - In layouts 1 and 2 the wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
 
+Side-folding queen beds on sale, checked December 2026. Sizes are the sellers':
+
+| | Wide | High | Deep, closed | Deep, open |
+|---|---|---|---|---|
+| Drawn in layouts 4 and 6 (Rockler kit) | 84" | 68-5/16" | 15-7/8" | 64" |
+| [Adelaide with desk, landscape](https://www.costco.com/p/-/adelaide-queen-murphy-bed-with-desk/4201021085), Costco | 84.8" | 64.37" | 34.8" with its desk | 68.11" |
+| [Claremont 85W horizontal](https://www.bestar.com/products/s-cla-mb-h), Bestar | 84.41" | 64.23" | 19.53" | 69.43" |
+
+Both fit the 91" between the door's opening and the window wall, and stop short of the exit window, which starts 73" from the door wall. VERIFY.
+
 ## Sizes
 
 The same sizes are in `drawings/downstairs.py`, in inches, and the `param` lines of `model/main.asm.txt`, in mm. Change them together.
