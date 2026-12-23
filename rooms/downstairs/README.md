@@ -1,6 +1,6 @@
 # Downstairs room
 
-The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now with a queen bed added, and layouts 3 to 6 below. What differs is in `model/regular_bed/` (3), `model/wall_bed/` (4), `model/flipped_bed/` (5) and `model/tv_moved/` (6). `drawings/downstairs.pdf` shows it empty.
+The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now with a queen bed added, and layouts 1 to 7 below. What differs is in `model/`: `two_desks_side/` (1), `two_desks_end/` (2), `regular_bed/` (3), `wall_bed/` (4), `flipped_bed/` (5), `tv_moved/` (6) and `costco/` (7). `drawings/downstairs.pdf` shows it empty.
 
 **[Open the 3D viewer](https://shirhatti.github.io/laundryroomreno/downstairs/)** · [Drawings (PDF)](drawings/downstairs.pdf) · [Drawings (DXF)](drawings/downstairs.dxf)
 
@@ -50,12 +50,12 @@ In [`drawings/open_floor.pdf`](drawings/open_floor.pdf), with the desk and TV wh
 
 - **Layout 3, regular bed pushed over:** the bed goes against the door wall and the bike moves toward the closet. Leaves about 5'-5" x 8'-10" open.
 - **Layout 4, side-fold wall bed on the door wall:** leaves about 9'-1" x 7'-6" open with the bed up. It stays off the fire-rated garage wall, but has only 7" to spare between the door's opening and the window wall.
-- Both keep a 36" x 18" space under the TV for dumbbells.
+- Both keep a 36" x 18" space on the garage wall, between the TV and the desk, for dumbbells.
 
 In [`drawings/tv_moved.pdf`](drawings/tv_moved.pdf):
 
 - **Layout 5, regular bed with its head on the door wall:** reaches 10" across the exit window, 30" back from it, and leaves about 3'-6" x 8'-10" open. No floor space for dumbbells.
-- **Layout 6, layout 4 with the TV on the window wall (recommended):** the bike runs along the windows, so there is about 54" behind the desk, not 30". The TV must sit within 6-1/2" of the wall while the bed folds, and the bed is 1" from the door's opening.
+- **Layout 6, layout 4 with the TV on the window wall (recommended if the desk stays):** the bike runs along the windows, so there is about 54" behind the desk, not 30". The TV must sit within 6-1/2" of the wall while the bed folds, and the bed is 1" from the door's opening.
 
 In [`drawings/layouts.pdf`](drawings/layouts.pdf), drawn earlier with two desks on the window wall:
 
@@ -63,6 +63,10 @@ In [`drawings/layouts.pdf`](drawings/layouts.pdf), drawn earlier with two desks 
 - **Layout 2, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.
 - A regular queen bed, 60" x 80", would leave 32-1/2" between bed and desks all the time.
 - In layouts 1 and 2 the wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
+
+In [`drawings/costco.pdf`](drawings/costco.pdf):
+
+- **Layout 7, Costco wall bed with its own desk (recommended if that desk is big enough):** the built-in desk replaces the one there now, and the bike moves to the garage wall in K and L. Leaves about 12'-11" x 6'-7" open, less the desk chair. The built-in desk's depth is not listed.
 
 Side-folding queen beds on sale, checked December 2026. Sizes are the sellers':
 

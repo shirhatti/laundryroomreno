@@ -1,0 +1,13 @@
+partdown 2
+part "Yoga mats" {
+  material "Foam" (density: 0.0002 g/mm3)
+  color "#5f7fa8"
+  bought
+  designation ""
+  // rough: 24 x 68 inch mats, to show what fits
+  sketch mat_1_plan on xy(3.05) { outline = rect(609.6, 1727.2, center: [-1016, -1016]) }
+  mat_1 = extrude(mat_1_plan, 6.35)
+  sketch mat_2_plan on xy(3.05) { outline = rect(609.6, 1727.2, center: [-50.8, -1016]) }
+  mat_2 = extrude(mat_2_plan, 6.35)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

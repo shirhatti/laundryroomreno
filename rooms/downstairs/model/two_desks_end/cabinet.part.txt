@@ -1,0 +1,17 @@
+partdown 2
+part "Wall bed cabinet" {
+  material "Wood" (density: 0.0007 g/mm3)
+  color "#c9a77c"
+  bought
+  designation ""
+  // rough: 64-3/4 x 85-5/8 x 17 inches, from a Rockler end-fold queen unit, VERIFY. Its back is left out.
+  sketch base_plan on xy { outline = rect(1644.65, 431.8, center: [0, 215.9]) }
+  base = extrude(base_plan, 91.44)
+  sketch left_side_plan on xy { outline = rect(25.4, 431.8, center: [-809.62, 215.9]) }
+  left_side = extrude(left_side_plan, 2174.88)
+  sketch right_side_plan on xy { outline = rect(25.4, 431.8, center: [809.62, 215.9]) }
+  right_side = extrude(right_side_plan, 2174.88)
+  sketch top_plan on xy(2149.47) { outline = rect(1644.65, 431.8, center: [0, 215.9]) }
+  top = extrude(top_plan, 25.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

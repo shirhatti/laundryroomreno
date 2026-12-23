@@ -4,7 +4,7 @@ const LEAVES = ['leaf_a', 'leaf_a2', 'leaf_b', 'leaf_b2'];
 const PLANS = ` from 2015 plans,${VERIFY}`;
 
 // Every option's version of a part.
-const each = (parts, ...ids) => Object.keys(parts).filter((name) => ids.includes(name.replace(/^(regular_bed|wall_bed|flipped_bed|tv_moved)_/, '')));
+const each = (parts, ...ids) => Object.keys(parts).filter((name) => ids.includes(name.replace(/^(two_desks_side|two_desks_end|regular_bed|wall_bed|flipped_bed|tv_moved|costco)_/, '')));
 const BED = ['bed', 'cabinet', 'fold', 'legs'];
 
 // Links such as downstairs/#wall_bed open that option.
@@ -18,15 +18,16 @@ showRoom({
     windows: ['window_frames', 'window_glass'],
     closet: ['closet_wall', ...LEAVES],
     bed: each(parts, ...BED),
-    desk: ['desk'],
+    desk: each(parts, 'desk', 'desk_2', 'built_in_desk'),
     tv: each(parts, 'tv'),
     bike: each(parts, 'bike'),
     dumbbells: each(parts, 'dumbbells'),
     floor: each(parts, 'open_floor', 'mats'),
+    sectors: ['sectors'],
   }),
-  moves: (parts) => ({ door: ['room_door'], closet: LEAVES, fold: each(parts, 'fold', 'legs') }),
+  moves: (parts) => ({ door: ['room_door'], closet: LEAVES, fold: each(parts, 'fold', 'legs', 'built_in_desk') }),
   controls({ option, slider, changed }) {
-    const fold = slider('fold'), foldable = ['wall_bed', 'tv_moved'].includes(option), floor = document.querySelector('[data-group=floor]');
+    const fold = slider('fold'), foldable = ['two_desks_side', 'two_desks_end', 'wall_bed', 'tv_moved', 'costco'].includes(option), floor = document.querySelector('[data-group=floor]');
     if (!foldable) fold.value = 0;
     fold.disabled = !foldable;
     // The bed comes down where the mats go.
@@ -36,7 +37,7 @@ showRoom({
   seeThrough: /^garage_wall$/, // or it would hide the room
   angle: [-0.5, 0.34, 1], // from the door side, so the closet does not hide the windows
   margin: 0.8, // metres kept free at each side for the size labels
-  sizes({ room: { min, max }, size, span, name }) {
+  sizes({ room: { min, max }, size, span, name, onTop }) {
     const closet = size.closet_wall.min.x, front = min.y - 540;
     span(`Room ${feet(closet - min.x)}${PLANS}`, [min.x, front, 0], [closet, front, 0], [0, 1, 0]);
     span(`Closet ${feet(max.x - closet)}<br>with its wall,${VERIFY}`, [closet, front, 0], [max.x, front, 0], [0, 1, 0]);
@@ -52,14 +53,26 @@ showRoom({
     }
     tag('wall_bed_cabinet', `Queen wall bed<br>size${VERIFY}`, 1850);
     tag('tv_moved_cabinet', `Queen wall bed<br>size${VERIFY}`, 1130); // below the TV
-    tag('desk', `Desk 63″ × 31-1/2″<br>place${VERIFY}`, 330);
+    for (const o of ['two_desks_side_', 'two_desks_end_']) {
+      tag(`${o}desk`, `Desk 1<br>place${VERIFY}`, 330);
+      tag(`${o}desk_2`, `Desk 2<br>assumed${VERIFY}`, o === 'two_desks_end_' ? 1450 : 330);
+      tag(`${o}cabinet`, `Queen wall bed<br>size${VERIFY}`, size[`${o}cabinet`].max.z + 120);
+    }
+    tag('costco_cabinet', `Costco wall bed<br>with desk${VERIFY}`, 1750);
+    tag('desk', `Desk 63″ × 31-1/2″<br>place${VERIFY}`, 600);
     tag('tv', `TV size${VERIFY}`, size.tv.max.z + 40);
     tag('tv_moved_tv', `TV size${VERIFY}`, size.tv_moved_tv.max.z + 420); // clear of the exit window's label
-    for (const o of ['', 'regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_']) tag(`${o}bike`, `Schwinn IC4<br>place${VERIFY}`, size.bike.max.z + 230);
-    for (const o of ['regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_']) {
+    for (const o of ['', 'two_desks_side_', 'two_desks_end_', 'regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_', 'costco_']) tag(`${o}bike`, `Schwinn IC4<br>place${VERIFY}`, size.bike.max.z + 230);
+    for (const o of ['two_desks_side_', 'two_desks_end_', 'regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_', 'costco_']) {
       if (size[`${o}dumbbells`]) tag(`${o}dumbbells`, `Dumbbells size${VERIFY}`, 260);
       const f = size[`${o}open_floor`];
       name(`${o}open_floor`, `Open floor ${feet(f.max.x - f.min.x)} × ${feet(f.max.y - f.min.y)}${VERIFY}`, (f.min.x + f.max.x) / 2, (f.min.y + f.max.y) / 2, 20);
     }
+    // Sector letters: A to D along the windows from the door end, then E to H, I to L, and M in the closet.
+    [...'ABCDEFGHIJKLM'].forEach((letter, i) => {
+      const x = letter === 'M' ? closet + 500 : min.x + (i % 4 + 0.5) * (closet - min.x) / 4;
+      const y = letter === 'M' ? (min.y + max.y) / 2 : max.y - (Math.floor(i / 4) + 0.5) * (max.y - min.y) / 3;
+      for (const from of [name, onTop]) from('sectors', `<b>${letter}</b>`, x, y, 20);
+    });
   },
 });

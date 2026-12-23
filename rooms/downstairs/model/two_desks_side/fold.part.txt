@@ -1,0 +1,14 @@
+partdown 2
+part "Queen wall bed" {
+  material "Mattress" (density: 0.00005 g/mm3)
+  color "#8fa3b5"
+  bought
+  designation ""
+  // rough: 60 x 80 inch mattress and its panel, drawn folded up. The pivot is a guess that gives the listed reach.
+  sketch mattress_plan on xy(152.4) { outline = rect(2032, 254, center: [0, 228.6]) }
+  mattress = extrude(mattress_plan, 1524)
+  sketch panel_plan on xy(152.4) { outline = rect(2070.1, 33.02, center: [0, 372.11]) }
+  panel = extrude(panel_plan, 1524)
+  frame hinge = place(origin: [0, 254, 304.8], z: [1, 0, 0], x: [0, 1, 0])
+  frame knuckle = place(origin: [0, 388.62, 1524], z: [1, 0, 0], x: [0, 1, 0])
+}

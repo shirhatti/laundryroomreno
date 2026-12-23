@@ -1,0 +1,19 @@
+partdown 2
+part "Sector lines" {
+  material "Paint" (density: 0.001 g/mm3)
+  color "#2f63c4"
+  bought
+  designation ""
+  // rough: lines on the floor that split the room into sectors A to L; M is the closet
+  sketch column_1_plan on xy(10.16) { outline = rect(17.78, 3149.6, center: [-1828.8, -1574.8]) }
+  column_1 = extrude(column_1_plan, 2.54)
+  sketch column_2_plan on xy(10.16) { outline = rect(17.78, 3149.6, center: [-457.2, -1574.8]) }
+  column_2 = extrude(column_2_plan, 2.54)
+  sketch column_3_plan on xy(10.16) { outline = rect(17.78, 3149.6, center: [914.4, -1574.8]) }
+  column_3 = extrude(column_3_plan, 2.54)
+  sketch row_1_plan on xy(10.16) { outline = rect(5486.4, 17.78, center: [-457.2, -1049.87]) }
+  row_1 = extrude(row_1_plan, 2.54)
+  sketch row_2_plan on xy(10.16) { outline = rect(5486.4, 17.78, center: [-457.2, -2099.73]) }
+  row_2 = extrude(row_2_plan, 2.54)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -11,7 +11,7 @@ from drawing import dashed, dim, feet, text
 DESK = rect(127, 0, 190, 31.5)
 TV_X = 81
 TV = rect(TV_X-19, 5, TV_X+19, 8)       # 43" TV, a guess
-RACK = rect(TV_X-18, 0, TV_X+18, 18)    # space kept under the TV for dumbbells, a guess
+RACK = rect(88, 0, 124, 18)             # space for dumbbells, a guess, clear of the way in when a wall bed is down
 MAT = (24, 68)
 CLEAR = {
     "exit window": rect(WINDOWS[0][0], ROOM_D-36, WINDOWS[0][1], ROOM_D),
@@ -26,9 +26,11 @@ def bike(at, target):
 def middle(p):
     return sum(x for x, _ in p)/4, sum(y for _, y in p)/4
 
-def panel(ox, oy, title, bed, bed_name, at, floor=None, mats=(), rack=RACK, bed_open=None, tv=TV, over=()):
+def panel(ox, oy, title, bed, bed_name, at, floor=None, mats=(), rack=RACK, bed_open=None, tv=TV, over=(), desk=DESK):
     """`over` names pairs, such as ("bed", "exit window"), that are known to overlap."""
-    things = {"bed": bed, "desk": DESK, "bike": bike(at, middle(tv))}
+    things = {"bed": bed, "bike": bike(at, middle(tv))}
+    if desk:
+        things["desk"] = desk
     if rack:
         things["dumbbells"] = rack
     for n, p in things.items():
@@ -55,7 +57,9 @@ def panel(ox, oy, title, bed, bed_name, at, floor=None, mats=(), rack=RACK, bed_
     if bed_open:
         shape(bed_open, ox, oy, color=5, **dashed)
     shape(tv, ox, oy, color=6, lineweight=50)
-    for n, p, c in (("BED", bed, 5), ("DESK", DESK, 3), ("BIKE", things["bike"], 1)):
+    for n, p, c in (("BED", bed, 5), ("DESK", desk, 3), ("BIKE", things["bike"], 1)):
+        if not p:
+            continue
         shape(p, ox, oy, color=c, lineweight=50)
         x, y = middle(p)
         for i, line in enumerate(bed_name if n == "BED" else (n,)):
@@ -65,11 +69,11 @@ def panel(ox, oy, title, bed, bed_name, at, floor=None, mats=(), rack=RACK, bed_
         text("DUMBBELLS", ox+middle(rack)[0], oy+14, 2.4)
     x, y = middle(tv)
     if rack and distance(rack, tv) <= 0:
-        text("(TV ABOVE)", ox+x, oy+2.5, 2)
+        text("TV", ox+x, oy+13, 2.6)
     else:
         text("TV", ox+x, oy+(y+6 if y < ROOM_D/2 else y-6), 2.6)
     print(title, {f"{a}-{b}": round(distance(things[a], {**things, **CLEAR}[b]), 1) for a, b in
-          (("bike", "desk"), ("bed", "bike"), ("bed", "room door"), ("bed", "exit window"), ("bike", "closet 1"))})
+          (("bike", "desk"), ("bed", "bike"), ("bed", "room door"), ("bed", "exit window"), ("bike", "closet 0"), ("bike", "closet 1"), ("bike", "dumbbells"), ("bed", "dumbbells")) if a in things and b in {**things, **CLEAR}})
 
 # Rockler side-mount queen wall bed as an example, on the door wall: 84 wide, 15.875 deep up, 64 out from the wall down.
 def wall_bed(y0):

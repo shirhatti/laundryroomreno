@@ -1,0 +1,17 @@
+partdown 2
+part "Wall bed cabinet" {
+  material "Wood" (density: 0.0007 g/mm3)
+  color "#e4e4df"
+  bought
+  designation ""
+  // rough: 84.8 x 64.37 inches, from the Costco Adelaide landscape bed, item 2062366, VERIFY. The cabinet depth without the desk is a guess. Its back is left out.
+  sketch base_plan on xy { outline = rect(441.96, 2153.92, center: [220.98, 0]) }
+  base = extrude(base_plan, 76.2)
+  sketch left_side_plan on xy { outline = rect(441.96, 25.4, center: [220.98, -1064.26]) }
+  left_side = extrude(left_side_plan, 1635)
+  sketch right_side_plan on xy { outline = rect(441.96, 25.4, center: [220.98, 1064.26]) }
+  right_side = extrude(right_side_plan, 1635)
+  sketch top_plan on xy(1609.6) { outline = rect(441.96, 2153.92, center: [220.98, 0]) }
+  top = extrude(top_plan, 25.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

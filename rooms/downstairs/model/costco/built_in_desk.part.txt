@@ -1,0 +1,11 @@
+partdown 2
+part "Built-in desk" {
+  material "Wood" (density: 0.0007 g/mm3)
+  color "#f2f2ee"
+  bought
+  designation ""
+  // rough: stays level under the bed as it folds; its depth and height are guesses from the 34.8 inch closed depth, and its supports are left out
+  sketch top_plan on xy(704.85) { outline = rect(441.71, 2153.92, center: [663.07, 0]) }
+  top = extrude(top_plan, 31.75)
+  frame knuckle = place(origin: [442.21, 0, 736.6], z: [0, 1, 0], x: [1, 0, 0])
+}
