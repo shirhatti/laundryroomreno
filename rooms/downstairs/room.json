@@ -1,5 +1,5 @@
 {
   "title": "Downstairs room",
-  "summary": "A gym, guest room and office: the setup now, and two options with floor for yoga and dumbbells. Room sizes are from 2015 plans.",
-  "options": ["now", "regular_bed", "wall_bed"]
+  "summary": "A gym, guest room and office: the setup now, and options with floor for yoga and dumbbells. Room sizes are from 2015 plans.",
+  "options": ["now", "regular_bed", "wall_bed", "flipped_bed", "tv_moved"]
 }

@@ -1,0 +1,11 @@
+partdown 2
+part "Open floor" {
+  material "Paint" (density: 0.001 g/mm3)
+  color "#a9cdb8"
+  bought
+  designation ""
+  // rough: marks the clear floor; room sizes are from 2015 plans, VERIFY
+  sketch patch_plan on xy { outline = rect(2844.8, 2286, center: [-1371.6, -1143]) }
+  patch = extrude(patch_plan, 2.54)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

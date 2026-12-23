@@ -4,7 +4,7 @@ const LEAVES = ['leaf_a', 'leaf_a2', 'leaf_b', 'leaf_b2'];
 const PLANS = ` from 2015 plans,${VERIFY}`;
 
 // Every option's version of a part.
-const each = (parts, ...ids) => Object.keys(parts).filter((name) => ids.includes(name.replace(/^(regular|wall)_bed_/, '')));
+const each = (parts, ...ids) => Object.keys(parts).filter((name) => ids.includes(name.replace(/^(regular_bed|wall_bed|flipped_bed|tv_moved)_/, '')));
 const BED = ['bed', 'cabinet', 'fold', 'legs'];
 
 // Links such as downstairs/#wall_bed open that option.
@@ -19,16 +19,16 @@ showRoom({
     closet: ['closet_wall', ...LEAVES],
     bed: each(parts, ...BED),
     desk: ['desk'],
-    tv: ['tv'],
+    tv: each(parts, 'tv'),
     bike: each(parts, 'bike'),
     dumbbells: each(parts, 'dumbbells'),
     floor: each(parts, 'open_floor', 'mats'),
   }),
-  moves: () => ({ door: ['room_door'], closet: LEAVES, fold: ['wall_bed_fold', 'wall_bed_legs'] }),
+  moves: (parts) => ({ door: ['room_door'], closet: LEAVES, fold: each(parts, 'fold', 'legs') }),
   controls({ option, slider, changed }) {
-    const fold = slider('fold'), floor = document.querySelector('[data-group=floor]');
-    if (option !== 'wall_bed') fold.value = 0;
-    fold.disabled = option !== 'wall_bed';
+    const fold = slider('fold'), foldable = ['wall_bed', 'tv_moved'].includes(option), floor = document.querySelector('[data-group=floor]');
+    if (!foldable) fold.value = 0;
+    fold.disabled = !foldable;
     // The bed comes down where the mats go.
     if (changed === fold || changed?.name === 'option') floor.checked = Number(fold.value) === 0;
   },
@@ -46,16 +46,18 @@ showRoom({
     name('window_frames', `Windows ${feet(w.max.z - w.min.z)} high, sills ${feet(w.min.z)} up${VERIFY}`, 0, max.y, w.max.z + 170);
     name('window_frames', `Emergency<br>exit window${VERIFY}`, w.min.x + 406, max.y, w.min.z + 700);
     const tag = (part, html, z) => name(part, html, (size[part].min.x + size[part].max.x) / 2, size[part].min.y, z);
-    for (const bed of ['bed', 'regular_bed_bed']) {
+    for (const bed of ['bed', 'regular_bed_bed', 'flipped_bed_bed']) {
       const b = size[bed]; // above the headboard
       name(bed, `Queen bed<br>place${VERIFY}`, (b.min.x + b.max.x) / 2, b.max.y, b.max.z + 150);
     }
     tag('wall_bed_cabinet', `Queen wall bed<br>size${VERIFY}`, 1850);
+    tag('tv_moved_cabinet', `Queen wall bed<br>size${VERIFY}`, 1130); // below the TV
     tag('desk', `Desk 63″ × 31-1/2″<br>place${VERIFY}`, 330);
     tag('tv', `TV size${VERIFY}`, size.tv.max.z + 40);
-    for (const o of ['', 'regular_bed_', 'wall_bed_']) tag(`${o}bike`, `Schwinn IC4<br>place${VERIFY}`, size.bike.max.z + 230);
-    for (const o of ['regular_bed_', 'wall_bed_']) {
-      tag(`${o}dumbbells`, `Dumbbells size${VERIFY}`, 260);
+    tag('tv_moved_tv', `TV size${VERIFY}`, size.tv_moved_tv.max.z + 420); // clear of the exit window's label
+    for (const o of ['', 'regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_']) tag(`${o}bike`, `Schwinn IC4<br>place${VERIFY}`, size.bike.max.z + 230);
+    for (const o of ['regular_bed_', 'wall_bed_', 'flipped_bed_', 'tv_moved_']) {
+      if (size[`${o}dumbbells`]) tag(`${o}dumbbells`, `Dumbbells size${VERIFY}`, 260);
       const f = size[`${o}open_floor`];
       name(`${o}open_floor`, `Open floor ${feet(f.max.x - f.min.x)} × ${feet(f.max.y - f.min.y)}${VERIFY}`, (f.min.x + f.max.x) / 2, (f.min.y + f.max.y) / 2, 20);
     }

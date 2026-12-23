@@ -1,0 +1,61 @@
+partdown 2
+assembly "Downstairs room" {
+  // rough: every size is from 2015 plans, VERIFY. The plans do not say if they are to the studs or the drywall.
+  // The middle of the window wall's face is at 0, 0. The garage is toward -Y and the closet toward +X.
+  param room_long: length = 5486.4 in 3000..8000 "Door wall to closet front wall, 18'-0\""
+  param closet_deep: length = 914.4 in 600..1500 "Closet depth with its front wall, 3'-0\""
+  param room_deep: length = 3149.6 in 2000..5000 "Window wall to garage wall, 10'-4\""
+  param room_tall: length = 2743.2 in 2100..3200 "Floor to ceiling, 9'-0\", from 10'-0\" floor to floor less a 1'-0\" floor"
+  param sill: length = 914.4 in 300..1200 "Floor to window sill, 3'-0\""
+  param window_tall: length = 1219.2 in 600..1800 "Window height, 4'-0\""
+  param door_wide: length = 762 in 600..1000 "Room door width, 2'-6\""
+  param bifold_wide: length = 1219.2 in 700..1900 "Each closet opening's width, 4'-0\""
+  param door_tall: length = 2032 in 1900..2400 "Door height, 6'-8\", all doors"
+  use walls = part("walls.part", wide: room_long + closet_deep, deep: room_deep, tall: room_tall, sill: sill, window_tall: window_tall, door_wide: door_wide, door_tall: door_tall)
+  use garage_wall = part("garage_wall.part", wide: room_long + closet_deep, tall: room_tall)
+  use window_frames = part("window_frames.part", tall: window_tall)
+  use window_glass = part("window_glass.part", tall: window_tall)
+  use room_door = part("room_door.part", wide: door_wide - 6, tall: door_tall - 15)
+  use closet_wall = part("closet_wall.part", deep: room_deep, tall: room_tall, open_wide: bifold_wide, open_tall: door_tall)
+  use leaf_a = part("leaf_jamb.part", wide: (bifold_wide - 15) / 2, tall: door_tall - 37)
+  use leaf_a2 = part("leaf_middle.part", wide: (bifold_wide - 15) / 2, tall: door_tall - 37)
+  use leaf_b = part("leaf_jamb.part", wide: (bifold_wide - 15) / 2, tall: door_tall - 37)
+  use leaf_b2 = part("leaf_middle.part", wide: (bifold_wide - 15) / 2, tall: door_tall - 37)
+  use bed = part("bed.part")
+  use desk = part("desk.part")
+  use tv = part("tv.part")
+  use bike = part("bike_by_closet.part")
+  use open_floor = part("open_floor.part")
+  use mats = part("mats.part")
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_garage = place(origin: [0, -room_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_sill = place(origin: [0, 0, sill], z: [0, 0, 1], x: [0, 1, 0])
+  // the door's garage-side jamb is 3 inches from the garage wall
+  frame at_door = place(origin: [-(room_long + closet_deep) / 2, 76.2 - room_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_closet = place(origin: [(room_long - closet_deep) / 2, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // the closet openings start 8 inches from the window wall, with 12 inches of wall between them
+  frame jamb_a = place(origin: [(room_long - closet_deep) / 2 + 30, -203.2 - 31, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame jamb_b = place(origin: [(room_long - closet_deep) / 2 + 30, -508 - bifold_wide - 31, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // furniture. Keep the same as drawings/tv_moved.py. The desk and TV stay where the owner said they are, VERIFY.
+  frame at_bed = place(origin: [-3200.4, -1524, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_desk = place(origin: [825.5, -room_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_tv = place(origin: [-1143, -room_deep, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame at_bike = place(origin: [736.6, -812.8, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_bed = fixed(at_bed, bed.o, same_way: true)
+  joint j_desk = fixed(at_desk, desk.o, same_way: true)
+  joint j_open_floor = fixed(w, open_floor.o, same_way: true)
+  joint j_mats = fixed(w, mats.o, same_way: true)
+  joint j_tv = fixed(at_tv, tv.o, same_way: true)
+  joint j_bike = fixed(at_bike, bike.o, same_way: true)
+  joint j_walls = fixed(w, walls.o, same_way: true)
+  joint j_garage_wall = fixed(at_garage, garage_wall.o, same_way: true)
+  joint j_window_frames = fixed(at_sill, window_frames.o, same_way: true)
+  joint j_window_glass = fixed(at_sill, window_glass.o, same_way: true)
+  joint j_closet_wall = fixed(at_closet, closet_wall.o, same_way: true)
+  // 0 is closed
+  joint open_door = revolute(at_door, room_door.hinge, same_way: true, limit: -90..0 deg, at: 0 deg)
+  joint bifold_a = revolute(jamb_a, leaf_a.pivot, same_way: true, limit: -88..0 deg, at: 0 deg)
+  joint bifold_a2 = revolute(leaf_a.knuckle, leaf_a2.knuckle, same_way: true, follows: bifold_a, ratio: -2)
+  joint bifold_b = revolute(jamb_b, leaf_b.pivot, same_way: true, limit: -88..0 deg, at: 0 deg)
+  joint bifold_b2 = revolute(leaf_b.knuckle, leaf_b2.knuckle, same_way: true, follows: bifold_b, ratio: -2)
+}
