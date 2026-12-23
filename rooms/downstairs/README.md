@@ -1,6 +1,6 @@
 # Downstairs room
 
-The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model and main drawings still show it empty, until a layout is picked.
+The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now, with a queen bed added. `drawings/downstairs.pdf` shows it empty.
 
 **[Open the 3D viewer](https://shirhatti.github.io/laundryroomreno/downstairs/)** · [Drawings (PDF)](drawings/downstairs.pdf) · [Drawings (DXF)](drawings/downstairs.dxf)
 
@@ -23,6 +23,17 @@ The room and its closet as they are drawn on 2015 plans. It will be a gym, guest
 
 Letters A to M name parts of the room, as shown in [`drawings/sectors.pdf`](drawings/sectors.pdf). A to D run along the windows starting at the door end, E to H across the middle, and I to L along the garage wall. The door opens into I, and M is the closet.
 
+## Current setup
+
+Drawn in [`drawings/current.pdf`](drawings/current.pdf) from the owner's description by sector. Nothing is measured: VERIFY.
+
+- **Desk:** against the garage wall in K and L.
+- **TV:** on a swivel mount on the garage wall in J. Its size is a guess.
+- **Bike:** in C and a little of G, facing the TV.
+- **Queen bed, added:** a regular bed, headboard against the window wall in A and B, foot in E and F. It is drawn just clear of the exit window, by 1", so it cannot move further toward it.
+
+`drawings/current.py` and the frames in `model/main.asm.txt` hold the same places. Change them together.
+
 ## Walls
 
 What each type is made of is in [`shared/house.md`](../../shared/house.md).
@@ -33,7 +44,7 @@ What each type is made of is in [`shared/house.md`](../../shared/house.md).
 
 ## Options and open questions
 
-The room needs a queen bed, possibly a wall bed, two desks (the number is assumed) of 63" x 31-1/2", and a Schwinn IC4 bike, 54.6" x 30.7". Both layouts are in [`drawings/layouts.pdf`](drawings/layouts.pdf), with the bed up and down. Neither is picked.
+The room needs a queen bed, possibly a wall bed, two desks (one is there now, and a second is assumed) of 63" x 31-1/2", and a Schwinn IC4 bike, 54.6" x 30.7". Both layouts are in [`drawings/layouts.pdf`](drawings/layouts.pdf), with the bed up and down. Neither is picked.
 
 - **Layout 1, side-fold wall bed:** leaves 28-1/2" between the open bed and the desks.
 - **Layout 2, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.

@@ -3,20 +3,11 @@ Run: pip install ezdxf matplotlib && python rooms/downstairs/drawings/layouts.py
 
 Two layouts, each with the wall bed up and down. The script stops if anything overlaps.
 """
-import sys
 from itertools import combinations
-from pathlib import Path
 
-HERE = Path(__file__).resolve()
-sys.path.insert(0, str(HERE.parents[3] / "shared"))
-from drawing import dashed, dim, feet, inches, left, msp, notes, save, text
-
-# The room, from 2015 plans, all VERIFY. Keep the same as downstairs.py.
-ROOM_L, CLOSET_D, ROOM_D, INNER = 216, 36, 124, 4
-WINDOWS = ((73, 105), (108, 144), (147, 179))
-DOOR_FROM_GARAGE, DOOR_W = 3, 30
-CLOSET_OPENINGS = ((8, 56), (68, 116))  # from the garage wall
-LEAF = 24  # how far an open bifold leaf reaches into the room, a guess
+from room import (CLOSET_D, CLOSET_OPENINGS, DOOR_FROM_GARAGE, DOOR_W, LEAF, ROOM_D, ROOM_L, WINDOWS,
+                  closet_doors, outline, rect, shape)
+from drawing import dashed, dim, feet, inches, notes, save, text
 
 DESK = (63, 31.5)       # given by the owner
 BIKE = (54.6, 30.7)     # Schwinn IC4, maker's listed size
@@ -37,8 +28,7 @@ def overlap(a, b):
 
 def panel(ox, oy, title, bed, bed_x, bike_x, down):
     def box(r, **k):
-        msp.add_lwpolyline([(ox+r[0], oy+r[1]), (ox+r[2], oy+r[1]), (ox+r[2], oy+r[3]), (ox+r[0], oy+r[3])],
-                           close=True, dxfattribs=k)
+        shape(rect(*r), ox, oy, **k)
     def label(r, *lines):
         for i, s in enumerate(lines):
             text(s, ox+(r[0]+r[2])/2, oy+(r[1]+r[3])/2 + 2*(len(lines)-1) - 4*i, 2.6)
@@ -58,25 +48,10 @@ def panel(ox, oy, title, bed, bed_x, bike_x, down):
 
     text(title, ox+ROOM_L/2, oy+ROOM_D+24, 4)
     W = ROOM_L + CLOSET_D
-    # room outline, with the door and closet openings left open
-    d0, d1 = DOOR_FROM_GARAGE, DOOR_FROM_GARAGE + DOOR_W
-    for a, b in ((0, d0), (d1, ROOM_D)):
-        box((-INNER, a, 0, b))
-    box((-INNER, -6, W, 0))
-    for a, b in ((-INNER, WINDOWS[0][0]), (WINDOWS[-1][1], W)):
-        box((a, ROOM_D, b, ROOM_D+14))
-    for a, b in WINDOWS:
-        box((a, ROOM_D, b, ROOM_D+14))
-        box((a, ROOM_D+7, b, ROOM_D+10))
-    box((W, -6, W+14, ROOM_D+14))
-    for a, b in ((0, 8), (56, 68), (116, ROOM_D)):
-        box((ROOM_L, a, ROOM_L+INNER, b))
+    outline(ox, oy)
+    closet_doors(ox, oy)
     text("CLOSET", ox+ROOM_L+20, oy+ROOM_D/2, 2.6)
     text("GARAGE", ox+W/2, oy-11, 2.6)
-    msp.add_arc((ox, oy+d0), DOOR_W, 0, 90, dxfattribs=dashed)
-    msp.add_line((ox, oy+d0), (ox+DOOR_W, oy+d0))
-    for a, b in CLOSET_OPENINGS:
-        box((ROOM_L-LEAF, a, ROOM_L, b), **dashed)
     text("EXIT", ox+89, oy+ROOM_D-8, 2.6)
     text("WINDOW", ox+89, oy+ROOM_D-12, 2.6)
     text("CLEAR", ox+89, oy+ROOM_D-16, 2.6)
@@ -114,4 +89,4 @@ notes(0, -30, [
     "The bed fixes to the garage wall, which is fire-rated: fix it from the room side only, and check the method with the contractor.",
     "Dashed boxes at the closet show the space its doors need, which is a guess. The dashed arc is the room door.",
 ])
-save(HERE)
+save(__file__)

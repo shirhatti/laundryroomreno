@@ -7,7 +7,7 @@ Concept models and drawings for a home renovation. Each room has its own folder,
 | Room | 3D viewer | Drawings |
 |---|---|---|
 | [Laundry closet](rooms/laundry/) | [Open](https://shirhatti.github.io/laundryroomreno/laundry/) | [PDF](rooms/laundry/drawings/laundry.pdf), [DXF](rooms/laundry/drawings/laundry.dxf) |
-| [Downstairs room](rooms/downstairs/), empty for now | [Open](https://shirhatti.github.io/laundryroomreno/downstairs/) | [PDF](rooms/downstairs/drawings/downstairs.pdf), [DXF](rooms/downstairs/drawings/downstairs.dxf) |
+| [Downstairs room](rooms/downstairs/), as set up now | [Open](https://shirhatti.github.io/laundryroomreno/downstairs/) | [PDF](rooms/downstairs/drawings/downstairs.pdf), [DXF](rooms/downstairs/drawings/downstairs.dxf) |
 
 > **Concepts only. Do not build from these.** Anything marked VERIFY is unconfirmed.
 

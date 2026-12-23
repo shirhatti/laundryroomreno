@@ -9,6 +9,10 @@ showRoom({
     garage: ['garage_wall'],
     windows: ['window_frames', 'window_glass'],
     closet: ['closet_wall', ...LEAVES],
+    bed: ['bed'],
+    desk: ['desk'],
+    tv: ['tv'],
+    bike: ['bike'],
   }),
   moves: () => ({ door: ['room_door'], closet: LEAVES }),
   looks: [[/^window_glass$/, { transparent: true, opacity: 0.35, roughness: 0.1 }]],
@@ -23,6 +27,11 @@ showRoom({
     span(`Ceiling ${feet(max.z)} from<br>2015 plans,${VERIFY}`, [max.x + 230, min.y, 0], [max.x + 230, min.y, max.z], [1, 0, 0]);
     const w = size.window_frames;
     name('window_frames', `Windows ${feet(w.max.z - w.min.z)} high, sills ${feet(w.min.z)} up${VERIFY}`, 0, max.y, w.max.z + 170);
-    name('window_frames', `Emergency<br>exit window${VERIFY}`, w.min.x + 406, max.y, w.min.z - 170);
+    name('window_frames', `Emergency<br>exit window${VERIFY}`, w.min.x + 406, max.y, w.min.z + 700);
+    const tag = (part, html, z) => name(part, html, (size[part].min.x + size[part].max.x) / 2, size[part].min.y, z);
+    tag('bed', `Queen bed<br>place${VERIFY}`, 330);
+    tag('desk', `Desk 63″ × 31-1/2″<br>place${VERIFY}`, 330);
+    tag('tv', `TV<br>size${VERIFY}`, size.tv.min.z - 150);
+    tag('bike', `Schwinn IC4<br>place${VERIFY}`, size.bike.max.z + 120);
   },
 });

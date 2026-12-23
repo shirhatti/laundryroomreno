@@ -1,0 +1,13 @@
+partdown 2
+part "TV on a swivel mount" {
+  material "Plastic" (density: 0.0005 g/mm3)
+  color "#23272b"
+  bought
+  designation ""
+  // rough: 43 inch TV on an arm; its size, height and reach are guesses, VERIFY. Drawn flat to the wall.
+  sketch arm_plan on xz(-127) { outline = rect(120, 120, center: [0, 1270]) }
+  arm = extrude(arm_plan, 127)
+  sketch screen_plan on xz(-203.2) { outline = rect(965.2, 558.8, center: [0, 1270]) }
+  screen = extrude(screen_plan, 76.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Desk" {
+  material "Wood" (density: 0.0007 g/mm3)
+  color "#b98d5f"
+  bought
+  designation ""
+  // rough: 63 x 31-1/2 inch top, given by the owner; height and legs are guesses, VERIFY
+  sketch top_plan on xy(711.2) { outline = rect(1600.2, 800.1, center: [0, 400.05]) }
+  top = extrude(top_plan, 31.8)
+  sketch leg_1_plan on xy { outline = rect(50, 50, center: [-740, 60]) }
+  leg_1 = extrude(leg_1_plan, 711.2)
+  sketch leg_2_plan on xy { outline = rect(50, 50, center: [740, 60]) }
+  leg_2 = extrude(leg_2_plan, 711.2)
+  sketch leg_3_plan on xy { outline = rect(50, 50, center: [-740, 740]) }
+  leg_3 = extrude(leg_3_plan, 711.2)
+  sketch leg_4_plan on xy { outline = rect(50, 50, center: [740, 740]) }
+  leg_4 = extrude(leg_4_plan, 711.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
