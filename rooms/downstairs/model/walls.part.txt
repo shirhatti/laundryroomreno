@@ -1,0 +1,28 @@
+partdown 2
+part "Door, window and closet end walls" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: from 2015 plans, VERIFY. Sizes are set in main.asm.
+  // The door wall is 4 inches thick. The other two are 8 inches of concrete and a 6 inch stud wall.
+  param wide: length = 6400.8 in 3000..9500 "Door wall to closet end wall"
+  param deep: length = 3149.6 in 2000..5000 "Window wall to garage wall"
+  param tall: length = 2743.2 in 2100..3200 "Floor to ceiling"
+  param sill: length = 914.4 in 300..1200 "Floor to window sill"
+  param window_tall: length = 1219.2 in 600..1800 "Window height"
+  param door_wide: length = 762 in 600..1000 "Door width"
+  param door_tall: length = 2032 in 1900..2400 "Door height"
+  sketch plan on xy { outline = polygon([[-wide / 2 - 101.6, -deep], [-wide / 2, -deep], [-wide / 2, 0], [wide / 2, 0], [wide / 2, -deep], [wide / 2 + 355.6, -deep], [wide / 2 + 355.6, 355.6], [-wide / 2 - 101.6, 355.6]]) }
+  walls = extrude(plan, tall)
+  // three windows, 32, 36 and 32 inches wide, with 3 inch posts between them
+  sketch openings on xz {
+    left = rect(812.8, window_tall, center: [-939.8, sill + window_tall / 2])
+    middle = rect(914.4, window_tall, center: [0, sill + window_tall / 2])
+    right = rect(812.8, window_tall, center: [939.8, sill + window_tall / 2])
+  }
+  windows = cut(openings)
+  sketch doorway on yz(-wide / 2) { outline = rect(door_wide, door_tall, center: [76.2 - deep + door_wide / 2, door_tall / 2]) }
+  door = cut(doorway, depth: 101.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

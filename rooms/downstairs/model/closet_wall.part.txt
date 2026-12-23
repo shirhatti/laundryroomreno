@@ -1,0 +1,20 @@
+partdown 2
+part "Closet front wall" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: 4 inch stud wall, from 2015 plans, VERIFY; casing left out
+  param deep: length = 3149.6 in 2000..5000 "Window wall to garage wall"
+  param tall: length = 2743.2 in 2100..3200 "Floor to ceiling"
+  param open_wide: length = 1219.2 in 700..1900 "Each opening's width"
+  param open_tall: length = 2032 in 1900..2400 "Opening height"
+  sketch face on yz { outline = rect(deep, tall, center: [-deep / 2, tall / 2]) }
+  wall = extrude(face, 101.6)
+  sketch openings on yz {
+    near = rect(open_wide, open_tall, center: [-203.2 - open_wide / 2, open_tall / 2])
+    far = rect(open_wide, open_tall, center: [-508 - open_wide * 1.5, open_tall / 2])
+  }
+  doors = cut(openings)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

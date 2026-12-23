@@ -1,0 +1,10 @@
+partdown 2
+assembly "ROOM_TITLE" {
+  // rough: every size is a placeholder, not a measurement
+  param room_wide: length = 3048 in 900..9000 "Room width, VERIFY"
+  param room_deep: length = 3048 in 900..9000 "Room depth, VERIFY"
+  param room_tall: length = 2438.4 in 2000..4000 "Room height, VERIFY"
+  use walls = part("walls.part", wide: room_wide, deep: room_deep, tall: room_tall)
+  frame w = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  joint j_walls = fixed(w, walls.o, same_way: true)
+}

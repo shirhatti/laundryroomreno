@@ -1,0 +1,14 @@
+partdown 2
+part "Room walls" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: set in main.asm. The middle of the back wall's face is at 0, 0, and the front is left open to see in
+  param wide: length = 3048 in 900..9000 "Room width"
+  param deep: length = 3048 in 900..9000 "Room depth"
+  param tall: length = 2438.4 in 2000..4000 "Room height"
+  sketch plan on xy { outline = polygon([[-wide / 2 - 12.7, -deep], [-wide / 2, -deep], [-wide / 2, 0], [wide / 2, 0], [wide / 2, -deep], [wide / 2 + 12.7, -deep], [wide / 2 + 12.7, 12.7], [-wide / 2 - 12.7, 12.7]]) }
+  walls = extrude(plan, tall)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

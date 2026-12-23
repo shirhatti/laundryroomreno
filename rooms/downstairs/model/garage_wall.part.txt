@@ -1,0 +1,13 @@
+partdown 2
+part "Garage wall" {
+  material "Drywall" (density: 0.0007 g/mm3)
+  color "#e8e4da"
+  bought
+  designation ""
+  // rough: 6 inch fire-rated stud wall, from 2015 plans, VERIFY
+  param wide: length = 6400.8 in 3000..9500 "Door wall to closet end wall"
+  param tall: length = 2743.2 in 2100..3200 "Floor to ceiling"
+  sketch face on xz { outline = polygon([[-wide / 2 - 101.6, 0], [wide / 2 + 355.6, 0], [wide / 2 + 355.6, tall], [-wide / 2 - 101.6, tall]]) }
+  wall = extrude(face, 152.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

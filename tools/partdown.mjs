@@ -1,6 +1,6 @@
-// Reads the small subset of Partdown that this design uses. Anything outside
+// Reads the small subset of Partdown that these rooms use. Anything outside
 // that subset throws, so the viewer can never quietly show a wrong shape.
-// Units are mm, Z up, front of the closet facing -Y.
+// Units are mm, Z up, front of the room facing -Y.
 
 const TOKEN = /\s*(?:(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|(\d+(?:\.(?!\.)\d+)?)|(\.\.|[A-Za-z_]\w*|[-+*/(){}\[\],.:=]))/y;
 
@@ -180,7 +180,7 @@ export function readPart(text, wasm, sizes = {}) {
   const sketches = {}, features = {};
   let solid = null, sketch = null;
 
-  const REACH = 1e4; // longer than anything in the closet
+  const REACH = 1e4; // longer than anything in a room
   const face = (ref, line) => {
     const axes = AXES[ref.member];
     const body = features[ref.ref];
@@ -326,7 +326,7 @@ export function readAssembly(text) {
   return asm;
 }
 
-// Every joint in this design lines its two frames up, so a part only shifts.
+// Every joint in these rooms lines its two frames up, so a part only shifts.
 export function shiftFor(joint, partFrame, mirrored) {
   const flip = ([x, y, z]) => (mirrored ? [-x, y, z] : [x, y, z]);
   const f = { origin: flip(partFrame.origin), z: flip(partFrame.z), x: flip(partFrame.x) };

@@ -1,0 +1,15 @@
+partdown 2
+part "Bifold leaf at jamb" {
+  material "Painted wood" (density: 0.0005 g/mm3)
+  color "#a9adad"
+  bought
+  designation ""
+  param wide: length = 602.1 in 300..950 "Leaf width"
+  param tall: length = 1995 in 1850..2380 "Leaf height"
+  // rough: plain slab, 1-3/8 inch thick, drawn closed
+  sketch plan on xy(12) { outline = polygon([[-17.5, 25], [17.5, 25], [17.5, 25 - wide], [-17.5, 25 - wide]]) }
+  slab = extrude(plan, tall)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: the hinge pin sits 1.5 mm off the closet-side faces, so the leaves fold flat together
+  frame knuckle = place(origin: [19, 23.5 - wide, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

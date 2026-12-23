@@ -4,8 +4,10 @@
   "type": "module",
   "scripts": {
     "build:model": "node tools/build-model.mjs",
-    "build:viewer": "node tools/build-viewer.mjs",
-    "build": "npm run build:model && npm run build:viewer",
+    "build:site": "node tools/build-site.mjs",
+    "build": "npm run build:model && npm run build:site",
+    "new-room": "node tools/new-room.mjs",
+    "preview": "node tools/preview.mjs",
     "serve": "python3 -m http.server 8123 --directory docs"
   },
   "devDependencies": {

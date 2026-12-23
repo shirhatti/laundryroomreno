@@ -1,0 +1,15 @@
+partdown 2
+part "Window glass" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#bcd3da"
+  bought
+  designation ""
+  param tall: length = 1219.2 in 600..1800 "Window height"
+  sketch face on xz(-225) {
+    left = rect(711.1999999999999, tall - 101.6, center: [-939.8, tall / 2])
+    middle = rect(812.8, tall - 101.6, center: [0, tall / 2])
+    right = rect(711.1999999999999, tall - 101.6, center: [939.8, tall / 2])
+  }
+  panes = extrude(face, 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

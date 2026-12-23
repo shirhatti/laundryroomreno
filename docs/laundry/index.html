@@ -4,50 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laundry closet model</title>
-<meta name="description" content="Interactive 3D concept of a laundry closet with a butcher block counter that has a lift-out back strip, two cabinets and a hanging rod.">
+<meta name="description" content="Butcher block counter above the washer and dryer, with a lift-out back strip, two cabinets and a hanging rod.">
 <meta property="og:image" content="preview.png">
 <link rel="icon" href="data:,">
-<style>
-  :root { color-scheme: light; --ink: #22303a; --soft: #5b6972; --line: #cfd6d8; --paper: #f7f8f6; --stage: #e6eaea; --verify: #a13d12; --accent: #24566b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 300px 1fr; background: var(--paper); color: var(--ink); font: 15px/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
-  aside { padding: 24px 22px; overflow-y: auto; border-right: 1px solid var(--line); }
-  h1 { font-size: 23px; line-height: 1.15; margin: 0 0 8px; font-weight: 600; letter-spacing: -.01em; }
-  h2 { font-size: 14px; margin: 24px 0 8px; font-weight: 600; }
-  p { margin: 0 0 8px; color: var(--soft); }
-  .verify { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--verify); }
-  .verify strong { color: var(--verify); }
-  .views { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .views button { font: inherit; padding: 8px 0; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
-  .views button:last-child { border-right: 0; }
-  .views button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  label { display: block; padding: 5px 0; cursor: pointer; }
-  input { accent-color: var(--accent); }
-  input[type="range"] { display: block; width: 100%; margin: 6px 0 4px; }
-  input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; margin: 0 9px 0 0; vertical-align: -3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  a { color: var(--accent); }
-  nav a { display: block; padding: 4px 0; }
-  main { position: relative; min-width: 0; min-height: 0; background: var(--stage); overflow: hidden; }
-  main canvas { display: block; touch-action: none; }
-  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .dim { padding: 2px 6px; border-radius: 3px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 12.5px; line-height: 1.3; white-space: nowrap; text-align: center; }
-  .dim b { color: var(--verify); font-weight: 600; }
-  #status { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; }
-  #status[hidden] { display: none; }
-  #status img { max-width: 100%; max-height: 70vh; }
-  h3 { font-size: 15px; margin: 14px 0 6px; }
-  @media (max-width: 760px) {
-    body { height: auto; grid-template-columns: 1fr; }
-    main { order: -1; height: 62dvh; }
-    aside { border-right: 0; border-top: 1px solid var(--line); padding: 18px; }
-    label { padding: 8px 0; }
-    .dim { font-size: 11px; }
-  }
-</style>
+<link rel="stylesheet" href="../site.css?v=ff7a641758">
 </head>
 <body>
 <aside>
+  <a class="back" href="../">All rooms</a>
   <h1>Laundry closet</h1>
   <p>Butcher block counter with a back strip meant to lift out for reaching the valves, a cabinet on each side, and a hanging rod between them. Drag to turn, scroll or pinch to zoom.</p>
   <div class="verify">
@@ -65,8 +29,8 @@
   </div>
 
   <h2>Main counter</h2>
-  <label><input type="radio" name="counter" value="one" checked>One piece</label>
-  <label><input type="radio" name="counter" value="two_halves">Two halves that slide</label>
+  <label><input type="radio" name="option" value="one" checked>One piece</label>
+  <label><input type="radio" name="option" value="two_halves">Two halves that slide</label>
 
   <h2>Move</h2>
   <label>Close the bifold doors <input type="range" id="bifolds" min="0" max="100" value="0"></label>
@@ -100,15 +64,15 @@
 
   <h2>Files</h2>
   <nav>
-    <a href="https://github.com/shirhatti/laundryroomreno/blob/main/drawings/laundry.pdf">Drawings (PDF)</a>
-    <a href="https://github.com/shirhatti/laundryroomreno/blob/main/drawings/laundry.dxf">Drawings (DXF)</a>
-    <a href="https://github.com/shirhatti/laundryroomreno">Source on GitHub</a>
+    <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/laundry/drawings/laundry.pdf">Drawings (PDF)</a>
+    <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/laundry/drawings/laundry.dxf">Drawings (DXF)</a>
+    <a href="https://github.com/shirhatti/laundryroomreno/tree/main/rooms/laundry">Source on GitHub</a>
   </nav>
 </aside>
 <main>
   <div id="labels" aria-hidden="true"></div>
   <div id="status" role="status">Loading the model…</div>
 </main>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=a6363a48ca"></script>
 </body>
 </html>

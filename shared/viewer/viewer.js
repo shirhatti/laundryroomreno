@@ -10,34 +10,18 @@ const status = document.querySelector('#status');
 const slider = (id) => document.querySelector(`#${id}`);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
-const GROUPS = {
-  walls: ['walls'],
-  front: ['front_wall', 'leaf_l', 'leaf_l2', 'leaf_r', 'leaf_r2'],
-  fixtures: ['valve_box', 'drain_box', 'outlet', 'switch', 'timer', 'wall_box', 'wiring', 'wiring_lid'],
-  machines: ['washer', 'dryer'],
-  counter: ['ledger_r', 'ledger_l', 'panel'],
-  strip: ['strip', 'arm_a', 'arm_b', 'arm_c', 'arm_d', 'arm_e'],
-  cabinets: ['cab_r', 'cab_l', 'door_r', 'door_l', 'rod', 'flange_l', 'flange_r', 'filler_r', 'filler_l'],
-};
-// Each slider moves these from where the model rests to the far end of their joints.
-const MOVES = {
-  bifolds: ['leaf_l', 'leaf_l2', 'leaf_r', 'leaf_r2'],
-  doors: ['door_l', 'door_r'],
-  wiring: ['wiring_lid'],
-  strip: ['strip', 'two_halves_strip'],
-  slide: [], // filled from the model
-};
-// Parts of the two-half counter that belong with the back strip.
-const WITH_STRIP = /^two_halves_(strip|arm_)/;
 const INK = 0x22303a;
 
-start().catch((err) => {
+// Shows one room. `room` is what rooms/NAME/viewer.js passes in; the README says what goes in it.
+// The page's controls are found by name: sliders by id, checkboxes by data-group, and
+// the option by radio buttons called "option".
+export function showRoom(room) { return start(room).catch((err) => {
   console.error(err);
   status.hidden = false;
-  status.innerHTML = `<p>The 3D view could not load. Try reloading the page. Here is a still picture.</p><img src="${PREVIEW_URL}" alt="Laundry closet model">`;
-});
+  status.innerHTML = `<p>The 3D view could not load. Try reloading the page. Here is a still picture.</p><img src="${PREVIEW_URL}" alt="Model of the room">`;
+}); }
 
-async function start() {
+async function start(config) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -67,14 +51,11 @@ async function start() {
 
   const gltf = await new GLTFLoader().loadAsync(MODEL_URL);
   scene.add(gltf.scene);
-  const closet = gltf.scene.getObjectByName('closet'); // mm, Z up, front facing -Y
-  const parts = Object.fromEntries(closet.children.map((n) => [n.name, n]));
-  for (const [name, { userData: { option, joint } }] of Object.entries(parts)) {
-    if (option !== 'two_halves') continue;
-    GROUPS[WITH_STRIP.test(name) ? 'strip' : 'counter'].push(name);
-    if (/^slide_/.test(joint?.follows ?? joint?.name)) MOVES.slide.push(name);
-  }
-  for (const name of Object.values(GROUPS).flat()) if (!parts[name]) throw new Error(`Model has no ${name}`);
+  const model = gltf.scene.getObjectByName('room'); // mm, Z up, front facing -Y
+  const parts = Object.fromEntries(model.children.map((n) => [n.name, n]));
+  const GROUPS = config.groups(parts), MOVES = config.moves(parts);
+  for (const name of [...Object.values(GROUPS), ...Object.values(MOVES)].flat()) if (!parts[name]) throw new Error(`Model has no ${name}`);
+  for (const box of $$('[data-group]')) if (box.dataset.group !== 'dims' && !GROUPS[box.dataset.group]) throw new Error(`No group ${box.dataset.group}`);
   const joints = Object.fromEntries(Object.values(parts).filter((p) => p.userData.joint).map((p) => [p.userData.joint.name, p]));
 
   const size = {};
@@ -83,15 +64,19 @@ async function start() {
     size[name] = mesh.geometry.boundingBox.clone();
   }
   const room = innerRoom(parts.walls.geometry, size.walls);
-  for (const [name, mesh] of Object.entries(parts)) finish(name, mesh);
-  // Shadows only fall inside the closet and in front of it, not through the walls.
+  for (const [name, mesh] of Object.entries(parts)) finish(name, mesh, config);
+  const big = Math.max(1, ...room.getSize(new THREE.Vector3()).toArray().map((v) => v / 2500));
+  sun.position.multiplyScalar(big);
+  for (const side of ['left', 'right', 'top', 'bottom', 'far']) sun.shadow.camera[side] *= big;
+  // Shadows only fall inside the room and in front of it, not through the walls.
   const reach = 2000;
   floor.scale.set((room.max.x - room.min.x) / 1000, (room.max.y - room.min.y + reach) / 1000, 1);
   floor.position.z = -(room.max.y + room.min.y - reach) / 2000;
 
   const dims = new THREE.Group();
-  closet.add(dims);
-  const { spans, tags, nameCounter } = addSizes(dims, room, size);
+  model.add(dims);
+  const { spans, tags, tools } = labeller(dims);
+  const updateSizes = config.sizes({ ...tools, room, size });
 
   const groups = Object.fromEntries(Object.entries(GROUPS).map(([k, names]) => [k, names.map((n) => parts[n])]));
   groups.dims = [dims];
@@ -100,7 +85,7 @@ async function start() {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.maxPolarAngle = Math.PI / 2;
   controls.minDistance = 1;
-  controls.maxDistance = 25;
+  controls.maxDistance = 25 * big;
 
   let queued = false;
   const draw = () => {
@@ -116,14 +101,14 @@ async function start() {
   const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   controls.addEventListener('change', redraw);
 
-  const VIEWS = { angle: [0.5, 0.34, 1], front: [0, 0, 1], side: [1, 0, 0], top: [0, 1, 0.0001] };
+  const VIEWS = { angle: config.angle ?? [0.5, 0.34, 1], front: [0, 0, 1], side: [1, 0, 0], top: [0, 1, 0.0001] };
   let view = 'angle';
   const frame = () => {
-    // The box holds the closet and the size lines around it.
-    const m = (v) => v / 1000;
+    // The box holds the room and the size lines around it.
+    const m = (v) => v / 1000, side = config.margin ?? 0.28;
     const box = new THREE.Box3(
-      new THREE.Vector3(m(room.min.x) - 0.28, -0.04, -m(room.max.y) - 0.02),
-      new THREE.Vector3(m(room.max.x) + 0.28, m(room.max.z) + 0.06, -m(room.min.y) + 0.6));
+      new THREE.Vector3(m(room.min.x) - side, -0.04, -m(room.max.y) - 0.02),
+      new THREE.Vector3(m(room.max.x) + side, m(room.max.z) + 0.06, -m(room.min.y) + 0.6));
     const dir = new THREE.Vector3(...VIEWS[view]).normalize();
     const target = box.getCenter(new THREE.Vector3());
     camera.position.copy(target).add(dir);
@@ -163,27 +148,20 @@ async function start() {
     });
   }
 
-  const stripTag = tags.find((t) => t.part === 'strip');
-  stripTag.z = stripTag.label.position.z;
   const update = (event) => {
-    const option = document.querySelector('[name=counter]:checked').value;
-    // The strip has to be out before the halves can slide.
-    if (event?.target === slider('slide') && Number(slider('slide').value)) slider('strip').value = 100;
-    if (option === 'one' || Number(slider('strip').value) < 100) slider('slide').value = 0;
-    slider('slide').disabled = option === 'one';
-    nameCounter(option);
-    stripTag.part = option === 'one' ? 'strip' : 'two_halves_strip';
-    for (const [slider, names] of Object.entries(MOVES)) {
-      const share = document.querySelector(`#${slider}`).value / 100;
+    const option = document.querySelector('[name=option]:checked')?.value;
+    config.controls?.({ option, slider, changed: event?.target });
+    for (const [id, names] of Object.entries(MOVES)) {
+      const share = slider(id).value / 100;
       for (const name of names) {
         parts[name].matrixAutoUpdate = false;
         parts[name].matrix.copy(moved(parts[name].userData.joint, share, joints));
       }
     }
-    stripTag.label.position.z = stripTag.z + parts[stripTag.part].matrix.elements[14];
+    updateSizes?.({ option, parts });
     for (const box of $$('[data-group]')) {
       for (const o of groups[box.dataset.group]) {
-        o.visible = box.checked && (!o.userData.option || o.userData.option === option);
+        o.visible = box.checked && (!o.userData.options || o.userData.options.includes(option));
       }
     }
     redraw();
@@ -213,7 +191,7 @@ function innerRoom(geometry, box) {
   return new THREE.Box3(new THREE.Vector3(x[1], y[0], box.min.z), new THREE.Vector3(x.at(-2), y.at(-2), box.max.z));
 }
 
-function finish(name, mesh) {
+function finish(name, mesh, { looks = [], wood, seeThrough }) {
   if (name === 'walls') mesh.geometry = withoutOutside(mesh.geometry);
   const edges = new THREE.LineSegments(
     new THREE.EdgesGeometry(mesh.geometry, 30),
@@ -227,23 +205,21 @@ function finish(name, mesh) {
   m.side = THREE.FrontSide;
   m.polygonOffset = true;
   m.polygonOffsetFactor = m.polygonOffsetUnits = 1;
-  if (/^(rod|flange)/.test(name)) Object.assign(m, { metalness: 0.9, roughness: 0.3 });
-  if (/^(two_halves_)?(ledger|arm|hook|seam|floor_ch|wall_ch)/.test(name)) Object.assign(m, { metalness: 0.6, roughness: 0.5 });
-  if (/^(washer|dryer)$/.test(name)) m.roughness = 0.4;
-  if (/^(two_halves_)?(panel|strip|half_.)$/.test(name)) {
+  for (const [names, look] of looks) if (names.test(name)) Object.assign(m, look);
+  if (wood?.test(name)) {
     woodUVs(mesh.geometry);
     m.map = butcherBlock();
     m.color.set(0xffffff);
     m.roughness = 0.55;
   }
-  if (name === 'front_wall') { // see-through, or it would hide the closet
+  if (seeThrough?.test(name)) {
     Object.assign(m, { transparent: true, opacity: 0.12, depthWrite: false });
     mesh.castShadow = mesh.receiveShadow = false;
   }
   mesh.add(edges);
 }
 
-// Dropping the outer faces lets you see into the closet from any side.
+// Dropping the outer faces lets you see into the room from any side.
 function withoutOutside(geometry) {
   const g = geometry.toNonIndexed(), p = g.attributes.position;
   const box = new THREE.Box3().setFromBufferAttribute(p);
@@ -301,66 +277,49 @@ function butcherBlock() {
 }
 
 // Sizes are read from the model, so they always match what is drawn.
-function inches(mm) {
+export function inches(mm) {
   const eighths = Math.round(mm / 25.4 * 8), whole = Math.floor(eighths / 8);
   const part = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'][eighths % 8];
   return `${whole}${part}″`;
 }
 
-function addSizes(group, room, size) {
-  const verify = ' <b>VERIFY</b>';
+// Feet and inches, for rooms rather than cabinets.
+export function feet(mm) {
+  const whole = Math.floor(Math.round(mm / 25.4 * 8) / 96);
+  return `${whole}′-${inches(mm - whole * 304.8)}`;
+}
+
+export const VERIFY = ' <b>VERIFY</b>';
+
+// What a room's sizes() uses to add size lines and name tags. Positions are the model's, in mm.
+function labeller(group) {
   const ink = new THREE.LineBasicMaterial({ color: 0x24566b });
-  const tag = (html, x, y, z) => {
+  const label = (html, x, y, z) => {
     const el = document.createElement('div');
     el.className = 'dim';
     el.innerHTML = html;
-    const label = new CSS2DObject(el);
-    label.position.set(x, y, z);
-    group.add(label);
-    return label;
+    const l = new CSS2DObject(el);
+    l.position.set(x, y, z);
+    group.add(l);
+    return l;
   };
   const spans = [], tags = [];
-  const name = (part, html, ...at) => tags.push({ part, label: tag(html, ...at) });
-  // A line from a to b with a tick at each end, `tick` being the tick's direction.
-  const span = (html, a, b, tick) => {
-    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), t = new THREE.Vector3(...tick).multiplyScalar(35);
-    const pts = [A, B, A.clone().sub(t), A.clone().add(t), B.clone().sub(t), B.clone().add(t)];
-    group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), ink));
-    const mid = A.clone().add(B).multiplyScalar(0.5);
-    const d = B.clone().sub(A).normalize();
-    spans.push({ label: tag(html, ...mid), along: new THREE.Vector3(d.x, d.z, -d.y) });
+  const add = (t) => { tags.push(t); return t; };
+  const tools = {
+    // A line from a to b with a tick at each end, `tick` being the tick's direction.
+    span(html, a, b, tick) {
+      const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), t = new THREE.Vector3(...tick).multiplyScalar(35);
+      const pts = [A, B, A.clone().sub(t), A.clone().add(t), B.clone().sub(t), B.clone().add(t)];
+      group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), ink));
+      const mid = A.clone().add(B).multiplyScalar(0.5);
+      const d = B.clone().sub(A).normalize();
+      const span = { label: label(html, ...mid), along: new THREE.Vector3(d.x, d.z, -d.y) };
+      spans.push(span);
+      return span;
+    },
+    // A name on a part, seen from the front, or with onTop from above.
+    name: (part, html, ...at) => add({ part, label: label(html, ...at) }),
+    onTop: (part, html, ...at) => add({ part, onTop: true, label: label(html, ...at) }),
   };
-
-  const { min, max } = room;
-  const counterTop = size.panel.max.z, cab = size.cab_l.getSize(new THREE.Vector3());
-  const rodZ = (size.rod.min.z + size.rod.max.z) / 2;
-  span(`Width ${inches(max.x - min.x)} from 2015 plans,${verify}`, [min.x, min.y - 540, 0], [max.x, min.y - 540, 0], [0, 1, 0]);
-  span(`Depth ${inches(max.y - min.y)} from<br>2015 plans,${verify}`, [max.x + 200, min.y, 0], [max.x + 200, max.y, 0], [1, 0, 0]);
-  span(`Height ${inches(max.z)}${verify}`, [min.x - 150, min.y, 0], [min.x - 150, min.y, max.z], [1, 0, 0]);
-  const top = (z) => `Counter top ${inches(z)}${verify}`;
-  span(top(counterTop), [max.x + 110, min.y, 0], [max.x + 110, min.y, counterTop], [1, 0, 0]);
-
-  const front = (b, z) => [(b.min.x + b.max.x) / 2, b.min.y, z];
-  name('dryer', 'Dryer<br>model <b>VERIFY</b>', ...front(size.dryer, 800));
-  name('washer', 'Washer<br>LG WM4000HWA', ...front(size.washer, 800));
-  name('cab_l', `Left cabinet<br>${inches(cab.x)} W × ${inches(cab.z)} H${verify}`, ...front(size.door_l, 2060));
-  name('cab_r', `Right cabinet<br>${verify}`, ...front(size.door_r, 2150));
-  name('wiring', `Shorter wiring<br>cabinet${verify}`, size.wiring.min.x, size.wiring.min.y, 1740);
-  name('valve_box', `Valves, drain${verify}`, (size.valve_box.min.x + size.drain_box.max.x) / 2, size.valve_box.min.y, size.valve_box.max.z + 50);
-  name('rod', `Rod${verify}`, 60, size.rod.min.y, rodZ - 110);
-  const depth = (b) => inches(b.max.y - b.min.y);
-  const onTop = (part, html, x) => {
-    const b = size[part];
-    name(part, html, x, (b.min.y + b.max.y) / 2, b.max.z);
-    tags.at(-1).onTop = true;
-  };
-  onTop('panel', `Main panel, ${depth(size.panel)} deep${verify}`, 0);
-  for (const [part, side] of [['two_halves_half_l', 'Left'], ['two_halves_half_r', 'Right']]) {
-    const { min: a, max: b } = size[part];
-    onTop(part, `${side} half, ${inches(b.x - a.x)} long${verify}`, (a.x + b.x) / 2);
-  }
-  onTop('strip', `Lift-out strip, ${depth(size.strip)} deep${verify}`, -350);
-  const counterLabel = spans[3].label.element;
-  const nameCounter = (option) => { counterLabel.innerHTML = top(size[option === 'one' ? 'panel' : 'two_halves_half_r'].max.z); };
-  return { spans, tags, nameCounter };
+  return { spans, tags, tools };
 }

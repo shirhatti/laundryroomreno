@@ -1,8 +1,8 @@
 // Can the counter panel or back strip leave the closet as one stiff piece?
 // Searches for a path that hits nothing. "NOT FOUND" means only that the search found none.
 // Inches. x from the left wall, Y from the back wall. Bare panel, no steel arms, machines in place.
-// The room sizes below repeat model/main.asm.txt by hand: update both once the closet is measured.
-//   clang++ -O3 -o /tmp/fit tools/fit_check.cpp
+// The room sizes below repeat rooms/laundry/model/main.asm.txt by hand: update both once the closet is measured.
+//   clang++ -O3 -o /tmp/fit rooms/laundry/fit_check.cpp
 //   /tmp/fit c 1 th 32 show 1                        main panel, 1" to spare after the first tilt
 //   /tmp/fit strip 1 L 71.5 D 5.75 c 0.5             back strip
 //   /tmp/fit L 37 t 1.75 c 2                            half panel

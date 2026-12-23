@@ -7,9 +7,12 @@ This is the option without a mini rack.
 
 Four views on one sheet: machine plan, counter plan, section from the side, back wall.
 """
-import ezdxf
-from ezdxf.addons.drawing import matplotlib
-from ezdxf.enums import TextEntityAlignment as Align
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[3] / "shared"))
+from drawing import PLANS, box, dashed, dim, inches, left, msp, note, notes, save, size, text
 
 # Room, all VERIFY
 ROOM_W = 72          # inside width, from 2015 plans
@@ -31,7 +34,7 @@ OUTLET_H = 51.75     # floor to center
 WIRING_BACK = 19     # back wall to wiring cabinet
 WIRING_W = 14.5
 WIRING_TOP = 69.25   # stays where it is now
-WIRING_H = 23.5        # shorter replacement
+WIRING_H = 23.5      # shorter replacement
 WALL_BOX_BACK = 18.25
 WALL_BOX_W = 11.25
 WALL_BOX_D = 3.5
@@ -73,43 +76,6 @@ CAB_RIGHT = 3        # right cabinet to side wall, so its door clears the wall b
 ROD_H = 80
 ROD_BACK = 9         # rod center to back wall
 
-doc = ezdxf.new(setup=True)
-msp = doc.modelspace()
-doc.layers.add("DASHED", linetype="DASHED")
-dashed = {"layer": "DASHED", "ltscale": 8}
-
-def text(s, x, y, h=2.2):
-    msp.add_text(s, height=h).set_placement((x, y), align=Align.MIDDLE_CENTER)
-
-def dim(p1, p2, base, angle=0, label="<>\""):
-    msp.add_linear_dim(
-        base=base, p1=p1, p2=p2, angle=angle, dimstyle="EZDXF", text=label,
-        override={"dimtxt": 2.2, "dimasz": 1.5, "dimexe": 1, "dimexo": 1,
-                  "dimlfac": 1, "dimdec": 0},
-    ).render()
-
-def inches(v):
-    eighths = round(v * 8)
-    whole, part = divmod(eighths, 8)
-    frac = {0: "", 1: "1/8", 2: "1/4", 3: "3/8", 4: "1/2", 5: "5/8", 6: "3/4", 7: "7/8"}[part]
-    return "-".join(p for p in (str(whole) if whole or not frac else "", frac) if p) + '"'
-
-def left(s, x, y, h=2.0):
-    msp.add_text(s, height=h).set_placement((x, y), align=Align.MIDDLE_LEFT)
-
-def box(x0, y0, x1, y1, **attribs):
-    msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True, dxfattribs=attribs)
-
-def note(s, at, to, h=2.0):
-    """Text at `to`, with a line to the point `at`."""
-    msp.add_line(at, (to[0] - 1, to[1]))
-    left(s, *to, h)
-
-def size(p1, p2, base, angle=0):
-    d = abs(p2[0] - p1[0]) if angle == 0 else abs(p2[1] - p1[1])
-    dim(p1, p2, base, angle, inches(d) + " VERIFY")
-
-
 def room(y):
     """Closet walls in plan, open at the front between the jambs."""
     jamb = (ROOM_W - OPEN_W) / 2
@@ -142,7 +108,6 @@ text("2 bifold pairs, folded open into the hall", ROOM_W/2, -19, 2)
 right_wall(0)
 box(0, SWITCH_FRONT-1.4, 0.5, SWITCH_FRONT+1.4)
 left("switch, timer", 1.5, SWITCH_FRONT, 1.6)
-PLANS = ' FROM 2015 PLANS, VERIFY'
 dim((0, ROOM_D), (ROOM_W, ROOM_D), (0, ROOM_D+7), 0, inches(ROOM_W) + PLANS)
 dim((0, 0), (0, ROOM_D), (-7, 0), 90, inches(ROOM_D) + PLANS)
 size((ROOM_W, ROOM_D), (ROOM_W, ROOM_D-REAR_GAP), (ROOM_W+7, 0), 90)
@@ -240,8 +205,7 @@ size((W, F+BOX_LOW), (W+DRAIN_X, F+BOX_LOW), (0, F+22))
 size((W+ROOM_W, F), (W+ROOM_W, F+BOX_LOW), (W+ROOM_W+7, 0), 90)
 size((W+ROOM_W, F+CAB_BOTTOM), (W+ROOM_W, F+CAB_BOTTOM+CAB_H), (W+ROOM_W+7, 0), 90)
 
-for i, line in enumerate([
-    "NOTES",
+notes(X-22, F-12, [
     "Concept, not for construction. Width and depth are from 2015 plans, and the house may not match them.",
     "Everything else in the room is judged by eye from photos. Measure it all first.",
     "The plans label the door opening 54\" but draw it 66\". It is drawn here at 60\", from photos.",
@@ -256,9 +220,6 @@ for i, line in enumerate([
     f"The {inches(PANEL_W)} panel, about 102 lb, comes out only by raising one end, with about 0.1\" to spare between the walls.",
     "OPEN QUESTION: split it into two sliding halves on a support between the machines (see the 3D viewer).",
     "A closet wider than drawn needs the counter's thickness and support checked again.",
-]):
-    left(line, X-22, F-12-3.8*i, 2.0)
+])
 
-doc.saveas("laundry.dxf")
-matplotlib.qsave(msp, "laundry.pdf", bg="#FFFFFF")
-matplotlib.qsave(msp, "laundry.png", bg="#FFFFFF", dpi=220)
+save(HERE)

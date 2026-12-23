@@ -1,0 +1,16 @@
+partdown 2
+part "Window frames" {
+  material "Window frame" (density: 0.0014 g/mm3)
+  color "#4a4038"
+  bought
+  designation ""
+  // rough: sizes from 2015 plans, VERIFY; frame shape and place in the wall are guesses
+  param tall: length = 1219.2 in 600..1800 "Window height"
+  sketch face on xz(-260) {
+    left = rect(812.8, tall, center: [-939.8, tall / 2]) - rect(711.2, tall - 101.6, center: [-939.8, tall / 2])
+    middle = rect(914.4, tall, center: [0, tall / 2]) - rect(812.8, tall - 101.6, center: [0, tall / 2])
+    right = rect(812.8, tall, center: [939.8, tall / 2]) - rect(711.2, tall - 101.6, center: [939.8, tall / 2])
+  }
+  frames = extrude(face, 80)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
