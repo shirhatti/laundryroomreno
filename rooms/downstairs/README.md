@@ -19,6 +19,10 @@ The room and its closet as they are drawn on 2015 plans. It will be a gym, guest
 | Windows | Three side by side, 2'-8", 3'-0" and 2'-8" wide, with 3" posts between them. All are 4'-0" high, with sills 3'-0" off the floor. The outer two open. The left one, seen from inside, is the emergency exit window, so it has to stay clear. |
 | Door | 2'-6" x 6'-8", opening into the room |
 
+## Sectors
+
+Letters A to M name parts of the room, as shown in [`drawings/sectors.pdf`](drawings/sectors.pdf). A to D run along the windows starting at the door end, E to H across the middle, and I to L along the garage wall. The door opens into I, and M is the closet.
+
 ## Walls
 
 What each type is made of is in [`shared/house.md`](../../shared/house.md).
@@ -31,8 +35,8 @@ What each type is made of is in [`shared/house.md`](../../shared/house.md).
 
 The room needs a queen bed, possibly a wall bed, two desks (the number is assumed) of 63" x 31-1/2", and a Schwinn IC4 bike, 54.6" x 30.7". Both layouts are in [`drawings/layouts.pdf`](drawings/layouts.pdf), with the bed up and down. Neither is picked.
 
-- **A, side-fold wall bed:** leaves 28-1/2" between the open bed and the desks.
-- **B, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.
+- **Layout 1, side-fold wall bed:** leaves 28-1/2" between the open bed and the desks.
+- **Layout 2, end-fold wall bed:** leaves only 3-3/8" between the open bed and one desk, and the open bed cuts off the closet.
 - A regular queen bed, 60" x 80", would leave 32-1/2" between bed and desks all the time.
 - The wall bed fixes to the garage wall, which is fire-rated. Check how with the contractor.
 

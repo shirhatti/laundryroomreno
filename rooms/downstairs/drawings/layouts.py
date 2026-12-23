@@ -102,15 +102,15 @@ def panel(ox, oy, title, bed, bed_x, bike_x, down):
     gap((DESK_1[2], front), (DESK_2[0], front), (0, front-5), 0, inches(DESK_2[0] - DESK_1[2]) + " VERIFY")
     print(f"{title}: bed to desks {front - reach:.2f}, bike to closet {ROOM_L - bike[2]:.1f}")
 
-A = dict(bed=SIDE_BED, bed_x=34, bike_x=122)
-B = dict(bed=END_BED, bed_x=118, bike_x=36)
-panel(0, 200, "A. SIDE-FOLD BED, UP: DESKS AND BIKE IN USE", down=False, **A)
-panel(310, 200, "A. SIDE-FOLD BED, DOWN: GUESTS", down=True, **A)
-panel(0, 0, "B. END-FOLD BED, UP: DESKS AND BIKE IN USE", down=False, **B)
-panel(310, 0, "B. END-FOLD BED, DOWN: GUESTS", down=True, **B)
+ONE = dict(bed=SIDE_BED, bed_x=34, bike_x=122)
+TWO = dict(bed=END_BED, bed_x=118, bike_x=36)
+panel(0, 200, "LAYOUT 1. SIDE-FOLD BED, UP: DESKS AND BIKE IN USE", down=False, **ONE)
+panel(310, 200, "LAYOUT 1. SIDE-FOLD BED, DOWN: GUESTS", down=True, **ONE)
+panel(0, 0, "LAYOUT 2. END-FOLD BED, UP: DESKS AND BIKE IN USE", down=False, **TWO)
+panel(310, 0, "LAYOUT 2. END-FOLD BED, DOWN: GUESTS", down=True, **TWO)
 notes(0, -30, [
     "Layouts to choose from. Not for construction. Room sizes are from 2015 plans: VERIFY all of them.",
-    f"Beds are examples: A is {feet(SIDE_BED['w'])} wide and {SIDE_BED['h']} high, B is {feet(END_BED['w'])} wide and {END_BED['h']} high. VERIFY against the bed you buy.",
+    f"Beds are examples: 1 is {feet(SIDE_BED['w'])} wide and {SIDE_BED['h']} high, 2 is {feet(END_BED['w'])} wide and {END_BED['h']} high. VERIFY against the bed you buy.",
     "The bed fixes to the garage wall, which is fire-rated: fix it from the room side only, and check the method with the contractor.",
     "Dashed boxes at the closet show the space its doors need, which is a guess. The dashed arc is the room door.",
 ])
