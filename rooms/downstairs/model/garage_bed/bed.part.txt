@@ -1,0 +1,15 @@
+partdown 2
+part "Queen bed" {
+  material "Mattress" (density: 0.00005 g/mm3)
+  color "#8fa3b5"
+  bought
+  designation ""
+  // rough: 60 x 80 inch mattress with a 3 inch headboard; heights and headboard are guesses, VERIFY. The headboard is against the garage wall.
+  sketch base_plan on xy { outline = rect(1524, 2032, center: [0, 1092.2]) }
+  base = extrude(base_plan, 330.2)
+  sketch mattress_plan on xy(330.2) { outline = rect(1524, 2032, corner: 60, center: [0, 1092.2]) }
+  mattress = extrude(mattress_plan, 279.4)
+  sketch headboard_plan on xy { outline = rect(1524, 76.2, center: [0, 38.1]) }
+  headboard = extrude(headboard_plan, 1117.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

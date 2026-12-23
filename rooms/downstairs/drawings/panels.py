@@ -69,11 +69,11 @@ def panel(ox, oy, title, bed, bed_name, at, floor=None, mats=(), rack=RACK, bed_
         text("DUMBBELLS", ox+middle(rack)[0], oy+14, 2.4)
     x, y = middle(tv)
     if rack and distance(rack, tv) <= 0:
-        text("TV", ox+x, oy+13, 2.6)
+        text("TV", ox+x, oy+(21 if abs(middle(rack)[0]-x) < 12 else 13), 2.6)
     else:
         text("TV", ox+x, oy+(y+6 if y < ROOM_D/2 else y-6), 2.6)
     print(title, {f"{a}-{b}": round(distance(things[a], {**things, **CLEAR}[b]), 1) for a, b in
-          (("bike", "desk"), ("bed", "bike"), ("bed", "room door"), ("bed", "exit window"), ("bike", "closet 0"), ("bike", "closet 1"), ("bike", "dumbbells"), ("bed", "dumbbells")) if a in things and b in {**things, **CLEAR}})
+          (("bike", "desk"), ("bed", "desk"), ("bed", "bike"), ("bed", "room door"), ("bed", "exit window"), ("bike", "closet 0"), ("bike", "closet 1"), ("bike", "dumbbells"), ("bed", "dumbbells")) if a in things and b in {**things, **CLEAR}})
 
 # Rockler side-mount queen wall bed as an example, on the door wall: 84 wide, 15.875 deep up, 64 out from the wall down.
 def wall_bed(y0):

@@ -1,6 +1,6 @@
 # Downstairs room
 
-The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now with a queen bed added, and layouts 1 to 7 below. What differs is in `model/`: `two_desks_side/` (1), `two_desks_end/` (2), `regular_bed/` (3), `wall_bed/` (4), `flipped_bed/` (5), `tv_moved/` (6) and `costco/` (7). `drawings/downstairs.pdf` shows it empty.
+The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now with a queen bed added, and layouts 1 to 9 below. What differs is in `model/`: `two_desks_side/` (1), `two_desks_end/` (2), `regular_bed/` (3), `wall_bed/` (4), `flipped_bed/` (5), `tv_moved/` (6), `costco/` (7), `garage_bed/` (8) and `garage_fold/` (9). `drawings/downstairs.pdf` shows it empty.
 
 **[Open the 3D viewer](https://shirhatti.github.io/laundryroomreno/downstairs/)** · [Drawings (PDF)](drawings/downstairs.pdf) · [Drawings (DXF)](drawings/downstairs.dxf)
 
@@ -67,6 +67,11 @@ In [`drawings/layouts.pdf`](drawings/layouts.pdf), drawn earlier with two desks 
 In [`drawings/costco.pdf`](drawings/costco.pdf):
 
 - **Layout 7, Costco wall bed with its own desk (recommended if that desk is big enough):** the built-in desk replaces the one there now, and the bike moves to the garage wall in K and L. Leaves about 12'-11" x 6'-7" open, less the desk chair. The built-in desk's depth is not listed.
+
+In [`drawings/garage_wall_bed.pdf`](drawings/garage_wall_bed.pdf), with the head of the bed on the garage wall in K and L, the desk in C and D, and the bike by the door wall:
+
+- **Layout 8, regular bed:** 9-1/2" between the bed and the desk, so a chair fits only at the desk's left end, where 22" is clear of the bed. Leaves about 4'-1" x 7'-4" open.
+- **Layout 9, wall bed that folds down from its head:** about 6'-3" behind the desk with the bed up, 3-3/8" with it down. Leaves about 5'-7" x 7'-4" open, up or down.
 
 Side-folding queen beds on sale, checked December 2026. Sizes are the sellers':
 
