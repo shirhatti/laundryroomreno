@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downstairs room model</title>
-<meta name="description" content="A gym, guest room and office, as it is set up now with a queen bed added. Room sizes are from 2015 plans.">
+<meta name="description" content="A gym, guest room and office: the setup now, and two options with floor for yoga and dumbbells. Room sizes are from 2015 plans.">
 <meta property="og:image" content="preview.png">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../site.css?v=ff7a641758">
@@ -13,7 +13,7 @@
 <aside>
   <a class="back" href="../">All rooms</a>
   <h1>Downstairs room</h1>
-  <p>The room as it is set up now, with a queen bed added, seen from the garage side. Drag to turn, scroll or pinch to zoom.</p>
+  <p>A gym, guest room and office, seen from the garage side. Pick an option to compare. Drag to turn, scroll or pinch to zoom.</p>
   <div class="verify">
     <p><strong>Do not build from this.</strong></p>
     <p>The room's sizes come from 2015 plans. Nobody has measured it, and the house may not match them. The furniture is placed from a description, not measured. <strong>VERIFY</strong> marks sizes to check first.</p>
@@ -27,7 +27,13 @@
     <button type="button" data-view="top" aria-pressed="false">Top</button>
   </div>
 
+  <h2>Option</h2>
+  <label><input type="radio" name="option" value="now" checked>Now, with a queen bed added</label>
+  <label><input type="radio" name="option" value="regular_bed">Layout 3: regular bed</label>
+  <label><input type="radio" name="option" value="wall_bed">Layout 4: wall bed</label>
+
   <h2>Move</h2>
+  <label>Fold down the wall bed <input type="range" id="fold" min="0" max="100" value="0"></label>
   <label>Open the room door <input type="range" id="door" min="0" max="100" value="0"></label>
   <label>Open the closet doors <input type="range" id="closet" min="0" max="100" value="0"></label>
 
@@ -41,6 +47,8 @@
   <label><input type="checkbox" data-group="desk" checked>Desk</label>
   <label><input type="checkbox" data-group="tv" checked>TV</label>
   <label><input type="checkbox" data-group="bike" checked>Exercise bike</label>
+  <label><input type="checkbox" data-group="dumbbells" checked>Dumbbells</label>
+  <label><input type="checkbox" data-group="floor" checked>Open floor and yoga mats</label>
 
   <h2>What the plans show</h2>
   <p><strong>Windows.</strong> The outer two open. The left one is the emergency exit window, so it has to stay clear.</p>
@@ -49,13 +57,17 @@
   <p><strong>Closet.</strong> It is 3′-0″ deep counting its front wall, or about 2′-8″ clear. How its bifold doors divide and fold is a guess.</p>
 
   <h2>Options and open questions</h2>
-  <p>This is the setup today plus a regular bed, not a finished design. <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/downstairs/drawings/layouts.pdf">Two layouts with a wall bed</a> are drawn, and neither is picked.</p>
+  <p><strong>Now.</strong> The desk, TV and bike where they are today, plus a regular queen bed.</p>
+  <p><strong>Layout 3: regular bed, pushed over.</strong> The bed goes against the door wall and the bike moves toward the closet. That leaves room for one yoga mat all the time.</p>
+  <p><strong>Layout 4: wall bed (recommended).</strong> The bed folds up sideways against the door wall. That leaves room for two mats, until guests need the bed. It has only about 7″ to spare between the door’s opening and the window wall, so measure that first.</p>
+  <p>Both layouts keep dumbbells under the TV. How many there are, and their size, are guesses. None of these is picked yet.</p>
 
   <h2>Files</h2>
   <nav>
     <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/downstairs/drawings/downstairs.pdf">Drawings (PDF)</a>
     <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/downstairs/drawings/downstairs.dxf">Drawings (DXF)</a>
     <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/downstairs/drawings/current.pdf">Current setup (PDF)</a>
+    <a href="https://github.com/shirhatti/laundryroomreno/blob/main/rooms/downstairs/drawings/open_floor.pdf">Layouts 3 and 4 (PDF)</a>
     <a href="https://github.com/shirhatti/laundryroomreno/tree/main/rooms/downstairs">Source on GitHub</a>
   </nav>
 </aside>
@@ -63,6 +75,6 @@
   <div id="labels" aria-hidden="true"></div>
   <div id="status" role="status">Loading the model…</div>
 </main>
-<script type="module" src="viewer.js?v=7a2971964f"></script>
+<script type="module" src="viewer.js?v=a7935231e8"></script>
 </body>
 </html>

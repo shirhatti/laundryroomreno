@@ -1,0 +1,14 @@
+partdown 2
+part "Wall bed legs" {
+  material "Steel" (density: 0.004 g/mm3)
+  color "#3c4247"
+  bought
+  designation ""
+  // rough: fold flat against the panel; size is a guess
+  sketch legs_plan on yz(375.92) {
+    a = rect(50.8, 170.18, center: [-914.4, 1438.91])
+    b = rect(50.8, 170.18, center: [914.4, 1438.91])
+  }
+  legs = extrude(legs_plan, 25.4)
+  frame knuckle = place(origin: [388.62, 0, 1524], z: [0, 1, 0], x: [1, 0, 0])
+}

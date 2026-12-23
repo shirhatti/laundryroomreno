@@ -1,6 +1,6 @@
 # Downstairs room
 
-The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now, with a queen bed added. `drawings/downstairs.pdf` shows it empty.
+The room and its closet as they are drawn on 2015 plans. It will be a gym, guest room and office. The 3D model shows it as it is set up now with a queen bed added, and layouts 3 and 4 below. `model/regular_bed/` holds what differs in layout 3, and `model/wall_bed/` in layout 4. `drawings/downstairs.pdf` shows it empty.
 
 **[Open the 3D viewer](https://shirhatti.github.io/laundryroomreno/downstairs/)** · [Drawings (PDF)](drawings/downstairs.pdf) · [Drawings (DXF)](drawings/downstairs.dxf)
 

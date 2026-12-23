@@ -1,0 +1,69 @@
+partdown 2
+part "Dumbbells on a low rack" {
+  material "Steel" (density: 0.002 g/mm3)
+  color "#5a6068"
+  bought
+  designation ""
+  // rough: 36 x 18 inch space kept under the TV; the rack and the number and size of dumbbells are guesses, VERIFY
+  sketch post_1_plan on xy { outline = rect(38.1, 38.1, center: [-431.8, 25.4]) }
+  post_1 = extrude(post_1_plan, 609.6)
+  sketch post_2_plan on xy { outline = rect(38.1, 38.1, center: [431.8, 25.4]) }
+  post_2 = extrude(post_2_plan, 609.6)
+  sketch post_3_plan on xy { outline = rect(38.1, 38.1, center: [-431.8, 431.8]) }
+  post_3 = extrude(post_3_plan, 609.6)
+  sketch post_4_plan on xy { outline = rect(38.1, 38.1, center: [431.8, 431.8]) }
+  post_4 = extrude(post_4_plan, 609.6)
+  sketch shelf_1_plan on xy(152.4) { outline = rect(914.4, 457.2, center: [0, 228.6]) }
+  shelf_1 = extrude(shelf_1_plan, 25.4)
+  sketch back_1_plan on xz(-152.4) {
+    d1 = circle(d: 127, center: [-355.6, 241.3])
+    d2 = circle(d: 127, center: [-177.8, 241.3])
+    d3 = circle(d: 127, center: [0, 241.3])
+    d4 = circle(d: 127, center: [177.8, 241.3])
+    d5 = circle(d: 127, center: [355.6, 241.3])
+  }
+  back_1 = extrude(back_1_plan, 76.2)
+  sketch front_1_plan on xz(-381) {
+    d1 = circle(d: 127, center: [-355.6, 241.3])
+    d2 = circle(d: 127, center: [-177.8, 241.3])
+    d3 = circle(d: 127, center: [0, 241.3])
+    d4 = circle(d: 127, center: [177.8, 241.3])
+    d5 = circle(d: 127, center: [355.6, 241.3])
+  }
+  front_1 = extrude(front_1_plan, 76.2)
+  sketch grip_1_plan on xz(-304.8) {
+    d1 = circle(d: 35.56, center: [-355.6, 241.3])
+    d2 = circle(d: 35.56, center: [-177.8, 241.3])
+    d3 = circle(d: 35.56, center: [0, 241.3])
+    d4 = circle(d: 35.56, center: [177.8, 241.3])
+    d5 = circle(d: 35.56, center: [355.6, 241.3])
+  }
+  grip_1 = extrude(grip_1_plan, 152.4)
+  sketch shelf_2_plan on xy(457.2) { outline = rect(914.4, 457.2, center: [0, 228.6]) }
+  shelf_2 = extrude(shelf_2_plan, 25.4)
+  sketch back_2_plan on xz(-152.4) {
+    d1 = circle(d: 127, center: [-355.6, 546.1])
+    d2 = circle(d: 127, center: [-177.8, 546.1])
+    d3 = circle(d: 127, center: [0, 546.1])
+    d4 = circle(d: 127, center: [177.8, 546.1])
+    d5 = circle(d: 127, center: [355.6, 546.1])
+  }
+  back_2 = extrude(back_2_plan, 76.2)
+  sketch front_2_plan on xz(-381) {
+    d1 = circle(d: 127, center: [-355.6, 546.1])
+    d2 = circle(d: 127, center: [-177.8, 546.1])
+    d3 = circle(d: 127, center: [0, 546.1])
+    d4 = circle(d: 127, center: [177.8, 546.1])
+    d5 = circle(d: 127, center: [355.6, 546.1])
+  }
+  front_2 = extrude(front_2_plan, 76.2)
+  sketch grip_2_plan on xz(-304.8) {
+    d1 = circle(d: 35.56, center: [-355.6, 546.1])
+    d2 = circle(d: 35.56, center: [-177.8, 546.1])
+    d3 = circle(d: 35.56, center: [0, 546.1])
+    d4 = circle(d: 35.56, center: [177.8, 546.1])
+    d5 = circle(d: 35.56, center: [355.6, 546.1])
+  }
+  grip_2 = extrude(grip_2_plan, 152.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

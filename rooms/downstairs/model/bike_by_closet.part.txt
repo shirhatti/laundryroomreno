@@ -1,0 +1,29 @@
+partdown 2
+part "Schwinn IC4 bike" {
+  material "Steel" (density: 0.001 g/mm3)
+  color "#4b5258"
+  bought
+  designation ""
+  // rough: same stand-in as bike.part, turned to face the TV from its place nearer the closet
+  sketch rear_foot_plan on xy { outline = polygon([[236.3, 705.3], [182.7, 640.9], [596.8, 296.6], [650.4, 361.1]]) }
+  rear_foot = extrude(rear_foot_plan, 76.2)
+  sketch front_foot_plan on xy { outline = polygon([[-596.8, -296.6], [-650.4, -361.1], [-236.3, -705.3], [-182.7, -640.9]]) }
+  front_foot = extrude(front_foot_plan, 76.2)
+  sketch beam_plan on xy(76.2) { outline = polygon([[392.9, 532.2], [-451.5, -483.4], [-392.9, -532.2], [451.5, 483.4]]) }
+  beam = extrude(beam_plan, 101.6)
+  sketch flywheel_plan on xy(177.8) { outline = polygon([[-94.3, -53.8], [-419.0, -444.4], [-360.4, -493.1], [-35.7, -102.5]]) }
+  flywheel = extrude(flywheel_plan, 482.6)
+  sketch pedals_plan on xy(254) { outline = polygon([[-267.3, 288.3], [-332.3, 210.2], [267.3, -288.3], [332.3, -210.2]]) }
+  pedals = extrude(pedals_plan, 50.8)
+  sketch seat_post_plan on xy(177.8) { outline = polygon([[187.7, 273.4], [139.0, 214.8], [185.8, 175.8], [234.5, 234.4]]) }
+  seat_post = extrude(seat_post_plan, 736.6)
+  sketch seat_plan on xy(914.4) { outline = polygon([[230.4, 436.0], [51.8, 221.2], [208.0, 91.3], [386.7, 306.1]]) }
+  seat = extrude(seat_plan, 76.2)
+  sketch bar_post_plan on xy(177.8) { outline = polygon([[-202.1, -195.4], [-250.8, -253.9], [-203.9, -292.9], [-155.2, -234.3]]) }
+  bar_post = extrude(bar_post_plan, 889)
+  sketch handlebar_plan on xy(1066.8) { outline = polygon([[-354.4, -68.7], [-549.3, -303.1], [-197.7, -595.4], [-2.9, -361.0]]) }
+  handlebar = extrude(handlebar_plan, 50.8)
+  sketch console_plan on xy(1117.6) { outline = polygon([[-308.8, -172.7], [-325.0, -192.2], [-129.7, -354.6], [-113.5, -335.1]]) }
+  console = extrude(console_plan, 198.12)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
